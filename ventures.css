@@ -99,7 +99,7 @@
  .mj-money{padding-top:48px}.mj-money-in{grid-template-columns:1fr;gap:22px}
  .mj-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px}
  .mj-panel{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:4/5}
- .mj-banner-in{min-height:380px;border-radius:22px}
+ .mj-banner-in{min-height:380px;border-radius:22px;margin:0 16px}
  .mj-banner-in::after{background:linear-gradient(180deg,rgba(3,10,21,0) 25%,rgba(3,10,21,.85) 100%)}
  .mj-banner-tx{left:20px;right:20px;bottom:22px}
 }
