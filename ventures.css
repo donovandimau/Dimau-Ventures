@@ -69,3 +69,36 @@
 }
 #debt-transfer,#home-transfer {margin-top:10px;font-size:.85rem}
 @media print {#debt-transfer,#home-transfer {display:none!important}}
+/* Midjourney photo sections, same pattern as dimau-fintech.com home (1 Dec 2026) */
+.mj-money{padding:72px 0 24px}
+.mj-money-in{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.mj-money img,.mj-panel img,.mj-banner img{display:block;width:100%;object-fit:cover;background:#CDEBF8}
+.mj-money img{aspect-ratio:3/2;height:auto;border-radius:26px;box-shadow:0 22px 46px -22px rgba(10,36,64,.45)}
+.mj-copy h2,.mj-built h2{font:800 clamp(1.9rem,3.4vw,2.8rem)/1.05 Manrope,sans-serif;letter-spacing:-.03em;margin:14px 0 22px}
+.mj-copy nav{display:grid;gap:10px}
+.mj-copy nav a{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(10,36,64,.12);text-decoration:none;font-weight:500;color:var(--ink)}
+.mj-copy nav a:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--blue)}
+.mj-built{padding:56px 0 24px}
+.mj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mj-panel{position:relative;margin:0;aspect-ratio:3/2;border-radius:26px;overflow:hidden;isolation:isolate;background:#071b31;box-shadow:0 22px 46px -22px rgba(10,36,64,.55)}
+.mj-panel img{position:absolute;inset:0;height:100%;z-index:-2}
+.mj-panel::after,.mj-banner-in::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,21,0) 35%,rgba(3,10,21,.85) 100%)}
+.mj-panel figcaption{position:absolute;left:22px;right:22px;bottom:20px;display:grid;gap:6px;color:#fff}
+.mj-panel strong{font:800 clamp(1.25rem,1.9vw,1.7rem)/1.05 Manrope,sans-serif;letter-spacing:-.02em}
+.mj-panel span{font-size:.95rem;line-height:1.4;color:#dceefc}
+.mj-banner{padding:40px 0 64px}
+.mj-banner-in{position:relative;display:block;isolation:isolate;overflow:hidden;border-radius:28px;min-height:320px;text-decoration:none;color:#fff;padding:0!important}
+.mj-banner-in img{position:absolute;inset:0;height:100%;z-index:-2}
+.mj-banner-in::after{background:linear-gradient(90deg,rgba(3,10,21,.78) 0%,rgba(3,10,21,.25) 60%,rgba(3,10,21,0) 100%)}
+.mj-banner-tx{position:absolute;left:36px;bottom:32px;right:36px;display:grid;gap:10px;max-width:520px}
+.mj-banner .ey{color:#9AD6EF}
+.mj-banner-h{font:800 clamp(1.7rem,3.2vw,2.6rem)/1.05 Manrope,sans-serif;letter-spacing:-.03em}
+.mj-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;width:max-content;padding:0 22px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600}
+@media(max-width:767px){
+ .mj-money{padding-top:48px}.mj-money-in{grid-template-columns:1fr;gap:22px}
+ .mj-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 6px}
+ .mj-panel{flex:0 0 82%;scroll-snap-align:start;aspect-ratio:4/5}
+ .mj-banner-in{min-height:380px;border-radius:22px}
+ .mj-banner-in::after{background:linear-gradient(180deg,rgba(3,10,21,0) 25%,rgba(3,10,21,.85) 100%)}
+ .mj-banner-tx{left:20px;right:20px;bottom:22px}
+}
