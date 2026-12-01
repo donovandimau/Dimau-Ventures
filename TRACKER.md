@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Live Pulse on the home page; old topic box removed
+
+Donovan (screenshot of the Pulse card and the blurred Money/Home/Bills/Planning box): "remove this, and bring the pulse page". Removed the Pulse link card and the old "atlas" box (its canvas, topic buttons and pop-out card) and their script in `ventures.js`, keeping the planner code. Added a "Dimau Ventures Pulse" section after Your financial tools with the live Pulse page shown in a rounded 16:9 frame (78% of screen height on phones) and an "Open full screen" button. Pulse had to allow this: donovandimau/dimau-pulse `frontend/_headers` now lists https://dimauventures.com and www in frame-ancestors (separate PR there). Files: `index.html`, `ventures.js`, `ventures.css` (v=pl1).
+
 ## 2026-12-01 — Claude — Phone fixes
 
 Donovan: "do it" (phone check first). Checked the whole home page in a 390px phone frame. Fixed: brand name wrapped onto three lines (now one line, tagline hidden, smaller logo, Explore button kept on screen down to ~330px); grey scrollbar with arrows under the photo-card rail (hidden, swipe still works); globe pop-up ran off the right edge, was hard to read over the bright globe and had no close (on phones it is now a solid frosted bottom sheet, up to 80% of the screen, scrollable, with a 44px close button; top row figures sized to fit). Files: `index.html`, `ventures.css` (v=ph1).
