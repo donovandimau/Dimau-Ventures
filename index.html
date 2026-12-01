@@ -262,6 +262,8 @@ a{color:inherit}
 </div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();var h=document.getElementById('hd');addEventListener('scroll',function(){h.classList.toggle('s',scrollY>10)},{passive:true})</script>
 <script src="/dimau-pwa.js" data-sw="/sw.js"></script>
+<link rel="stylesheet" href="/dimau-glow.css">
+<script src="/dimau-glow.js" defer></script>
 <script src="/dimau-consistency.js" defer></script>
 <script>(function(){var m=innerWidth<700;document.querySelectorAll('video[data-d]').forEach(function(v){v.src=m&&v.dataset.m?v.dataset.m:v.dataset.d;if(m&&v.dataset.mp)v.poster=v.dataset.mp});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px'});
