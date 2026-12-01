@@ -107,9 +107,10 @@
 #gx.kx.vis{height:100vh;height:100svh;min-height:560px}
 #gx #lb span{pointer-events:auto;cursor:pointer}
 #gx #lb span:hover{outline:1px solid rgba(135,206,235,.8);outline-offset:2px}
-.gp{position:absolute;left:0;top:0;z-index:5;width:280px;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 20px 44px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);color:#f2fbff;font-size:.85rem;line-height:1.4;animation:gpIn .18s ease-out}
+.gp{position:fixed;left:0;top:0;z-index:60;width:280px;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 20px 44px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);color:#f2fbff;font-size:.85rem;line-height:1.4;animation:gpIn .18s ease-out}
+.gp:not([hidden]){display:block}
 .gp[hidden]{display:none}
-@keyframes gpIn{from{opacity:0;transform:scale(.96)}}
+@keyframes gpIn{from{opacity:0}}
 .gp-c{display:inline-block;font:600 .66rem/1 Lexend,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a2440;background:#87CEEB;border-radius:99px;padding:4px 8px}
 .gp-h{display:block;font:800 1.15rem/1.15 Manrope,sans-serif;color:#fff;margin:8px 0 10px}
 .gp-figs{display:grid;gap:10px}
@@ -125,7 +126,7 @@
 .gp-go{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 14px;border-radius:99px;background:#fff;color:#0a2440;font-weight:600;text-decoration:none;font-size:.82rem}
 /* heading and planner sit below the globe on the same night sky */
 .gl-below{background:linear-gradient(180deg,#030912,#071320 60%,#0b1b29);color:#f2fbff;padding:56px 0 64px}
-.gl-below .journey{min-height:0;padding-block:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.gl-below .journey{min-height:0;padding-block:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .gl-below .intro h1{color:#fff;font-size:clamp(2rem,4vw,3.2rem)!important;line-height:1.02;margin:14px 0 12px}
 .gl-below .intro .hs{color:#d6ecf7}
 .gl-below .intro .ey{color:#87CEEB}
