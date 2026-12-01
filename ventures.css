@@ -204,3 +204,11 @@
  .gk-row{gap:6px}.gk{padding:8px}.gk strong{font-size:.95rem}.gk span{font-size:.56rem}
  .gb-h strong{font-size:1.35rem}
 }
+/* Live Pulse on the home page (1 Dec 2026) */
+.pulse-live{padding:24px 0 80px}
+.pl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.pl-head h2{font:800 clamp(1.9rem,3.4vw,2.8rem)/1.05 Manrope,sans-serif;letter-spacing:-.03em;margin:10px 0 8px}
+.pl-head p:not(.ey){color:var(--ink2)}
+.pl-frame{position:relative;border-radius:28px;overflow:hidden;background:#030912;box-shadow:0 30px 70px -30px rgba(10,36,64,.6);border:1px solid rgba(10,36,64,.12);aspect-ratio:16/9;min-height:520px}
+.pl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(max-width:767px){.pulse-live{padding:8px 0 56px}.pl-frame{aspect-ratio:auto;height:78svh;min-height:480px;border-radius:22px}.pl-head .bt{width:100%;justify-content:center;min-height:48px}}

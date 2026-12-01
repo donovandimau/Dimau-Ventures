@@ -1,110 +1,5 @@
 const byId = id => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const tools = [
-  ['My Debt Calculator', 'See how your monthly payment changes your payoff date.', 'Explore debt repayments →'],
-  ['FHTB Calculator', 'Explore Forces Help to Buy alongside your savings.', 'Calculate my FHTB →'],
-  ['Monthly payment planner', 'See what a change in your monthly payment could mean for your debt.', 'Try the calculator ↓'],
-  ['Dimau Visuals', 'Explore your numbers through interactive graphics.', 'Open Dimau Visuals →']
-];
-const topicLinks = [...document.querySelectorAll('[data-topic]')];
-const card = document.querySelector('.tool-card');
-let selected = -1;
-let highlighted = -1;
-let revealTimer;
-topicLinks.forEach((link, index) => {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    selected = index;
-    const [name, detail, action] = tools[index];
-    byId('tool-name').textContent = name;
-    byId('tool-detail').textContent = detail;
-    byId('tool-link').textContent = action;
-    byId('tool-link').href = index < 2 ? toolUrl(index === 0 ? 'debt' : 'home') : link.href;
-    clearTimeout(revealTimer);
-    revealTimer = setTimeout(() => {
-      card.hidden = false;
-      byId('reset-topic').focus({preventScroll:true});
-    }, reducedMotion.matches ? 0 : 320);
-    repaint();
-  });
-  for (const type of ['pointerenter','focus','pointerleave','blur']) {
-    link.addEventListener(type, () => {
-      highlighted = ['pointerenter','focus'].includes(type) ? index : -1;
-      repaint();
-    });
-  }
-});
-function resetTopic() {
-  if (selected < 0) return;
-  clearTimeout(revealTimer);
-  const link = topicLinks[selected];
-  selected = -1;
-  card.hidden = true;
-  link.focus({preventScroll:true});
-  repaint();
-}
-byId('reset-topic').addEventListener('click', resetTopic);
-document.querySelector('.atlas').addEventListener('keydown', e => { if(e.key === 'Escape') resetTopic(); });
-
-const canvas = byId('network');
-const ctx = canvas.getContext('2d');
-const colours = ['#77bfff','#73f1df','#f2bb88','#b7abfc'];
-const labels = [['Debt','Interest','Repayments'],['House prices','Deposit','Mortgage'],['Energy bills','Council tax','Broadband'],['Savings','Pension','Paperwork']];
-const particles = Array.from({length:144}, (_, i) => {
-  const group = Math.floor(i / 36);
-  const angle = i * 2.39996;
-  const radius = .18 * Math.sqrt((i % 36 + 1)/36);
-  return {group, x:(group % 2 ? .71 : .29) + Math.cos(angle)*radius, y:(group > 1 ? .71 : .29) + Math.sin(angle)*radius, phase:angle};
-});
-let visible = false, frame = 0, collapse = 0, lastTime = 0;
-let width = 0, height = 0;
-function repaint() {
-  if (visible && ctx && !frame) frame = requestAnimationFrame(draw);
-}
-function draw(now) {
-  frame = 0;
-  if (!visible) return;
-  const target = selected >= 0 ? 1 : 0;
-  const dt = Math.min(64,now-lastTime);
-  collapse = reducedMotion.matches ? target : target + (collapse-target)*Math.exp(-dt/85);
-  lastTime = now;
-  const time = reducedMotion.matches ? 0 : now/5000;
-  ctx.clearRect(0,0,width,height);
-  const points = particles.map(({group,x,y,phase},i) => {
-    const fold = group === selected || selected < 0 ? collapse : 0;
-    const drift = .012 * Math.sin(time+phase);
-    return [(x+drift)*(1-fold)*width + (.32+.36*(i%36)/35)*width*fold,
-      (y+.014*Math.cos(time+phase))*(1-fold)*height + .5*height*fold];
-  });
-  particles.forEach(({group},i) => {
-    const [x,y] = points[i];
-    const alpha = selected >= 0 && group !== selected ? 1-collapse : highlighted >= 0 && group !== highlighted && selected < 0 ? .15 : 1;
-    ctx.strokeStyle = ctx.fillStyle = colours[group];
-    ctx.globalAlpha = alpha*.28;
-    for (const offset of [5,8]) {
-      if (i%36 < offset) continue;
-      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...points[i-offset]);ctx.stroke();
-    }
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();ctx.arc(x,y,i%6 ? 1.4 : 2.6,0,Math.PI*2);ctx.fill();
-    if (i%12 === 11 && width>280) {
-      ctx.globalAlpha = alpha*(1-collapse)*.85;
-      ctx.font = '12px system-ui';
-      ctx.fillText(labels[group][Math.floor(i%36/12)],Math.min(width-70,Math.max(0,x-24)),y-7);
-    }
-  });
-  ctx.globalAlpha = 1;
-  if (!reducedMotion.matches && (target===0 || Math.abs(target-collapse)>.001)) repaint();
-}
-new ResizeObserver(() => {
-  width = canvas.clientWidth; height = canvas.clientHeight;
-  const ratio = Math.min(devicePixelRatio,2);
-  canvas.width = width*ratio; canvas.height = height*ratio;
-  ctx?.setTransform(ratio,0,0,ratio,0,0); repaint();
-}).observe(canvas);
-new IntersectionObserver(([entry]) => {visible = entry.isIntersecting; repaint();}).observe(canvas);
-reducedMotion.addEventListener('change',repaint);
 
 const currency = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
 const money = n => currency.format(n);
@@ -200,8 +95,6 @@ function updatePlan() {
   byId('home-transfer').hidden = mode !== 'home';
   byId('home-card').href = toolUrl('home');
   byId('debt-card').href = toolUrl('debt');
-  topicLinks[0].href = toolUrl('debt');
-  if (selected === 0) byId('tool-link').href = topicLinks[0].href;
   byId('home-preview').textContent = money(price*.1)+' deposit target →';
   byId('debt-preview').textContent = money(debt)+' to repay →';
   byId('monthly-preview').textContent = money(mode === 'debt' ? payment : monthly)+' per month →';
@@ -239,7 +132,6 @@ function showFields() {
   updatePlan();
 }
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click',() => {mode=button.dataset.mode;showFields();savePlan();}));
-byId('tool-link').addEventListener('click',() => {if(selected === 2){mode='debt';showFields();savePlan();}});
 byId('download-plan').addEventListener('click',() => {
   const now = new Date();
   const start = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
