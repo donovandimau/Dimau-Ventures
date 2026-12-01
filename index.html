@@ -186,7 +186,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=gp2">
+<link rel="stylesheet" href="/ventures.css?v=gp3">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -198,7 +198,7 @@ a{color:inherit}
 <main>
 <section class="vis hv kx" id="gx" aria-label="A live globe of everyday UK money topics. Hover or tap a label for live figures.">
  <canvas id="fx" aria-label="A live sphere of connected data points you can turn"></canvas><div id="lb" aria-hidden="true"></div>
- <div class="gp" id="gp" role="status" hidden></div>
+ <div class="gpop" id="gp" role="status" hidden></div>
 </section>
 <section class="gl-below" aria-label="Plan your numbers">
  <div class="journey w">
@@ -369,9 +369,21 @@ var G=[
 ];
 var CAT={MONEY:['rate','usd'],HOME:['rate','infl'],BILLS:['infl'],ECONOMY:['infl','ftse'],ENERGY:['oil','infl'],TRAVEL:['usd','eur'],PLANNING:['ftse','rate'],FUTURE:['ftse','gold'],WORK:['infl','rate'],FAMILY:['infl']};
 var CATL={MONEY:DEBT,HOME:HOMEL,BILLS:PLAN,PLANNING:PLAN};var CATX={MONEY:'What borrowing costs and what your pound is worth today.',HOME:'Bank Rate shapes mortgage rates; prices shape what a home costs to run.',BILLS:'How fast prices are rising across the UK.',ECONOMY:'The two numbers that tell you how the UK economy is doing.',ENERGY:'Oil prices feed into fuel and energy bills.',TRAVEL:'How far your pound goes abroad today.',PLANNING:'Markets and rates to plan your next move around.',FUTURE:'Where markets and safe-haven gold are heading.',WORK:'Pay rises only count if they beat inflation.',HEALTH:'Your health and your money are linked: stress, time off and costs all add up.',FAMILY:'Childcare, school and care costs hit the family budget first.',SAFETY:'Fraud takes over £1 billion a year from UK victims. Pause and check before you pay.',TECHNOLOGY:'How you bank, pay and get help keeps changing. Simple tools help you keep up.',PAPERWORK:'Miss a deadline or a renewal and it usually costs you.'};
+function num(id){var i=D&&D[id];return i?parseFloat(i.value):NaN}
+function kpi(id,label,pre){var i=D&&D[id];if(!i)return'';var c=i.change!=null&&i.change!==''?+i.change:null;return'<div class="gk"><span>'+label+'</span><strong>'+(pre||'')+esc(i.display)+'</strong>'+(c!=null?'<em class="'+(c<0?'dn':'up')+'">'+(c<0?'▼':'▲')+Math.abs(c).toFixed(2)+'%</em>':'<em>'+esc(i.source.split(' ')[0])+'</em>')+'</div>'}
+function big(id,label,pre){var i=D&&D[id];if(!i)return'';var h=(i.history||[]).slice(-30);if(h.length<3)return'';var mn=Math.min.apply(0,h),mx=Math.max.apply(0,h),r=(mx-mn)||1,w=360,ht=110;var pts=h.map(function(v,k){return[k*w/(h.length-1),ht-10-(v-mn)/r*(ht-26)]});var p=pts.map(function(q){return q[0].toFixed(1)+','+q[1].toFixed(1)}).join(' ');var e=pts[pts.length-1];var grid='';for(var g=1;g<4;g++)grid+='<line x1="0" x2="'+w+'" y1="'+(g*ht/4)+'" y2="'+(g*ht/4)+'" stroke="rgba(255,255,255,.08)"/>';var c=i.change!=null&&i.change!==''?+i.change:null;var unit=i.id==='ons-cpi'?'months':'readings';
+ return'<div class="gb"><div class="gb-h"><span>'+label+'</span><strong>'+(pre||'')+esc(i.display)+'</strong>'+(c!=null?'<em class="'+(c<0?'dn':'up')+'">'+(c<0?'▼ ':'▲ ')+Math.abs(c).toFixed(2)+'% today</em>':'')+'</div><svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87CEEB" stop-opacity=".5"/><stop offset="1" stop-color="#87CEEB" stop-opacity="0"/></linearGradient></defs>'+grid+'<polygon points="0,'+ht+' '+p+' '+w+','+ht+'" fill="url(#gbg)"/><polyline points="'+p+'" fill="none" stroke="#87CEEB" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="'+e[0].toFixed(1)+'" cy="'+e[1].toFixed(1)+'" r="4" fill="#ffb38a" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="gb-x"><span>Low '+(pre||'')+mn.toFixed(mn<20?2:0)+'</span><span>'+esc(i.source)+' · last '+h.length+' '+unit+'</span><span>High '+(pre||'')+mx.toFixed(mx<20?2:0)+'</span></div></div>'}
+function gauge(){var v=num('ons-cpi');if(isNaN(v))return'';var max=6,a=Math.min(v,max)/max,t=2/max;function pt(f,r){var an=Math.PI*(1-f);return(60+r*Math.cos(an)).toFixed(1)+','+(60-r*Math.sin(an)).toFixed(1)}var big=a>.5?1:0;return'<div class="gg"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10,60 A50,50 0 0 1 110,60" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10" stroke-linecap="round"/><path d="M10,60 A50,50 0 0 1 '+pt(a,50)+'" fill="none" stroke="#ffb38a" stroke-width="10" stroke-linecap="round"/><line x1="'+pt(t,40).split(',')[0]+'" y1="'+pt(t,40).split(',')[1]+'" x2="'+pt(t,58).split(',')[0]+'" y2="'+pt(t,58).split(',')[1]+'" stroke="#87CEEB" stroke-width="2"/></svg><strong>'+v+'%</strong><span>Inflation vs the 2% target<br>'+(v/2).toFixed(1)+'× the target</span></div>'}
+function versus(){var br=num('boe-bank-rate'),ip=num('ons-cpi');if(isNaN(br)||isNaN(ip))return'';var m=Math.max(br,ip,1),d=(br-ip);return'<div class="gv"><span class="gv-t">Savings vs prices</span><div class="gv-r"><i>Bank Rate</i><b style="width:'+(br/m*100).toFixed(0)+'%"></b><em>'+br+'%</em></div><div class="gv-r p"><i>Inflation</i><b style="width:'+(ip/m*100).toFixed(0)+'%"></b><em>'+ip+'%</em></div><span class="gv-n">'+(d>=0?'Savings at Bank Rate beat prices by '+d.toFixed(1)+' points':'Prices outrun Bank Rate by '+(-d).toFixed(1)+' points')+'</span></div>'}
+var MAIN={rate:['boe-bank-rate','Bank Rate',''],infl:['ons-cpi','UK inflation',''],usd:['gbp-usd','£1 in US dollars','$'],eur:['gbp-eur','£1 in euros','€'],oil:['brent','Brent crude oil',''],ftse:['ftse-100','FTSE 100',''],gold:['gold','Gold','']};
 function body(txt,isCat){var figs=[],c,x='',l=PULSE;if(isCat){figs=CAT[txt]||[];c='Topic';x=CATX[txt]||'';l=CATL[txt]||PULSE}else{for(var i=0;i<G.length;i++)if(G[i].k.test(txt)){figs=G[i].f;c=G[i].c;x=G[i].x;l=G[i].l;break}if(!c)c='Everyday life'}
- var h='<span class="gp-c">'+esc(c)+'</span><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b>';
- var f=D?figs.map(function(k){return F[k]()}).join(''):'';if(f)h+='<div class="gp-figs">'+f+'</div>';else if(!D)h+='<p class="gp-x">Loading live figures…</p>';
+ var h='<div class="gp-top"><span class="gp-c">'+esc(c)+'</span><span class="gp-live"><i></i>Live</span></div><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b>';
+ if(!D)return h+'<p class="gp-x">Loading live figures…</p>';
+ var m=MAIN[figs[0]||'infl'];
+ h+='<div class="gk-row">'+kpi('boe-bank-rate','Bank Rate')+kpi('ons-cpi','Inflation')+kpi('gbp-usd','£1 =','$')+'</div>';
+ h+=big(m[0],m[1],m[2]);
+ var sec=figs[1]&&MAIN[figs[1]]&&figs[1]!=='rate'&&figs[1]!=='infl'?big(MAIN[figs[1]][0],MAIN[figs[1]][1],MAIN[figs[1]][2]):'';
+ h+=sec||'<div class="g2">'+gauge()+versus()+'</div>';
  if(x)h+='<p class="gp-x">'+esc(x)+'</p>';
  return h+'<a class="gp-go" href="'+l.u+'"'+(l.u.charAt(0)==='h'?' target="_blank" rel="noopener"':'')+'>'+l.t+' →</a>'}
 document.body.appendChild(gp);var cur=null,hideT;
