@@ -193,3 +193,14 @@
 .gl-below #chart{height:64px}
 .gl-below #sandbox .trust{display:none}
 @media(max-width:767px){.gl-below{padding:56px 0 48px}.gl-below .journey{min-height:0}.gb-bg{object-position:70% 50%}.gl-below::before{background:linear-gradient(180deg,#030912 0%,rgba(3,9,18,.55) 25%,rgba(3,9,18,.7) 60%,#071320 100%)}.gb-chips li{min-width:0;flex:1}}
+/* Phone fixes (1 Dec 2026): one-line brand, hidden rail scrollbar, pop-up as a bottom sheet with close button */
+.gp-close{display:none}
+.mj-grid{scrollbar-width:none}.mj-grid::-webkit-scrollbar{display:none}
+@media(max-width:767px){
+ .hd .lg b{font-size:1rem;white-space:nowrap}.hd .lg span{display:none}.hd .w{gap:10px}.hd .bt{padding:0 16px;min-height:44px}.lg img{width:34px;height:34px}
+ #gp .gp-top{padding-right:50px}
+ #gp{left:0!important;right:0;top:auto!important;bottom:0;width:auto!important;max-height:80vh;overflow-y:auto;transform:none!important;border-radius:24px 24px 0 0;background:linear-gradient(180deg,rgba(13,33,49,.94),rgba(7,19,32,.97));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .gp-close{display:grid;place-items:center;position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(3,10,21,.55);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+ .gk-row{gap:6px}.gk{padding:8px}.gk strong{font-size:.95rem}.gk span{font-size:.56rem}
+ .gb-h strong{font-size:1.35rem}
+}
