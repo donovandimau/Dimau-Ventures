@@ -186,7 +186,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=gp1">
+<link rel="stylesheet" href="/ventures.css?v=gp2">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -361,21 +361,25 @@ var G=[
  {k:/energy|smart meter|boiler|ev charging|fuel/i,c:'Energy',f:['oil','infl'],x:'Oil prices feed into fuel and energy costs.',l:PLAN},
  {k:/holiday|travel|passport|flight|train fare|bus/i,c:'Travel',f:['usd','eur'],x:'How far your pound goes abroad today.',l:PLAN},
  {k:/inflation|price|bill|council tax|water|food|weekly shop|broadband|phone contract|tv licence|childcare|school|uniform|christmas|birthday|gift|care cost|family budget|meal|gym|subscription|insurance/i,c:'Bills & prices',f:['infl'],x:'Rising prices squeeze every monthly bill.',l:PLAN},
+ {k:/scam|phishing|password|two-factor|data breach|identity|online safety|fake news|kids online|crime/i,c:'Safety',f:[],x:'Fraud takes over £1 billion a year from UK victims. Pause and check before you pay or share details.',l:PULSE},
+ {k:/gp |gp$|dentist|nhs|a&e|prescription|mental|stress|sleep|fitness|diet/i,c:'Health',f:[],x:'Your health and your money are linked: stress, time off and costs all add up.',l:PLAN},
+ {k:/paperwork|forms|deadline|renewal|reminder|lost document|wills|power of attorney|funeral|digital id|right to work/i,c:'Paperwork',f:[],x:'Miss a deadline or a renewal and it usually costs you. Keep the key dates in one place.',l:PLAN},
+ {k:/software|backup|cloud|photos|ai changes|bank apps|contactless|cash machine|branch|customer service|screen time|notification|email/i,c:'Technology',f:[],x:'How you bank, pay and get help keeps changing. Simple tools help you keep up.',l:PULSE},
  {k:/pay|tax|national insurance|universal credit|child benefit|job|cv|redundancy|working from home|side income|invoice|bookkeeping|vat|small business/i,c:'Work & income',f:['infl','rate'],x:'Pay rises only count if they beat inflation.',l:PLAN}
 ];
-var CAT={MONEY:['rate','usd'],HOME:['rate','infl'],BILLS:['infl'],ECONOMY:['infl','ftse'],ENERGY:['oil','infl'],TRAVEL:['usd','eur'],PLANNING:['ftse','rate'],FUTURE:['ftse','gold'],WORK:['infl','rate']};
-var CATL={MONEY:DEBT,HOME:HOMEL,BILLS:PLAN,PLANNING:PLAN};
-function body(txt,isCat){var figs=[],c,x='',l=PULSE;if(isCat){figs=CAT[txt]||[];c='Topic';l=CATL[txt]||PULSE}else{for(var i=0;i<G.length;i++)if(G[i].k.test(txt)){figs=G[i].f;c=G[i].c;x=G[i].x;l=G[i].l;break}if(!c)c='Everyday life'}
+var CAT={MONEY:['rate','usd'],HOME:['rate','infl'],BILLS:['infl'],ECONOMY:['infl','ftse'],ENERGY:['oil','infl'],TRAVEL:['usd','eur'],PLANNING:['ftse','rate'],FUTURE:['ftse','gold'],WORK:['infl','rate'],FAMILY:['infl']};
+var CATL={MONEY:DEBT,HOME:HOMEL,BILLS:PLAN,PLANNING:PLAN};var CATX={MONEY:'What borrowing costs and what your pound is worth today.',HOME:'Bank Rate shapes mortgage rates; prices shape what a home costs to run.',BILLS:'How fast prices are rising across the UK.',ECONOMY:'The two numbers that tell you how the UK economy is doing.',ENERGY:'Oil prices feed into fuel and energy bills.',TRAVEL:'How far your pound goes abroad today.',PLANNING:'Markets and rates to plan your next move around.',FUTURE:'Where markets and safe-haven gold are heading.',WORK:'Pay rises only count if they beat inflation.',HEALTH:'Your health and your money are linked: stress, time off and costs all add up.',FAMILY:'Childcare, school and care costs hit the family budget first.',SAFETY:'Fraud takes over £1 billion a year from UK victims. Pause and check before you pay.',TECHNOLOGY:'How you bank, pay and get help keeps changing. Simple tools help you keep up.',PAPERWORK:'Miss a deadline or a renewal and it usually costs you.'};
+function body(txt,isCat){var figs=[],c,x='',l=PULSE;if(isCat){figs=CAT[txt]||[];c='Topic';x=CATX[txt]||'';l=CATL[txt]||PULSE}else{for(var i=0;i<G.length;i++)if(G[i].k.test(txt)){figs=G[i].f;c=G[i].c;x=G[i].x;l=G[i].l;break}if(!c)c='Everyday life'}
  var h='<span class="gp-c">'+esc(c)+'</span><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b>';
  var f=D?figs.map(function(k){return F[k]()}).join(''):'';if(f)h+='<div class="gp-figs">'+f+'</div>';else if(!D)h+='<p class="gp-x">Loading live figures…</p>';
- if(x)h+='<p class="gp-x">'+esc(x)+'</p>';else if(!f&&D&&D._news)h+='<p class="gp-x">Latest from the Bank of England: '+esc(D._news.title)+'</p>';
+ if(x)h+='<p class="gp-x">'+esc(x)+'</p>';
  return h+'<a class="gp-go" href="'+l.u+'"'+(l.u.charAt(0)==='h'?' target="_blank" rel="noopener"':'')+'>'+l.t+' →</a>'}
-var cur=null,hideT;
-function show(el,x,y){if(+getComputedStyle(el).opacity<.25)return;clearTimeout(hideT);if(cur!==el){cur=el;gp.innerHTML=body(el.textContent,el.classList.contains('c'))}gp.hidden=false;var z=parseFloat(getComputedStyle(gp).zoom)||1,r=gx.getBoundingClientRect(),w=gp.offsetWidth*z,h=gp.offsetHeight*z,px=x-r.left+18,py=y-r.top+18;if(px+w>r.width-12)px=x-r.left-w-18;if(py+h>r.height-12)py=Math.max(12,y-r.top-h-18);gp.style.transform='translate('+(Math.max(12,px)/z)+'px,'+(py/z)+'px)'}
+document.body.appendChild(gp);var cur=null,hideT;
+function show(el,x,y){if(+getComputedStyle(el).opacity<.25)return;clearTimeout(hideT);if(cur!==el||gp.dataset.live!==String(!!D)){cur=el;gp.dataset.live=String(!!D);gp.innerHTML=body(el.textContent,el.classList.contains('c'))}gp.hidden=false;var z=parseFloat(getComputedStyle(gp).zoom)||1,W=innerWidth,H=innerHeight,w=gp.offsetWidth*z,h=gp.offsetHeight*z,m=12*z,px=x+18*z,py=y+18*z;if(px+w>W-m)px=x-w-18*z;if(py+h>H-m)py=y-h-18*z;px=Math.min(Math.max(m,px),W-w-m);py=Math.min(Math.max(m,py),H-h-m);gp.style.transform='translate('+(px/z)+'px,'+(py/z)+'px)'}
 function hide(){hideT=setTimeout(function(){gp.hidden=true;cur=null},180)}
 lb.addEventListener('pointerover',function(e){var el=e.target.closest('span');if(el&&e.pointerType==='mouse')show(el,e.clientX,e.clientY)});
 lb.addEventListener('pointerout',function(e){if(e.pointerType==='mouse'&&!(e.relatedTarget&&gp.contains(e.relatedTarget)))hide()});
-gp.addEventListener('pointerenter',function(){clearTimeout(hideT)});gp.addEventListener('pointerleave',hide);
+gp.addEventListener('pointerenter',function(){clearTimeout(hideT)});addEventListener('scroll',function(){if(!gp.hidden){gp.hidden=true;cur=null}},{passive:true});gp.addEventListener('pointerleave',hide);
 lb.addEventListener('click',function(e){var el=e.target.closest('span');if(el){e.stopPropagation();show(el,e.clientX,e.clientY)}});
 document.addEventListener('click',function(e){if(!gp.hidden&&!gp.contains(e.target)&&!e.target.closest('#lb span'))gp.hidden=true});
 })();</script>
