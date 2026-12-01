@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Midjourney photos, dimau-fintech.com layout
+
+Donovan: "use midjourney to make beautiful images and also follow the template of dimau fintech site". Added the three photo sections the dimau-fintech.com home page uses, between the planner and "Your financial tools": a money section (photo + three tool links), three captioned photo panels ("Built for real life"; a swipe rail with the next card peeking under 768 px) and a full-width photo banner linking to /payments#products. Five photorealistic photos from his Midjourney account, UK settings with a mixed cast (Black, White, British Indian, Chinese British, Fijian British), no text: `media/mj/kitchen.webp`, `home.webp`, `commute.webp`, `paperwork.webp`, `future.webp`. Files: `index.html`, `ventures.css` (cache key v=mj1), `media/mj/`.
+
 ## 2026-11-27 — Codex, Ops task 1677
 
 Carry the current debt balance, APR and payment into the full calculator with one click.
