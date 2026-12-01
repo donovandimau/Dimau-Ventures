@@ -103,44 +103,32 @@
  .mj-banner-in::after{background:linear-gradient(180deg,rgba(3,10,21,0) 25%,rgba(3,10,21,.85) 100%)}
  .mj-banner-tx{left:20px;right:20px;bottom:22px}
 }
-/* Globe is the top section; glass cards float on it so the globe stays in view (1 Dec 2026) */
-#gx .journey{position:relative;z-index:2;pointer-events:none;display:grid;grid-template-columns:300px minmax(0,1fr) 360px;align-items:start;gap:28px;padding-block:104px 40px;min-height:0}
-#gx .journey>*{pointer-events:none}
-#gx .gl,#gx .gl-card,#gx #planner,#gx .trust{pointer-events:auto}
-.gl,#gx #planner{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);border-radius:20px;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 18px 40px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);color:#f2fbff}
-#gx .gl-left,#gx .gl-right{display:grid;gap:14px;align-content:start}
-#gx .intro.gl{padding:22px 22px 20px}
-#gx .intro h1{font-size:clamp(1.6rem,2.2vw,2.1rem)!important;line-height:1.05;margin:10px 0 8px;color:#fff}
-#gx .intro .hs{font-size:.92rem;line-height:1.5;color:#d6ecf7;margin:0}
-#gx .intro .ey{color:#87CEEB}
-.gl-data{display:none;grid-template-columns:1fr 1fr;gap:12px}
-.gl-data.on{display:grid}
-.gl-card{display:grid;gap:4px;padding:14px 14px 12px;text-decoration:none;color:#f2fbff;transition:transform .2s,border-color .2s}
-.gl-card:hover{transform:translateY(-2px);border-color:rgba(135,206,235,.6)}
-.gl-k{font:600 .7rem/1.2 Lexend,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#a9d8ee}
-.gl-card strong{font:800 1.45rem/1.1 Manrope,sans-serif;letter-spacing:-.02em;color:#fff}
-.gl-card b{font:600 .72rem/1 Lexend,sans-serif}.gl-card b.up{color:#7ee2b8}.gl-card b.dn{color:#ffb38a}
-.gl-card svg{width:100%;height:36px;color:#87CEEB;margin-top:4px}
-.gl-card small,.gl-news small{font-size:.66rem;color:#9fbfd0}
-.gl-bars{display:flex;align-items:flex-end;gap:3px;height:36px;margin-top:4px}
-.gl-bars i{flex:1;border-radius:3px 3px 1px 1px;background:rgba(135,206,235,.45)}
-.gl-bars i.now{background:#ffb38a}
-#gx #sandbox{background:transparent;padding:0}
-#gx #planner{padding:16px 18px}
-#gx #legend,#gx #planner details{display:none}
-#gx #chart{height:34px}
-#gx .estimate strong{font-size:1.6rem}
-#gx #sandbox h2{font-size:1.15rem;margin-bottom:8px}
-#gx #sandbox .trust{margin:8px 0 0;font-size:.75rem;color:#cfe6f1;text-shadow:0 1px 8px rgba(0,0,0,.8)}
-.gl-news{display:grid;gap:6px;padding:14px 16px;text-decoration:none}
-.gl-news[hidden]{display:none}
-.gl-t{font:600 .92rem/1.35 Lexend,sans-serif;color:#fff}
-@media(max-width:1100px){#gx .journey{grid-template-columns:280px minmax(0,1fr) 330px;gap:18px}}
-@media(max-width:860px){
- #gx .journey{grid-template-columns:1fr;min-height:0;padding-block:92px 20px;gap:14px}
- #gx .gl-mid{height:240px}
- #gx .gl-left{display:contents}
- #gx .intro.gl{order:1}#gx .gl-mid{order:2}#gx .gl-data{order:3}#gx .gl-right{order:4}
- .gl-data.on{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px}
- .gl-data .gl-card{flex:0 0 46%;scroll-snap-align:start}
-}
+/* Globe fills the top with nothing over it; frosted pop-ups appear only when a label is hovered or tapped (1 Dec 2026) */
+#gx.kx.vis{height:100vh;height:100svh;min-height:560px}
+#gx #lb span{pointer-events:auto;cursor:pointer}
+#gx #lb span:hover{outline:1px solid rgba(135,206,235,.8);outline-offset:2px}
+.gp{position:absolute;left:0;top:0;z-index:5;width:280px;padding:16px 16px 14px;border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 20px 44px -18px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);color:#f2fbff;font-size:.85rem;line-height:1.4;animation:gpIn .18s ease-out}
+.gp[hidden]{display:none}
+@keyframes gpIn{from{opacity:0;transform:scale(.96)}}
+.gp-c{display:inline-block;font:600 .66rem/1 Lexend,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#0a2440;background:#87CEEB;border-radius:99px;padding:4px 8px}
+.gp-h{display:block;font:800 1.15rem/1.15 Manrope,sans-serif;color:#fff;margin:8px 0 10px}
+.gp-figs{display:grid;gap:10px}
+.gp-fig{display:grid;gap:2px;padding:10px;border-radius:12px;background:rgba(3,10,21,.35);border:1px solid rgba(255,255,255,.1)}
+.gp-fig span{font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:#a9d8ee}
+.gp-fig strong{font:800 1.3rem/1.1 Manrope,sans-serif;color:#fff}
+.gp-fig b{font:600 .72rem Lexend,sans-serif;vertical-align:middle}.gp-fig b.up{color:#7ee2b8}.gp-fig b.dn{color:#ffb38a}
+.gp-fig svg{width:100%;height:44px;margin-top:2px}
+.gp-fig small{font-size:.64rem;color:#9fbfd0}
+.gp-bars{display:flex;align-items:flex-end;gap:3px;height:44px;margin-top:2px}
+.gp-bars i{flex:1;border-radius:3px 3px 1px 1px;background:rgba(135,206,235,.45)}.gp-bars i.now{background:#ffb38a}
+.gp-x{margin:10px 0 0;color:#d6ecf7}
+.gp-go{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 14px;border-radius:99px;background:#fff;color:#0a2440;font-weight:600;text-decoration:none;font-size:.82rem}
+/* heading and planner sit below the globe on the same night sky */
+.gl-below{background:linear-gradient(180deg,#030912,#071320 60%,#0b1b29);color:#f2fbff;padding:56px 0 64px}
+.gl-below .journey{min-height:0;padding-block:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.gl-below .intro h1{color:#fff;font-size:clamp(2rem,4vw,3.2rem)!important;line-height:1.02;margin:14px 0 12px}
+.gl-below .intro .hs{color:#d6ecf7}
+.gl-below .intro .ey{color:#87CEEB}
+.gl-below .gl,.gl-below #planner{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gl-below .intro.gl{padding:26px}
+@media(max-width:767px){.gl-below{padding:36px 0 40px}.gl-below .journey{grid-template-columns:1fr;gap:16px}.gp{width:min(280px,calc(100vw - 32px))}#gx.kx.vis{height:78svh}}

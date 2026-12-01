@@ -186,7 +186,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=gl1">
+<link rel="stylesheet" href="/ventures.css?v=gp1">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -196,17 +196,15 @@ a{color:inherit}
  <a class="bt" href="/#brands">Explore</a>
 </div></header>
 <main>
-<section class="vis hv kx" id="gx" aria-label="Dimau Ventures">
+<section class="vis hv kx" id="gx" aria-label="A live globe of everyday UK money topics. Hover or tap a label for live figures.">
  <canvas id="fx" aria-label="A live sphere of connected data points you can turn"></canvas><div id="lb" aria-hidden="true"></div>
+ <div class="gp" id="gp" role="status" hidden></div>
+</section>
+<section class="gl-below" aria-label="Plan your numbers">
  <div class="journey w">
-  <div class="gl-left">
   <div class="intro gl"><div class="ey">DIMAU VENTURES LTD</div><h1>Keeping the future simple.</h1>
   <p class="hs">Free UK tools to clear debt, plan a home deposit and make sense of your numbers.</p>
   </div>
-  <div class="gl-data" id="gl-data" aria-label="Live UK numbers from Dimau Ventures Pulse"></div>
-  </div>
-  <div class="gl-mid" aria-hidden="true"></div>
-  <div class="gl-right">
   <section id="sandbox" aria-labelledby="planner-title">
     <div id="planner" hidden>
       <h2 id="planner-title">Put your numbers to work.</h2>
@@ -221,8 +219,6 @@ a{color:inherit}
     </div><noscript>Use the links below to open the full calculators.</noscript>
     <p class="trust">No sign-up. No tracking. Runs 100% in your browser.</p>
   </section>
-  <a class="gl gl-news" id="gl-news" href="https://pulse.dimauventures.com/" hidden></a>
-  </div>
  </div>
 </section>
 <section class="mj-money" aria-labelledby="mj-money-title"><div class="w mj-money-in">
@@ -270,7 +266,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
 <script src="/ventures.js?v=1677" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
-(function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx),.journey';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
+(function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx),#gp';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
 import * as THREE from 'three';
@@ -348,22 +344,40 @@ for(i=0;i<44;i++)for(j=i+1;j<44;j++){a=n[i];b=n[j];if(Math.hypot(a[0]-b[0],a[1]-
 x.strokeStyle='#fff';x.fillStyle='#02060d';x.lineWidth=1.6;for(i=0;i<44;i++){a=n[i];b=(a[2]+1)/2;x.globalAlpha=.3+.7*b;x.beginPath();x.arc(X+a[0]*R,Y-a[1]*R,3+2.5*b,0,7);x.fill();x.stroke()}}
 window.kxStill=function(){if(c||!k||!f||k.classList.contains('on'))return;c=document.createElement('canvas');c.className='fs';c.setAttribute('aria-hidden','true');k.insertBefore(c,f);draw();addEventListener('resize',draw)};
 setTimeout(window.kxStill,6000)})();</script>
-<script>/* Globe top section: grow to fit the planner after the page scales it up on wide screens. */
-(function(){function fit(){var g=document.getElementById('gx'),j=g&&g.querySelector('.journey');if(!j)return;g.style.minHeight='';var h=Math.ceil(j.getBoundingClientRect().height);if(h>g.clientHeight){g.style.minHeight=h+'px';dispatchEvent(new Event('resize'))}}addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150)});setTimeout(fit,300)})();</script>
-<script>/* Live glass cards on the globe: real UK figures from Dimau Ventures Pulse (Bank of England, ONS, Frankfurter, Yahoo Finance). Hidden if the feed cannot be reached. */
-(function(){var box=document.getElementById('gl-data'),news=document.getElementById('gl-news');if(!box)return;
+<script>/* Globe pop-ups: hover (or tap) any label on the globe for a frosted box with live UK figures from Dimau Ventures Pulse. Nothing sits over the globe until asked. */
+(function(){var lb=document.getElementById('lb'),gp=document.getElementById('gp'),gx=document.getElementById('gx');if(!lb||!gp)return;var D=null;
+fetch('https://pulse.dimauventures.com/api/pulse').then(function(r){return r.json()}).then(function(d){D={};(d.items||[]).forEach(function(i){D[i.id]=i});D._news=(d.items||[]).filter(function(i){return i.feed==='uknews'}).sort(function(a,b){return(b.time||'').localeCompare(a.time||'')})[0]}).catch(function(){});
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function line(h,area){h=h.slice(-30);var mn=Math.min.apply(0,h),mx=Math.max.apply(0,h),r=(mx-mn)||1,w=120,ht=36;var pts=h.map(function(v,i){return (i*w/(h.length-1)).toFixed(1)+','+(ht-3-(v-mn)/r*(ht-6)).toFixed(1)}).join(' ');return '<svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" aria-hidden="true">'+(area?'<polygon points="0,'+ht+' '+pts+' '+w+','+ht+'" fill="url(#glf)"/>':'')+'<polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
-function bars(h){h=h.slice(-12);var mx=Math.max.apply(0,h)||1;return '<div class="gl-bars" aria-hidden="true">'+h.map(function(v,i){return '<i style="height:'+Math.max(8,v/mx*100).toFixed(0)+'%"'+(i==h.length-1?' class="now"':'')+'></i>'}).join('')+'</div>'}
-function chg(c){if(c==null||c==='')return '';c=+c;return '<b class="'+(c<0?'dn':'up')+'">'+(c<0?'▼ ':'▲ ')+Math.abs(c).toFixed(2)+'%</b>'}
-fetch('https://pulse.dimauventures.com/api/pulse').then(function(r){return r.json()}).then(function(d){var by={};(d.items||[]).forEach(function(it){by[it.id]=it});var out='';
-var br=by['boe-bank-rate'];if(br)out+='<a class="gl gl-card" href="'+esc(br.url)+'" target="_blank" rel="noopener"><span class="gl-k">Bank Rate</span><strong>'+esc(br.display)+'</strong>'+(br.history?line(br.history,true):'')+'<small>Bank of England</small></a>';
-var ip=by['ons-cpi'];if(ip)out+='<a class="gl gl-card" href="'+esc(ip.url)+'" target="_blank" rel="noopener"><span class="gl-k">UK inflation</span><strong>'+esc(ip.display)+'</strong>'+(ip.history?bars(ip.history):'')+'<small>ONS · last 12 months</small></a>';
-var fx=by['gbp-usd'];if(fx)out+='<a class="gl gl-card" href="'+esc(fx.url)+'" target="_blank" rel="noopener"><span class="gl-k">£1 in US dollars</span><strong>$'+esc(fx.display)+'</strong>'+chg(fx.change)+(fx.history?line(fx.history):'')+'<small>Frankfurter</small></a>';
-var ft=by['ftse-100'];if(ft)out+='<a class="gl gl-card" href="'+esc(ft.url)+'" target="_blank" rel="noopener"><span class="gl-k">FTSE 100</span><strong>'+esc(ft.display)+'</strong>'+chg(ft.change)+(ft.history?line(ft.history,true):'')+'<small>Yahoo Finance</small></a>';
-if(!out)return;box.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="glf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87CEEB" stop-opacity=".45"/><stop offset="1" stop-color="#87CEEB" stop-opacity="0"/></linearGradient></defs></svg>'+out;box.classList.add('on');
-var nw=(d.items||[]).filter(function(it){return it.feed==='uknews'}).sort(function(a,b){return (b.time||'').localeCompare(a.time||'')})[0];
-if(nw&&news){news.href=nw.url;news.target='_blank';news.rel='noopener';news.innerHTML='<span class="gl-k">Latest from the Bank of England</span><span class="gl-t">'+esc(nw.title)+'</span><small>'+new Date(nw.time).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' · live in Pulse →</small>';news.hidden=false}
-dispatchEvent(new Event('resize'))}).catch(function(){})})();</script>
+function line(h,area){h=h.slice(-30);var mn=Math.min.apply(0,h),mx=Math.max.apply(0,h),r=(mx-mn)||1,w=200,ht=44;var p=h.map(function(v,i){return(i*w/(h.length-1)).toFixed(1)+','+(ht-3-(v-mn)/r*(ht-8)).toFixed(1)}).join(' ');return'<svg viewBox="0 0 '+w+' '+ht+'" preserveAspectRatio="none" aria-hidden="true">'+(area?'<polygon points="0,'+ht+' '+p+' '+w+','+ht+'" fill="rgba(135,206,235,.22)"/>':'')+'<polyline points="'+p+'" fill="none" stroke="#87CEEB" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>'}
+function bars(h){h=h.slice(-12);var mx=Math.max.apply(0,h)||1;return'<div class="gp-bars" aria-hidden="true">'+h.map(function(v,i){return'<i style="height:'+Math.max(8,v/mx*100).toFixed(0)+'%"'+(i==h.length-1?' class="now"':'')+'></i>'}).join('')+'</div>'}
+function chg(c){if(c==null||c==='')return'';c=+c;return' <b class="'+(c<0?'dn':'up')+'">'+(c<0?'▼':'▲')+Math.abs(c).toFixed(2)+'%</b>'}
+function fig(id,label,pre,kind){var i=D&&D[id];if(!i)return'';var h=i.history||[];return'<div class="gp-fig"><span>'+label+'</span><strong>'+(pre||'')+esc(i.display)+chg(i.change)+'</strong>'+(h.length>2?(kind==='bars'?bars(h):line(h,kind==='area')):'')+'<small>'+esc(i.source)+'</small></div>'}
+var F={rate:function(){return fig('boe-bank-rate','Bank of England Bank Rate','','area')},infl:function(){return fig('ons-cpi','UK inflation, last 12 months','','bars')},usd:function(){return fig('gbp-usd','£1 in US dollars','$')},eur:function(){return fig('gbp-eur','£1 in euros','€')},oil:function(){return fig('brent','Brent crude oil','')},ftse:function(){return fig('ftse-100','FTSE 100','','area')},gold:function(){return fig('gold','Gold','')}};
+var DEBT={t:'Open My Debt Calculator',u:'https://mydebtcalculator.app/'},HOMEL={t:'Open the FHTB home calculator',u:'https://fhtbcalculator.co.uk/'},PLAN={t:'Try the monthly planner',u:'#sandbox'},PULSE={t:'See it live in Pulse',u:'https://pulse.dimauventures.com/'};
+var G=[
+ {k:/mortgage|house price|deposit|stamp duty|moving home|solicitor|tenancy|landlord|rent rise/i,c:'Home',f:['rate','infl'],x:'Bank Rate shapes mortgage rates; prices shape what a home costs to run.',l:HOMEL},
+ {k:/debt|credit|overdraft|loan|buy now|car finance|interest rate/i,c:'Money',f:['rate'],x:'When Bank Rate moves, what you pay on borrowing usually follows.',l:DEBT},
+ {k:/saving|emergency fund|isa|investment|pension|retirement|crypto/i,c:'Saving & investing',f:['rate','ftse'],x:'Bank Rate guides what savings pay; the FTSE 100 shows how UK shares are doing.',l:PLAN},
+ {k:/energy|smart meter|boiler|ev charging|fuel/i,c:'Energy',f:['oil','infl'],x:'Oil prices feed into fuel and energy costs.',l:PLAN},
+ {k:/holiday|travel|passport|flight|train fare|bus/i,c:'Travel',f:['usd','eur'],x:'How far your pound goes abroad today.',l:PLAN},
+ {k:/inflation|price|bill|council tax|water|food|weekly shop|broadband|phone contract|tv licence|childcare|school|uniform|christmas|birthday|gift|care cost|family budget|meal|gym|subscription|insurance/i,c:'Bills & prices',f:['infl'],x:'Rising prices squeeze every monthly bill.',l:PLAN},
+ {k:/pay|tax|national insurance|universal credit|child benefit|job|cv|redundancy|working from home|side income|invoice|bookkeeping|vat|small business/i,c:'Work & income',f:['infl','rate'],x:'Pay rises only count if they beat inflation.',l:PLAN}
+];
+var CAT={MONEY:['rate','usd'],HOME:['rate','infl'],BILLS:['infl'],ECONOMY:['infl','ftse'],ENERGY:['oil','infl'],TRAVEL:['usd','eur'],PLANNING:['ftse','rate'],FUTURE:['ftse','gold'],WORK:['infl','rate']};
+var CATL={MONEY:DEBT,HOME:HOMEL,BILLS:PLAN,PLANNING:PLAN};
+function body(txt,isCat){var figs=[],c,x='',l=PULSE;if(isCat){figs=CAT[txt]||[];c='Topic';l=CATL[txt]||PULSE}else{for(var i=0;i<G.length;i++)if(G[i].k.test(txt)){figs=G[i].f;c=G[i].c;x=G[i].x;l=G[i].l;break}if(!c)c='Everyday life'}
+ var h='<span class="gp-c">'+esc(c)+'</span><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b>';
+ var f=D?figs.map(function(k){return F[k]()}).join(''):'';if(f)h+='<div class="gp-figs">'+f+'</div>';else if(!D)h+='<p class="gp-x">Loading live figures…</p>';
+ if(x)h+='<p class="gp-x">'+esc(x)+'</p>';else if(!f&&D&&D._news)h+='<p class="gp-x">Latest from the Bank of England: '+esc(D._news.title)+'</p>';
+ return h+'<a class="gp-go" href="'+l.u+'"'+(l.u.charAt(0)==='h'?' target="_blank" rel="noopener"':'')+'>'+l.t+' →</a>'}
+var cur=null,hideT;
+function show(el,x,y){if(+getComputedStyle(el).opacity<.25)return;clearTimeout(hideT);if(cur!==el){cur=el;gp.innerHTML=body(el.textContent,el.classList.contains('c'))}gp.hidden=false;var z=parseFloat(getComputedStyle(gp).zoom)||1,r=gx.getBoundingClientRect(),w=gp.offsetWidth*z,h=gp.offsetHeight*z,px=x-r.left+18,py=y-r.top+18;if(px+w>r.width-12)px=x-r.left-w-18;if(py+h>r.height-12)py=Math.max(12,y-r.top-h-18);gp.style.transform='translate('+(Math.max(12,px)/z)+'px,'+(py/z)+'px)'}
+function hide(){hideT=setTimeout(function(){gp.hidden=true;cur=null},180)}
+lb.addEventListener('pointerover',function(e){var el=e.target.closest('span');if(el&&e.pointerType==='mouse')show(el,e.clientX,e.clientY)});
+lb.addEventListener('pointerout',function(e){if(e.pointerType==='mouse'&&!(e.relatedTarget&&gp.contains(e.relatedTarget)))hide()});
+gp.addEventListener('pointerenter',function(){clearTimeout(hideT)});gp.addEventListener('pointerleave',hide);
+lb.addEventListener('click',function(e){var el=e.target.closest('span');if(el){e.stopPropagation();show(el,e.clientX,e.clientY)}});
+document.addEventListener('click',function(e){if(!gp.hidden&&!gp.contains(e.target)&&!e.target.closest('#lb span'))gp.hidden=true});
+})();</script>
 </body>
 </html>
