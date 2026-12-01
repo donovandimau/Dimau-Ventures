@@ -160,3 +160,5 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - 2026-10-30 — claude — Redirect the vercel.app address to dimauventures.com (vercel.json on claude/redirect-to-domain)
 
 _Seeded 2026-11-02 from the Ops Room. From here on, this file is the record for this project._
+
+- 2026-12-01 — Claude — **Photos move and grow; boxes light up on hover** (Ops task 1749; Donovan: "Every image is to animate and expand, and all content is to light up when you hover over them", then "Merge, then roll out"). Shared Dimau glow kit added unchanged from Dimau-Fintech PR 865: `dimau-glow.js` + `dimau-glow.css`, loaded in about.html, defence.html, index.html, payments.html, privacy.html, terms.html. Content photos drift, grow and brighten on hover and open full size in a frosted-glass box on click or tap; photo cards get a moving picture; cards, panels and tiles light up with a sky-blue glow on hover or keyboard focus. Logos, header, nav, maps and canvases are left alone; `data-no-glow` opts anything out; reduced motion keeps the glow only. Checks: no repo tests cover the page head or build.
