@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Original data globe brought back
+
+Donovan: "where are the original globe information database". The live 3D globe of life topics (Money, Home, Bills, Energy... with items like Council tax, Energy bills, Tax code) was removed on 25 Nov when the planner took over the top of the page (#33). Brought back unchanged (same labels and drawing code, taken from the version before #33) as its own section under the planner, with a "See it live in Pulse" button to pulse.dimauventures.com. Hooks renamed kx→gx so it does not clash with the planner section. Files: `index.html`, `ventures.css` (v=gx1).
+
 ## 2026-12-01 — Claude — Pulse linked from the home page
 
 Donovan: "where is pulse". Dimau Ventures Pulse (pulse.dimauventures.com) was never linked from this site. Added it to the top menu, the footer, and as a card under "Your financial tools". File: `index.html`.
