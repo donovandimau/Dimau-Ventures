@@ -104,13 +104,13 @@
  .mj-banner-tx{left:20px;right:20px;bottom:22px}
 }
 /* Original data globe, brought back below the planner (1 Dec 2026) */
-.gx{position:relative;height:82vh;height:82svh;min-height:520px;background:#02060d;overflow:hidden;margin-top:56px}
+.gx{position:relative;height:520px;max-height:66svh;min-height:380px;background:#02060d;overflow:hidden;margin-top:56px}
 .gx canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s;cursor:grab;touch-action:pan-y;filter:saturate(1.35) contrast(1.1)}
 .gx.on canvas,.gx canvas.fs{opacity:1}.gx canvas.fs{filter:none;cursor:default}.gx canvas:active{cursor:grabbing}
 .gx::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(3,10,21,0),rgba(3,10,21,.85));pointer-events:none;z-index:1}
 .gx-ov{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:48px}
 .gx-ov .w{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .gx .ey{color:#9AD6EF}
-.gx-h{font:800 clamp(1.7rem,3.4vw,2.8rem)/1.08 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;max-width:18ch;margin-top:12px}
+.gx-h{font:800 clamp(1.5rem,2.6vw,2.2rem)/1.08 Manrope,sans-serif;letter-spacing:-.03em;color:#fff;max-width:18ch;margin-top:12px}
 .gx .bt{background:#fff;color:var(--ink)}.gx .bt:hover{background:#CDEBF8}
-@media(max-width:767px){.gx{height:78svh;margin-top:40px}.gx-ov{padding-bottom:28px}.gx-ov .w{padding:0 16px}}
+@media(max-width:767px){.gx{height:440px;margin-top:40px}.gx-ov{padding-bottom:28px}.gx-ov .w{padding:0 16px}}
