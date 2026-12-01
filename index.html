@@ -23,7 +23,10 @@
 <meta name="twitter:image" content="https://dimauventures.com/og-dimau-ventures-premium-20261103.jpg">
 <meta name="twitter:image:alt" content="Dimau Ventures Ltd – Keeping the future simple">
 <meta name="theme-color" content="#030a15">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/vendor/three-0.170.0/three.module.min.js">
+<style>@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/manrope-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/manrope-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/lexend-latin-600-normal.woff2) format('woff2')}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dimau Ventures Ltd","url":"https://dimauventures.com/","logo":"https://dimauventures.com/dimau-logo.png","email":"hello@dimauventures.com","identifier":"17555886","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"},"parentOrganization":{"@type":"Organization","name":"Dimau Group","url":"https://dimau-fintech.com/"}}</script>
 <style>
 :root{--ink:#0A2440;--ink2:#3B5872;--ink3:#6A8399;--sky:#87CEEB;--sky2:#CDEBF8;--mist:#F2F9FD;--blue:#1F6FAE;--rule:rgba(10,36,64,.12)}
@@ -186,7 +189,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=pl1">
+<link rel="stylesheet" href="/ventures.css?v=sp1">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -201,7 +204,7 @@ a{color:inherit}
  <div class="gpop" id="gp" role="status" hidden></div>
 </section>
 <section class="gl-below" aria-label="Plan your numbers">
- <img class="gb-bg" src="/media/mj/below.webp" alt="" decoding="async" loading="lazy">
+ <img class="gb-bg" src="/media/mj/below.webp" srcset="/media/mj/below-m.webp 900w, /media/mj/below.webp 1680w" sizes="100vw" alt="" decoding="async" loading="lazy">
  <div class="journey w">
   <div class="intro"><div class="ey">DIMAU VENTURES LTD</div><h1>Keeping the future <span>simple.</span></h1>
   <p class="hs">Free UK tools to clear debt, plan a home deposit and make sense of your numbers.</p>
@@ -224,19 +227,19 @@ a{color:inherit}
  </div>
 </section>
 <section class="mj-money" aria-labelledby="mj-money-title"><div class="w mj-money-in">
- <img src="/media/mj/kitchen.webp" alt="A couple at their kitchen table looking at a phone together, relieved" width="1200" height="800" loading="lazy" decoding="async">
+ <img src="/media/mj/kitchen.webp" srcset="/media/mj/kitchen-m.webp 640w, /media/mj/kitchen.webp 1200w" sizes="(max-width:767px) 90vw, 560px" alt="A couple at their kitchen table looking at a phone together, relieved" width="1200" height="800" loading="lazy" decoding="async">
  <div class="mj-copy"><p class="ey">Money tools</p><h2 id="mj-money-title">See the way out, then take it.</h2>
  <nav aria-label="Money tools"><a href="https://mydebtcalculator.app/">Find your debt-free date <span aria-hidden="true">→</span></a><a href="https://fhtbcalculator.co.uk/">Plan a forces home deposit <span aria-hidden="true">→</span></a><a href="#sandbox">Try your monthly payment <span aria-hidden="true">↑</span></a></nav></div>
 </div></section>
 <section class="mj-built" aria-labelledby="mj-built-title"><div class="w">
  <p class="ey">Built for real life</p><h2 id="mj-built-title">Simple tools for busy UK lives.</h2>
  <div class="mj-grid">
-  <figure class="mj-panel"><img src="/media/mj/home.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Closer to home.</strong><span>Know what your deposit needs to be, and when.</span></figcaption></figure>
-  <figure class="mj-panel"><img src="/media/mj/commute.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Two minutes, any phone.</strong><span>Plain answers on the way to work.</span></figcaption></figure>
-  <figure class="mj-panel"><img src="/media/mj/paperwork.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Yours to keep.</strong><span>No sign-up. Your figures stay on your device.</span></figcaption></figure>
+  <figure class="mj-panel"><img src="/media/mj/home.webp" srcset="/media/mj/home-m.webp 640w, /media/mj/home.webp 1200w" sizes="(max-width:767px) 90vw, 560px" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Closer to home.</strong><span>Know what your deposit needs to be, and when.</span></figcaption></figure>
+  <figure class="mj-panel"><img src="/media/mj/commute.webp" srcset="/media/mj/commute-m.webp 640w, /media/mj/commute.webp 1200w" sizes="(max-width:767px) 90vw, 560px" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Two minutes, any phone.</strong><span>Plain answers on the way to work.</span></figcaption></figure>
+  <figure class="mj-panel"><img src="/media/mj/paperwork.webp" srcset="/media/mj/paperwork-m.webp 640w, /media/mj/paperwork.webp 1200w" sizes="(max-width:767px) 90vw, 560px" alt="" width="1200" height="800" loading="lazy" decoding="async"><figcaption><strong>Yours to keep.</strong><span>No sign-up. Your figures stay on your device.</span></figcaption></figure>
  </div></div></section>
 <section class="mj-banner" aria-labelledby="mj-banner-title"><a class="w mj-banner-in" href="/payments#products">
- <img src="/media/mj/future.webp" alt="" width="1680" height="720" loading="lazy" decoding="async">
+ <img src="/media/mj/future.webp" srcset="/media/mj/future-m.webp 900w, /media/mj/future.webp 1680w" sizes="(max-width:767px) 100vw, 1140px" alt="" width="1680" height="720" loading="lazy" decoding="async">
  <span class="mj-banner-tx"><span class="ey">Dimau tools</span><span id="mj-banner-title" class="mj-banner-h">A simpler future, one tool at a time.</span><span class="mj-go">See all tools <span aria-hidden="true">→</span></span></span>
 </a></section>
 <section class="bs" id="brands"><div class="w"><h2>Your financial tools</h2><div class="directory">
@@ -266,10 +269,10 @@ a{color:inherit}
 <script>(function(){var m=innerWidth<700;document.querySelectorAll('video[data-d]').forEach(function(v){v.src=m&&v.dataset.m?v.dataset.m:v.dataset.d;if(m&&v.dataset.mp)v.poster=v.dataset.mp});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px'});
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
-<script src="/ventures.js?v=1677" defer></script>
+<script src="/ventures.js?v=sp1" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
 (function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx),#gp';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"/vendor/three-0.170.0/three.module.min.js","three/addons/":"/vendor/three-0.170.0/addons/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';

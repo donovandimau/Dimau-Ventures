@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Faster loading
+
+Donovan: "go" (after the speed plan). Globe engine (three.js r170 and the 7 add-ons it uses) now served from this site (`vendor/three-0.170.0/`) instead of jsdelivr, with an early preload. Manrope and Lexend were named in the CSS but never loaded (the page fell back to system fonts); they are now self-hosted in `fonts/` (6 small woff2 files, swap so text shows straight away). Phones get smaller copies of the six big photos (`media/mj/*-m.webp`, 17–45KB instead of 51–124KB) via srcset. `cloudflare/_headers`: browsers keep vendor, fonts, ventures.css and ventures.js for a year (always bump `?v=` when those two change) and photos for a week. Files: `index.html` (css/js v=sp1), `cloudflare/_headers`, `vendor/`, `fonts/`, `media/mj/*-m.webp`.
+
 ## 2026-12-01 — Claude — Live Pulse on the home page; old topic box removed
 
 Donovan (screenshot of the Pulse card and the blurred Money/Home/Bills/Planning box): "remove this, and bring the pulse page". Removed the Pulse link card and the old "atlas" box (its canvas, topic buttons and pop-out card) and their script in `ventures.js`, keeping the planner code. Added a "Dimau Ventures Pulse" section after Your financial tools with the live Pulse page shown in a rounded 16:9 frame (78% of screen height on phones) and an "Open full screen" button. Pulse had to allow this: donovandimau/dimau-pulse `frontend/_headers` now lists https://dimauventures.com and www in frame-ancestors (separate PR there). Files: `index.html`, `ventures.js`, `ventures.css` (v=pl1).
