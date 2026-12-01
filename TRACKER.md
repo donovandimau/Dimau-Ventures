@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Globe is the top section, planner on it
+
+Donovan (screenshot): "remove the top box header and move the contents on the globe box". The dark planner box at the top is gone as a separate section: the globe now draws behind the heading and planner in the top section (id gx), the planner panel is see-through frosted, and the separate globe section and its caption are removed. The heading and planner now scale up on very wide screens like the rest of the page, and the section grows to fit them. Files: `index.html`, `ventures.css` (v=gx3).
+
 ## 2026-12-01 — Claude — Globe section sized in step with the page
 
 Donovan: "the globe is outsized". On very wide screens the page scales up by width; the globe section used a share of the window height instead, so it filled the screen. It is now 520 design pixels tall scaled with the page (at most two thirds of the window), and its caption scales with the page. Files: `index.html`, `ventures.css` (v=gx2).
