@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Phone fixes
+
+Donovan: "do it" (phone check first). Checked the whole home page in a 390px phone frame. Fixed: brand name wrapped onto three lines (now one line, tagline hidden, smaller logo, Explore button kept on screen down to ~330px); grey scrollbar with arrows under the photo-card rail (hidden, swipe still works); globe pop-up ran off the right edge, was hard to read over the bright globe and had no close (on phones it is now a solid frosted bottom sheet, up to 80% of the screen, scrollable, with a 44px close button; top row figures sized to fit). Files: `index.html`, `ventures.css` (v=ph1).
+
 ## 2026-12-01 — Claude — Section under the globe: Midjourney backdrop
 
 Donovan (screenshot of the heading box and planner under the globe): "Tidy this up and make it visually exciting, through midjourney". New full-bleed Midjourney backdrop `media/mj/below.webp` (his account): a glowing staircase of light rising out of a dark maze of floating paper bills towards a dawn city, a couple walking up it. Dark fade on the left and top/bottom so it blends into the globe and the page. Heading is no longer in a box: larger, "simple." in a sky-blue gradient, with three glass chips (Free to use, No sign-up, 100% in your browser) replacing the line under the planner. Planner is a stronger frosted glass card over the image. Phones: image behind with a darker wash. Files: `index.html`, `ventures.css` (v=gb1), `media/mj/below.webp`.

@@ -186,7 +186,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=gb1">
+<link rel="stylesheet" href="/ventures.css?v=ph1">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -397,7 +397,7 @@ function facts(list,key){var out=list.slice();if(key==='travel'){var u=num('gbp-
 var MAIN={rate:['boe-bank-rate','Bank Rate',''],infl:['ons-cpi','UK inflation',''],usd:['gbp-usd','£1 in US dollars','$'],eur:['gbp-eur','£1 in euros','€'],oil:['brent','Brent crude oil',''],ftse:['ftse-100','FTSE 100',''],gold:['gold','Gold','']};
 function body(txt,isCat){var figs=[],c,x='',l=PULSE,key='economy';if(isCat){figs=CAT[txt]||[];c='Topic';x=CATX[txt]||'';l=CATL[txt]||PULSE;key=CATT[txt]||'economy'}else{for(var i=0;i<G.length;i++)if(G[i].k.test(txt)){figs=G[i].f;c=G[i].c;x=G[i].x;l=G[i].l;key=G[i].t;break}if(!c)c='Everyday life'}
  var tp=T[key]||T.economy,src=tp.img?IMG+tp.img+'.webp':'/media/mj/future.webp';
- var h='<div class="gp-ph"><img src="'+src+'" alt="" decoding="async"><div class="gp-top"><span class="gp-c">'+esc(c)+'</span><span class="gp-live"><i></i>Live</span></div><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b></div>';
+ var h='<button type="button" class="gp-close" aria-label="Close">×</button><div class="gp-ph"><img src="'+src+'" alt="" decoding="async"><div class="gp-top"><span class="gp-c">'+esc(c)+'</span><span class="gp-live"><i></i>Live</span></div><b class="gp-h">'+esc(isCat?txt.charAt(0)+txt.slice(1).toLowerCase():txt)+'</b></div>';
  if(!D)return h+'<p class="gp-x">Loading live figures…</p>';
  var m=MAIN[figs[0]||'infl'];
  h+='<div class="gk-row">'+kpi('boe-bank-rate','Bank Rate')+kpi('ons-cpi','Inflation')+kpi('gbp-usd','£1 =','$')+'</div>';
@@ -410,7 +410,7 @@ function show(el,x,y){if(+getComputedStyle(el).opacity<.25)return;clearTimeout(h
 function hide(){hideT=setTimeout(function(){gp.hidden=true;cur=null},180)}
 lb.addEventListener('pointerover',function(e){var el=e.target.closest('span');if(el&&e.pointerType==='mouse')show(el,e.clientX,e.clientY)});
 lb.addEventListener('pointerout',function(e){if(e.pointerType==='mouse'&&!(e.relatedTarget&&gp.contains(e.relatedTarget)))hide()});
-gp.addEventListener('pointerenter',function(){clearTimeout(hideT)});addEventListener('scroll',function(){if(!gp.hidden){gp.hidden=true;cur=null}},{passive:true});gp.addEventListener('pointerleave',hide);
+gp.addEventListener('pointerenter',function(){clearTimeout(hideT)});gp.addEventListener('click',function(e){if(e.target.closest('.gp-close')){gp.hidden=true;cur=null}});addEventListener('scroll',function(){if(!gp.hidden){gp.hidden=true;cur=null}},{passive:true});gp.addEventListener('pointerleave',hide);
 lb.addEventListener('click',function(e){var el=e.target.closest('span');if(el){e.stopPropagation();show(el,e.clientX,e.clientY)}});
 document.addEventListener('click',function(e){if(!gp.hidden&&!gp.contains(e.target)&&!e.target.closest('#lb span'))gp.hidden=true});
 })();</script>
