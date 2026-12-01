@@ -1,3 +1,7 @@
+## 2026-12-01 — Claude — Glass cards with live data on the globe
+
+Donovan: "it blocks the globe view. make it all glassmorphic pop up boxes with data, graphs and information on them" (sent four glass dashboard references). The top section is now three columns over the globe with the middle left clear: left, a frosted glass heading card and four live data cards (Bank Rate with line, UK inflation with 12-month bars, £1 in US dollars with change and line, FTSE 100 with change and area line); right, the planner as a compact frosted glass card (chart legend and the how-it-is-calculated box hidden on the globe) and a card with the latest Bank of England headline. Figures come live from Dimau Ventures Pulse (pulse.dimauventures.com/api/pulse, open to any site); if it cannot be reached the data cards simply do not show. Phones: heading, a clear globe gap, the data cards as a swipe row, then the planner. Files: `index.html`, `ventures.css` (v=gl1).
+
 ## 2026-12-01 — Claude — Globe is the top section, planner on it
 
 Donovan (screenshot): "remove the top box header and move the contents on the globe box". The dark planner box at the top is gone as a separate section: the globe now draws behind the heading and planner in the top section (id gx), the planner panel is see-through frosted, and the separate globe section and its caption are removed. The heading and planner now scale up on very wide screens like the rest of the page, and the section grows to fit them. Files: `index.html`, `ventures.css` (v=gx3).
