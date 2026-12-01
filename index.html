@@ -186,7 +186,7 @@ a{color:inherit}
 .kx::after{z-index:1}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=gx2">
+<link rel="stylesheet" href="/ventures.css?v=gx3">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -196,7 +196,8 @@ a{color:inherit}
  <a class="bt" href="/#brands">Explore</a>
 </div></header>
 <main>
-<section class="vis hv kx" id="kx" aria-label="Dimau Ventures">
+<section class="vis hv kx" id="gx" aria-label="Dimau Ventures">
+ <canvas id="fx" aria-label="A live sphere of connected data points you can turn"></canvas><div id="lb" aria-hidden="true"></div>
  <div class="journey w">
   <div class="intro"><div class="ey">DIMAU VENTURES LTD</div><h1>Keeping the future simple.</h1>
   <p class="hs">Free UK tools to clear debt, plan a home deposit and make sense of your numbers.</p>
@@ -216,10 +217,6 @@ a{color:inherit}
     <p class="trust">No sign-up. No tracking. Runs 100% in your browser.</p>
   </section>
  </div>
-</section>
-<section class="gx" id="gx" aria-label="Everything that touches your money, connected">
- <canvas id="fx" aria-label="A live sphere of connected data points you can turn"></canvas><div id="lb" aria-hidden="true"></div>
- <div class="gx-ov"><div class="w"><div><div class="ey">Life in the UK, connected</div><p class="gx-h">Every bill, rate and deadline that touches your money.</p></div><a class="bt" href="https://pulse.dimauventures.com/">See it live in Pulse <span class="ar">→</span></a></div></div>
 </section>
 <section class="mj-money" aria-labelledby="mj-money-title"><div class="w mj-money-in">
  <img src="/media/mj/kitchen.webp" alt="A couple at their kitchen table looking at a phone together, relieved" width="1200" height="800" loading="lazy" decoding="async">
@@ -266,7 +263,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
 <script src="/ventures.js?v=1677" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
-(function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx):not(.gx),.gx-ov>.w';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
+(function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx),.journey';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
 import * as THREE from 'three';
@@ -344,7 +341,7 @@ for(i=0;i<44;i++)for(j=i+1;j<44;j++){a=n[i];b=n[j];if(Math.hypot(a[0]-b[0],a[1]-
 x.strokeStyle='#fff';x.fillStyle='#02060d';x.lineWidth=1.6;for(i=0;i<44;i++){a=n[i];b=(a[2]+1)/2;x.globalAlpha=.3+.7*b;x.beginPath();x.arc(X+a[0]*R,Y-a[1]*R,3+2.5*b,0,7);x.fill();x.stroke()}}
 window.kxStill=function(){if(c||!k||!f||k.classList.contains('on'))return;c=document.createElement('canvas');c.className='fs';c.setAttribute('aria-hidden','true');k.insertBefore(c,f);draw();addEventListener('resize',draw)};
 setTimeout(window.kxStill,6000)})();</script>
-<script>/* Globe section: keep it in proportion with the rest of the page (the page scales up on very wide screens). */
-(function(){function size(){var g=document.getElementById('gx');if(!g)return;var z=innerWidth/1440;z=z>1.1?Math.min(z,6):1;var h=Math.round(Math.min(520*z,innerHeight*.66));if(g.style.height!==h+'px'){g.style.height=h+'px';dispatchEvent(new Event('resize'))}}addEventListener('resize',function(){requestAnimationFrame(size)});size()})();</script>
+<script>/* Globe top section: grow to fit the planner after the page scales it up on wide screens. */
+(function(){function fit(){var g=document.getElementById('gx'),j=g&&g.querySelector('.journey');if(!j)return;g.style.minHeight='';var h=Math.ceil(j.getBoundingClientRect().height);if(h>g.clientHeight){g.style.minHeight=h+'px';dispatchEvent(new Event('resize'))}}addEventListener('load',fit);addEventListener('resize',function(){clearTimeout(fit.t);fit.t=setTimeout(fit,150)});setTimeout(fit,300)})();</script>
 </body>
 </html>
