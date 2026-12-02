@@ -212,3 +212,18 @@
 .pl-frame{position:relative;border-radius:28px;overflow:hidden;background:#030912;box-shadow:0 30px 70px -30px rgba(10,36,64,.6);border:1px solid rgba(10,36,64,.12);aspect-ratio:16/9;min-height:520px}
 .pl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media(max-width:767px){.pulse-live{padding:8px 0 56px}.pl-frame{aspect-ratio:auto;height:78svh;min-height:480px;border-radius:22px}.pl-head .bt{width:100%;justify-content:center;min-height:48px}}
+/* Photos shown whole: every photo box has the photo's own shape (owner rule, 2 Dec 2026). below/future are 1680x720, panels 1200x800. */
+.gl-below{padding-top:0}
+.gl-below::before{display:none}
+.gb-bg{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1680/720;object-fit:cover;object-position:50% 50%;z-index:auto;margin:0 0 48px}
+.gl-below .journey{min-height:0}
+.mj-banner-in{min-height:0;aspect-ratio:1680/720}
+@media(max-width:767px){.gl-below{padding-top:0}.gb-bg{object-position:50% 50%;margin-bottom:28px}
+ .mj-panel{aspect-ratio:auto;display:flex;flex-direction:column}
+ .mj-panel img{position:static;inset:auto;height:auto;aspect-ratio:3/2;z-index:auto}
+ .mj-panel::after{display:none}
+ .mj-panel figcaption{position:static;padding:16px 18px 20px}
+ .mj-banner-in{aspect-ratio:auto;background:#071b31}
+ .mj-banner-in img{position:static;inset:auto;height:auto;aspect-ratio:1680/720;z-index:auto}
+ .mj-banner-in::after{display:none}
+ .mj-banner-tx{position:static;padding:18px 20px 22px}}
