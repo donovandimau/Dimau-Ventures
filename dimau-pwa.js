@@ -76,10 +76,17 @@
           if (document.querySelector('.dp-update')) return;
           const d = document.createElement('div'); d.className = 'dp-update';
           d.innerHTML = '<span style="flex:1">A new version is ready.</span><button class="dp-btn">Reload</button>';
-          d.querySelector('button').onclick = () => { window.__dimauWantReload = true; reg.waiting && reg.waiting.postMessage({ type: 'SKIP_WAITING' }); };
+          d.querySelector('button').onclick = () => { window.__dimauWantReload = true; if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); else location.reload(); };
           document.body.appendChild(d);
         };
         if (reg.waiting) bar();
+        // Phones bring an installed app back without reloading it, so also look for a new
+        // version whenever it returns to the screen (online, at most every 15 minutes).
+        let lastCheck = Date.now();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible' || !navigator.onLine || Date.now() - lastCheck < 9e5) return;
+          lastCheck = Date.now(); reg.update().catch(() => {});
+        });
         reg.addEventListener('updatefound', () => {
           const w = reg.installing; if (!w) return;
           w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) bar(); });
