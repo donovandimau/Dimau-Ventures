@@ -1,7 +1,11 @@
 name: Service worker version
 # Fails if a file the service worker keeps on phones changed without a new VERSION in sw.js.
+# Pull requests: compared with the base branch. Direct pushes to main: compared with the commit
+# before the push, so a push that skipped the bump shows a red mark on main (it blocks nothing).
 on:
   pull_request:
+  push:
+    branches: [main, master]
 permissions:
   contents: read
 jobs:
@@ -15,4 +19,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node scripts/check-sw-version.mjs "origin/${{ github.base_ref }}"
+      - name: Check VERSION
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then base="origin/$BASE_REF"; else base="$BEFORE"; fi
+          if [ "$EVENT" = "push" ] && { [ -z "$base" ] || echo "$base" | grep -qE '^0+$' || ! git cat-file -e "$base^{commit}" 2>/dev/null; }; then
+            echo "No earlier commit to compare with (new branch or force push); nothing to check."; exit 0
+          fi
+          node scripts/check-sw-version.mjs "$base"
