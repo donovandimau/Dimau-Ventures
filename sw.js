@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-ventures';
-const VERSION = '2026-12-05-version-report';            // bump on every release — this is what tells returning phones a new version exists
+const VERSION = '2026-12-06-sw-version';            // bump on every release — this is what tells returning phones a new version exists
 const PRECACHE = ['/dimau-pwa.js'];   // the page itself is NOT precached: precache would serve a stale copy before the network-first route ever runs
 
 workbox.setConfig({ debug: false });
@@ -45,3 +45,6 @@ workbox.routing.registerRoute(({ url }) => /supabase\.co|stripe\.com/.test(url.h
 // The "Reload" button on the update bar sends this.
 self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
 workbox.core.clientsClaim();
+
+// Tells the page which version this service worker is; dimau-pwa.js reports it once a day (app_version).
+self.addEventListener('message', e => { if (e.data && e.data.type === 'GET_VERSION' && e.ports && e.ports[0]) e.ports[0].postMessage({ version: String(VERSION) }); });
