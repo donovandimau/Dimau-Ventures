@@ -34,6 +34,18 @@ for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html',
 }
 check(read('sitemap.xml').includes('<loc>https://dimauventures.com/trust</loc>'), 'sitemap.xml: /trust missing');
 
+// 2b. Companies House shows no group owner (Donovan is the person with significant control), so no page may
+// call the company "part of Dimau Group" or mark Dimau Group as its parent in the schema. Say
+// "under common ownership with Dimau Group" instead.
+for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html']) {
+  const html = read(page);
+  check(!/part of Dimau Group/i.test(html), `${page}: says "part of Dimau Group"; use "under common ownership with Dimau Group"`);
+  check(!/UK home of Dimau Group/i.test(html), `${page}: says "UK home of Dimau Group"; use "under common ownership with Dimau Group"`);
+  check(!/"parentOrganization"/.test(html), `${page}: schema names a parentOrganization; there is no group owner`);
+}
+check(trust.includes('<td>Dimau Ventures Ltd, under common ownership with Dimau Group</td>'),
+  'trust.html: company row should say "under common ownership with Dimau Group"');
+
 // 3. Every rate on /trust has a date (a <time> or the live note).
 const rows = trust.match(/<tr class="rate">[\s\S]*?<\/tr>/g) || [];
 check(rows.length >= 10, `trust.html: expected at least 10 rate rows, found ${rows.length}`);
