@@ -18,14 +18,57 @@ https://dimauventures.com/
 # Speed (1 Dec 2026): files whose name or ?v= changes on every update are kept by browsers for a year.
 # Keep bumping ?v= on ventures.css / ventures.js whenever they change.
 /vendor/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 /ventures.css
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 /ventures.js
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 /media/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /dimau-logo.png
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Speed (6 Dec 2026, fleet sweep): scripts, styles, pictures and fonts without their own rule above were sent with max-age=0.
+# Browsers now keep scripts/styles an hour and pictures/fonts a day, refreshing in the background. Rules apply sorted by their text,
+# so the more exact rules above (/vendor/*, /fonts/*, /ventures.*, /dimau-logo.png) come later and replace these (each starts with ! Cache-Control).
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.css
+  ! Cache-Control
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpeg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.avif
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.woff2
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+# The service worker and the Ops build marker must always be checked fresh.
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache
+/ops-build.json
+  ! Cache-Control
+  Cache-Control: no-cache
