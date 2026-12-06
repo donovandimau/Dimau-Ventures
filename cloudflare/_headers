@@ -30,6 +30,7 @@ https://dimauventures.com/
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 /media/*
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 /dimau-logo.png
   ! Cache-Control
