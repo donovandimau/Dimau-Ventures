@@ -23,10 +23,12 @@ function savePlan() {
   try { localStorage.setItem(storageKey, JSON.stringify({mode, inputs})); } catch { /* Session only. */ }
 }
 function payoff(debt, apr, payment) {
-  const rate = Math.expm1(Math.log1p(apr/100)/12);
+  // Match My Debt Calculator’s monthly approximation and half-penny tolerance.
+  const rate = apr/100/12;
   const balances = [debt];
   let balance = debt, interest = 0;
-  while (balance > 0.00001) {
+  while (balance > 0.005) {
+    if (balances.length > 600) return null;
     const charge = balance*rate;
     const instalment = payment ?? Math.max(100,balance*.03);
     if (instalment <= charge) return null;
@@ -65,12 +67,13 @@ function updatePlan() {
   if (mode === 'debt') {
     const baseline = payoff(debt,apr,null), plan = payoff(debt,apr,payment);
     updateReminder(plan?.months);
-    const duration = Math.max(baseline.months,plan?.months ?? 0);
+    const duration = Math.max(baseline?.months ?? 0,plan?.months ?? 0);
     for (const [id,series] of [['base-line',baseline],['plan-line',plan]]) {
       chartLine(id,(series?.balances ?? []).map((b,i)=>[i,b]),duration,debt);
     }
-    let comparison = 'The payment does not cover the interest.';
-    if (plan) {
+    let comparison = plan ? 'The baseline runs beyond 50 years.' :
+      payment <= debt*apr/1200 ? 'The payment does not cover the interest.' : 'This plan runs beyond 50 years.';
+    if (plan && baseline) {
       const difference = baseline.interest-plan.interest;
       const months = baseline.months-plan.months;
       comparison = Math.abs(difference)<.5 ? 'Same interest as baseline' : difference > 0 ? 'Save '+money(difference)+' in interest' : money(-difference)+' more interest';
@@ -78,8 +81,8 @@ function updatePlan() {
     }
     result('Estimated debt-free date',plan ? monthAfter(plan.months) : 'Increase the payment',comparison,
       plan ? money(plan.interest)+' total interest over '+plan.months+' months.' : '',
-      'Baseline (dashed) · '+baseline.months+' months   /   Your plan · '+(plan ? plan.months+' months' : 'no payoff'),
-      'Monthly rate = (1 + APR ÷ 100)^(1/12) − 1. Each month we add opening balance × monthly rate, then subtract the payment, limited to the amount owed. Baseline pays the greater of £100 or 3% of that month’s opening balance. Your plan pays the chosen amount. Assumes fixed APR, no fees and no new borrowing.');
+      (baseline ? 'Baseline (dashed) · '+baseline.months+' months' : 'Baseline beyond 50 years')+'   /   Your plan · '+(plan ? plan.months+' months' : 'no payoff within 50 years'),
+      'Like My Debt Calculator, we estimate the monthly rate as APR ÷ 100 ÷ 12. The first payment is next month. We show up to 50 years. Each month we add opening balance × monthly rate, then subtract the payment, limited to the amount owed. Baseline pays the greater of £100 or 3% of that month’s opening balance. Your plan pays the chosen amount. Assumes fixed APR, no fees and no new borrowing.');
   } else {
     const target = price*.1, gap = Math.max(0,target-savings-advance), months = Math.ceil(gap/monthly);
     updateReminder(months);
@@ -138,7 +141,8 @@ function showFields() {
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click',() => {mode=button.dataset.mode;showFields();savePlan();}));
 byId('download-plan').addEventListener('click',() => {
   const now = new Date();
-  const start = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const first = new Date(now.getFullYear(),now.getMonth()+1,1);
+  const start = first.getFullYear()+'-'+String(first.getMonth()+1).padStart(2,'0');
   const plan = {debts:[{name:'Ventures balance',bal:inputs.debt,apr:inputs.apr,min:0}],
     budget:inputs.payment,method:'avalanche',start,example:false,currency:'GBP'};
   const blob = new Blob([JSON.stringify({app:'MyDebtCalculator',version:1,plan})],{type:'application/json'});
