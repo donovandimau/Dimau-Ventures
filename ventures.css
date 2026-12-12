@@ -227,3 +227,38 @@
  .mj-banner-in img{position:static;inset:auto;height:auto;aspect-ratio:1680/720;z-index:auto}
  .mj-banner-in::after{display:none}
  .mj-banner-tx{position:static;padding:18px 20px 22px}}
+
+/* Calculator first. Keep the landing screen independent of WebGL. */
+.hd.dk:not(.s){background:#071725}
+.gl-below {padding:clamp(22px,4vw,60px) 0;background:radial-gradient(ellipse at 12% 35%,#103853,transparent 65%),#061421}
+.gl-below .journey {align-items:start}
+.gl-below .intro {padding-top:clamp(36px,8vw,112px)}
+.gl-below .intro .hs {max-width:38ch;line-height:1.5}
+.quick-links,.next-links {display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+.quick-links {margin:24px 0 12px;font-weight:700}
+.quick-links a,.next-links a,#calendar {color:#9ce9ec;text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+#calendar {font:inherit;background:none;border:none;cursor:pointer}
+.privacy-line {max-width:46ch;color:#b7d2e0;font-size:.87rem}
+.gl-below #sandbox {padding:0;background:transparent;min-width:0}
+#sandbox #planner-title {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#sandbox .modes button {flex:1;min-height:44px;padding-inline:8px}
+#sandbox details summary {padding:10px 0}
+#guidance {border-block:1px solid #ffffff36;padding:12px 0;font-size:.92rem;margin:4px 0 10px}
+#guidance small {color:#c3d6df}
+#sandbox #sliders input {min-height:29px}
+#gx.kx.vis {margin-top:0}
+#sandbox a:focus-visible,#sandbox button:focus-visible,.quick-links a:focus-visible {outline:3px solid #fff;outline-offset:3px}
+@media(max-width:767px) {
+  .gl-below .intro {padding:0}
+  .gl-below .intro h1 {font-size:clamp(1.6rem,7vw,2.2rem)!important;margin:0 0 8px}
+  .gl-below .intro .hs,.gl-below .intro .ey {display:none}
+  .quick-links {font-size:.85rem;gap:4px 12px;margin:0}
+  .privacy-line {font-size:.76rem;margin:5px 0 0}
+  #sandbox .modes button {font-size:.86rem}
+  #sliders label {font-size:.9rem;gap:4px}
+  #sandbox .actions>* {flex:auto;justify-content:center}
+}
+@media print {
+  main > :not(.gl-below), #guidance, #sandbox #reminder {display:none!important}
+  .gl-below,.gl-below .journey {background:white;display:block;padding:0}
+}

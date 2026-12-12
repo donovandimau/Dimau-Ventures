@@ -1,3 +1,7 @@
+## 2026-12-12 — Codex — UK calculator entry (2526)
+
+Debt and home planner first, optional FHTB advance passed to the full comparison, zero APR, calendar export and private email/WhatsApp drafts. Guidance links carry no referral IDs. Pulse and the existing directory remain below. Group linked in footer.
+
 ## 2026-12-08 — Claude — One shared Dimau Group footer (Ops task 2421)
 
 Owner wants the same Dimau Group footer on every site, drawn by the shared `https://volau.dimau-fintech.com/dimau-consistency.js`. Every page hid it with `.dimau-group-foot{display:none!important}` and carried its own "Dimau Group" logo link (`.gp`) in the footer. Both removed on index, about, defence, payments, privacy, terms and trust; the pages now load the volau script, and the old local copy `dimau-consistency.js` is deleted. The legal line ("Dimau Ventures Ltd, under common ownership with Dimau Group …") and the footer links are unchanged. sw.js VERSION `2026-12-08-shared-footer`. Checked at 1280x900 and 375x812: one footer, centred, logo loads, nothing covers it, no sideways scroll.
