@@ -125,14 +125,14 @@
 .gp-x{margin:10px 0 0;color:#d6ecf7}
 .gp-go{display:inline-flex;align-items:center;min-height:40px;margin-top:10px;padding:0 14px;border-radius:99px;background:#fff;color:#0a2440;font-weight:600;text-decoration:none;font-size:.82rem}
 /* heading and planner sit below the globe on the same night sky */
-.gl-below{background:linear-gradient(180deg,#030912,#071320 60%,#0b1b29);color:#f2fbff;padding:56px 0 64px}
+.gl-below{background:linear-gradient(180deg,#030912,#071320 60%,#0b1b29);color:#f2fbff}
 .gl-below .journey{min-height:0;padding-block:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .gl-below .intro h1{color:#fff;font-size:clamp(2rem,4vw,3.2rem)!important;line-height:1.02;margin:14px 0 12px}
 .gl-below .intro .hs{color:#d6ecf7}
 .gl-below .intro .ey{color:#87CEEB}
 .gl-below .gl,.gl-below #planner{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.18);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .gl-below .intro.gl{padding:26px}
-@media(max-width:767px){.gl-below{padding:36px 0 40px}.gl-below .journey{grid-template-columns:1fr;gap:16px}#gp{width:min(280px,calc(100vw - 32px))}#gx.kx.vis{height:78svh}}
+@media(max-width:767px){.gl-below .journey{grid-template-columns:1fr;gap:16px}#gp{width:min(280px,calc(100vw - 32px))}#gx.kx.vis{height:78svh}}
 /* Pop-up as a glass mini-dashboard (1 Dec 2026) */
 .gp-top{display:flex;justify-content:space-between;align-items:center}
 .gp-live{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:#b9e6c9}
@@ -178,7 +178,7 @@
 .gf span{font-size:.68rem;line-height:1.35;color:#d6ecf7}
 .gf small{font-size:.6rem;color:#8fb0c2}
 /* Section under the globe: Midjourney backdrop, open headline, cleaner glass planner (1 Dec 2026) */
-.gl-below{position:relative;isolation:isolate;overflow:hidden;padding:88px 0 96px;background:#030912}
+.gl-below{position:relative;isolation:isolate;overflow:hidden;background:#030912}
 .gb-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
 .gl-below::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#030912 0%,rgba(3,9,18,.25) 18%,rgba(3,9,18,.15) 70%,#071320 100%),linear-gradient(90deg,rgba(3,9,18,.9) 0%,rgba(3,9,18,.55) 38%,rgba(3,9,18,.15) 70%,rgba(3,9,18,.35) 100%)}
 .gl-below .journey{min-height:600px;align-items:center}
@@ -192,7 +192,7 @@
 .gl-below #planner{background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);border-radius:26px;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2)}
 .gl-below #chart{height:64px}
 .gl-below #sandbox .trust{display:none}
-@media(max-width:767px){.gl-below{padding:56px 0 48px}.gl-below .journey{min-height:0}.gb-bg{object-position:70% 50%}.gl-below::before{background:linear-gradient(180deg,#030912 0%,rgba(3,9,18,.55) 25%,rgba(3,9,18,.7) 60%,#071320 100%)}.gb-chips li{min-width:0;flex:1}}
+@media(max-width:767px){.gl-below .journey{min-height:0}.gb-bg{object-position:70% 50%}.gl-below::before{background:linear-gradient(180deg,#030912 0%,rgba(3,9,18,.55) 25%,rgba(3,9,18,.7) 60%,#071320 100%)}.gb-chips li{min-width:0;flex:1}}
 /* Phone fixes (1 Dec 2026): one-line brand, hidden rail scrollbar, pop-up as a bottom sheet with close button */
 .gp-close{display:none}
 .mj-grid{scrollbar-width:none}.mj-grid::-webkit-scrollbar{display:none}
@@ -213,12 +213,12 @@
 .pl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 @media(max-width:767px){.pulse-live{padding:8px 0 56px}.pl-frame{aspect-ratio:auto;height:78svh;min-height:480px;border-radius:22px}.pl-head .bt{width:100%;justify-content:center;min-height:48px}}
 /* Photos shown whole: every photo box has the photo's own shape (owner rule, 2 Dec 2026). below/future are 1680x720, panels 1200x800. */
-.gl-below{padding-top:0}
+
 .gl-below::before{display:none}
 .gb-bg{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1680/720;object-fit:cover;object-position:50% 50%;z-index:auto;margin:0 0 48px}
 .gl-below .journey{min-height:0}
 .mj-banner-in{min-height:0;aspect-ratio:1680/720}
-@media(max-width:767px){.gl-below{padding-top:0}.gb-bg{object-position:50% 50%;margin-bottom:28px}
+@media(max-width:767px){.gb-bg{object-position:50% 50%;margin-bottom:28px}
  .mj-panel{aspect-ratio:auto;display:flex;flex-direction:column}
  .mj-panel img{position:static;inset:auto;height:auto;aspect-ratio:3/2;z-index:auto}
  .mj-panel::after{display:none}
@@ -230,7 +230,7 @@
 
 /* Calculator first. Keep the landing screen independent of WebGL. */
 .hd.dk:not(.s){background:#071725}
-.gl-below {padding:clamp(22px,4vw,60px) 0;background:radial-gradient(ellipse at 12% 35%,#103853,transparent 65%),#061421}
+.gl-below {padding-block:clamp(22px,4vw,60px);background:radial-gradient(ellipse at 12% 35%,#103853,transparent 65%),#061421}
 .gl-below .journey {align-items:start}
 .gl-below .intro {padding-top:clamp(36px,8vw,112px)}
 .gl-below .intro .hs {max-width:38ch;line-height:1.5}
@@ -249,6 +249,7 @@
 #gx.kx.vis {margin-top:0}
 #sandbox a:focus-visible,#sandbox button:focus-visible,.quick-links a:focus-visible {outline:3px solid #fff;outline-offset:3px}
 @media(max-width:767px) {
+  .gl-below {padding-block:22px 32px}
   .gl-below .intro {padding:0}
   .gl-below .intro h1 {font-size:clamp(1.6rem,7vw,2.2rem)!important;margin:0 0 8px}
   .gl-below .intro .hs,.gl-below .intro .ey {display:none}
@@ -260,5 +261,10 @@
 }
 @media print {
   main > :not(.gl-below), #guidance, #sandbox #reminder {display:none!important}
-  .gl-below,.gl-below .journey {background:white;display:block;padding:0}
+  .gl-below,.gl-below .journey,.gl-below #planner {
+    background:white!important;display:block;padding:0;box-shadow:none;border:none;zoom:1!important;
+  }
+  .gl-below,.gl-below #planner,.gl-below #planner * {color:#102132!important;-webkit-text-fill-color:#102132!important;text-shadow:none!important}
+  #chart #plan-line {stroke:#004f4b}
+  #chart #base-line {stroke:#526277}
 }

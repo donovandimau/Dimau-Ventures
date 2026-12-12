@@ -285,7 +285,19 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.targ
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
 <script src="/ventures.js?v=goals2" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
-(function(){var T='.hd,.kx .ov>.w,.sb,.bs,.ft,main>section:not(.kx),#gp';function fit(){var z=innerWidth/1440;z=z>1.1?Math.min(z,6):'';document.querySelectorAll(T).forEach(function(e){e.style.zoom=z});var m=document.querySelector('main'),f=m&&m.firstElementChild,h=document.getElementById('hd');if(f&&h&&!f.style.zoom)f.style.marginTop=z?(-h.getBoundingClientRect().height)+'px':''}fit();addEventListener('resize',fit)})();</script>
+// The sticky header occupies its own row. Keep the planner below it at every scale.
+(function(){
+  function fit(){
+    var scale=innerWidth/1440;
+    var zoom=scale>1.1?Math.min(scale,6):'';
+    document.querySelectorAll('.hd,.kx .ov>.w,.ft,main>section:not(.kx),#gp').forEach(function(el){
+      el.style.zoom=zoom;
+    });
+  }
+  fit();
+  addEventListener('resize',fit);
+})();
+</script>
 <script type="importmap">{"imports":{"three":"/vendor/three-0.170.0/three.module.min.js","three/addons/":"/vendor/three-0.170.0/addons/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
 const globe=document.getElementById('gx');
