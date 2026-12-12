@@ -206,3 +206,10 @@ _Seeded 2026-11-02 from the Ops Room. From here on, this file is the record for 
 - 2026-12-06 — Claude — **Accurate group wording** (Ops task 2288; red-team finding 7, owner-approved red team of 6 Dec). Companies House shows Donovan as the person with significant control and no group owner, so every footer now says "Dimau Ventures Ltd, under common ownership with Dimau Group" (was "part of Dimau Group"), the /trust company row says the same, the /payments description says "Under common ownership with Dimau Group" (was "The UK home of Dimau Group"), and the Organization schema no longer names Dimau Group as `parentOrganization`. `scripts/check-trust.mjs` now fails if any page brings the old wording or the schema parent back. sw.js VERSION 2026-12-06-common-ownership. Files: about.html defence.html index.html payments.html privacy.html terms.html trust.html sw.js scripts/check-trust.mjs TRACKER.md.
 
 - 2026-12-12 — Bot merges now start the PR checks (12 Dec 2026, Claude, Ops task 2560). `keep-prs-mergeable` pushes with GITHUB_TOKEN, and GitHub holds the pull_request runs that push starts, so checks never ran on the bot's merge commits. The bot now starts each check workflow carrying the `# keep-prs-mergeable: run-after-bot-merge` line (plus `workflow_dispatch`) on the branch, and posts its result on the PR as `<workflow> (after bot merge)`. Opted in: trust-check.yml. Same fix as myfiji PRs 285 and 288.
+
+
+## 12 December 2026 · Codex · Ops 2611 · Dimau Ventures design review
+
+The UK planner now opens with a scaled comparison of the actual debt or deposit trajectories. Both the chosen date and endpoint marker follow the existing calculator. Presets, slider logic, handoff and guidance are unchanged.
+
+12 December 2026 · Visual follow-up · Compare the two target dates on a live timeline. Checked with trust and syntax checks plus three Chrome widths with mode switches, sliders, deposit link and print view.

@@ -186,7 +186,7 @@ a{color:inherit}
 .sb{position:relative;height:min(82vh,820px);min-height:420px;background:#02060d;overflow:hidden}.sb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}.sb::before,.sb::after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}.sb::before{top:0;background:linear-gradient(#02060d,rgba(2,6,13,0))}.sb::after{bottom:0;background:linear-gradient(rgba(251,253,255,0),#FBFDFF)}.bs{padding-top:10px}
 .gk-d{font-size:.56rem;color:#8fb0c2}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=goals2">
+<link rel="stylesheet" href="/ventures.css?v=graphs1">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 </head>
 <body>
@@ -199,8 +199,21 @@ a{color:inherit}
 <section class="gl-below" aria-label="Plan your numbers">
  <div class="journey w">
   <div class="intro">
+<figure id="forecast" class="forecast-plate" hidden aria-labelledby="graph-label" aria-describedby="legend">
+      <figcaption><span id="graph-label"></span><strong id="graph-date"></strong></figcaption>
+      <div class="plot-edge"><span id="graph-high"></span><span>£0</span></div>
+      <svg id="chart" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+        <path id="graph-grid" d="M1 2H399M1 16H399M1 30H399M1 44H399M1 58H399M100 2V58M200 2V58M300 2V58"/>
+        <path id="base-line"/><path id="plan-line"/>
+        <line id="plan-point" x1="1" x2="1" y1="2" y2="58"/>
+      </svg>
+      <div class="time-axis"><span>Now</span><span id="graph-end"></span></div>
+      <p id="legend"></p>
+      <a href="#sandbox">Adjust the figures ↓</a>
+    </figure>
+
     <div class="ey">UK MONEY TOOLS · FREE TO USE</div>
-    <h1>When will you <span>get there?</span></h1>
+    <h1>Compare two <span>timelines</span></h1>
     <p class="hs">Find your debt-free date or see when you could have a home deposit. Change a payment to see what a difference it makes.</p>
     <p class="quick-links"><a href="https://mydebtcalculator.app/">My Debt Calculator ↗</a><a href="https://fhtbcalculator.co.uk/">Forces Help to Buy ↗</a></p>
     <p class="privacy-line">No sign-up. Your figures stay in this browser until you choose to share or open a full plan.</p>
@@ -227,8 +240,7 @@ a{color:inherit}
         </div>
         <small>General information. These guidance links pay us no commission.</small>
       </aside>
-      <svg id="chart" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path id="base-line"/><path id="plan-line"/></svg>
-      <p id="legend"></p><p class="disclaimer">Illustrative estimate.</p><details><summary>How this is calculated</summary><p id="assumptions"></p></details>
+      <p class="disclaimer">Illustrative estimate.</p><details><summary>How this is calculated</summary><p id="assumptions"></p></details>
       <details id="debt-transfer"><summary>Download a backup of these figures</summary><p>Open My Debt Calculator above to continue with these figures. You can also save a backup file.</p><button id="download-plan">Download plan file</button></details>
       <p id="home-transfer" hidden>Open the comparison to carry over your price and cash deposit. Check your advance, mortgage rate and buying costs there.</p>
     </div><noscript>Use the links below to open the full calculators.</noscript>
@@ -283,7 +295,7 @@ a{color:inherit}
 <script>(function(){var m=innerWidth<700;document.querySelectorAll('video[data-d]').forEach(function(v){v.src=m&&v.dataset.m?v.dataset.m:v.dataset.d;if(m&&v.dataset.mp)v.poster=v.dataset.mp});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px'});
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
-<script src="/ventures.js?v=aligned3" defer></script>
+<script src="/ventures.js?v=graphs1" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
 // The sticky header occupies its own row. Keep the planner below it at every scale.
 (function(){
