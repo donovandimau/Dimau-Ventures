@@ -4,8 +4,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const currency = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
 const money = n => currency.format(n);
 const fields = {
-  debt:[['debt','Total debt',1000,50000,500,8500],['apr','Average interest (APR)',5,35,1,19],['payment','Monthly payment',100,1500,25,300]],
-  home:[['price','Property price',100000,600000,5000,250000],['savings','Current savings',0,100000,1000,10000],['monthly','Monthly savings',100,2500,50,500]]
+  debt:[['debt','Total debt',1000,50000,500,8500],['apr','Average interest (APR)',0,35,1,19],['payment','Monthly payment',100,1500,25,300]],
+  home:[['price','Property price',100000,600000,5000,250000],['savings','Current savings',0,100000,1000,10000],['monthly','Monthly savings',100,2500,50,500],['advance','FHTB advance (optional)',0,25000,500,0]]
 };
 const inputs = Object.fromEntries(Object.values(fields).flat().map(([key,,,,,value]) => [key,value]));
 
@@ -51,7 +51,7 @@ function toolUrl(type) {
     return 'https://mydebtcalculator.app/#'+figures;
   }
   // The FHTB import dialog lets the visitor keep an existing comparison.
-  const comparison = {v:1,s:[0,0,0,0,0],p:[
+  const comparison = {v:1,s:[inputs.advance,0,0,0,0],p:[
     ['Ventures estimate',inputs.price,inputs.savings,0,25,10,0,0,'']
   ]};
   const fragment = btoa(JSON.stringify(comparison)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -61,9 +61,10 @@ function result(metric,estimate,compare,summary,legend,assumptions) {
   for (const [id,text] of Object.entries({metric,estimate,compare,summary,legend,assumptions})) byId(id).textContent = text;
 }
 function updatePlan() {
-  const {debt,apr,payment,price,savings,monthly} = inputs;
+  const {debt,apr,payment,price,savings,monthly,advance} = inputs;
   if (mode === 'debt') {
     const baseline = payoff(debt,apr,null), plan = payoff(debt,apr,payment);
+    updateReminder(plan?.months);
     const duration = Math.max(baseline.months,plan?.months ?? 0);
     for (const [id,series] of [['base-line',baseline],['plan-line',plan]]) {
       chartLine(id,(series?.balances ?? []).map((b,i)=>[i,b]),duration,debt);
@@ -72,23 +73,26 @@ function updatePlan() {
     if (plan) {
       const difference = baseline.interest-plan.interest;
       const months = baseline.months-plan.months;
-      comparison = difference > 0 ? 'Save '+money(difference)+' in interest' : money(-difference)+' more interest';
-      if (months > 0) comparison += ' and '+months+' months';
+      comparison = Math.abs(difference)<.5 ? 'Same interest as baseline' : difference > 0 ? 'Save '+money(difference)+' in interest' : money(-difference)+' more interest';
+      if (months) comparison += ' · '+Math.abs(months)+' months '+(months > 0 ? 'sooner' : 'later');
     }
     result('Estimated debt-free date',plan ? monthAfter(plan.months) : 'Increase the payment',comparison,
       plan ? money(plan.interest)+' total interest over '+plan.months+' months.' : '',
       'Baseline (dashed) · '+baseline.months+' months   /   Your plan · '+(plan ? plan.months+' months' : 'no payoff'),
       'Monthly rate = (1 + APR ÷ 100)^(1/12) − 1. Each month we add opening balance × monthly rate, then subtract the payment, limited to the amount owed. Baseline pays the greater of £100 or 3% of that month’s opening balance. Your plan pays the chosen amount. Assumes fixed APR, no fees and no new borrowing.');
   } else {
-    const target = price*.1, gap = Math.max(0,target-savings), months = Math.ceil(gap/monthly);
-    const points = Array.from({length:months+1},(_,i)=>[i,Math.min(target,savings+i*monthly)]);
+    const target = price*.1, gap = Math.max(0,target-savings-advance), months = Math.ceil(gap/monthly);
+    updateReminder(months);
+    const points = Array.from({length:months+1},(_,i)=>[i,Math.min(target,savings+advance+i*monthly)]);
     chartLine('base-line',[[0,target],[Math.max(months,1),target]],months,target);
     chartLine('plan-line',points,months,target);
     result('Estimated 10% deposit date',months ? monthAfter(months) : 'Deposit ready',
-      money(gap)+' left to save',money(savings)+' saved towards '+money(target)+'.',
+      money(gap)+' left to save',money(savings)+' saved'+(advance ? ' + '+money(advance)+' repayable advance' : '')+' towards '+money(target)+'.',
       'Deposit target (dashed)   /   Your savings · '+months+' months',
-      'Target = property price × 10%. Months = remaining deposit divided by monthly contributions, rounded up. Assumes fixed price, constant contributions and no interest. Purchase costs and Forces Help to Buy are excluded.');
+      'Target = property price × 10%. Months = remaining deposit after savings and any advance divided by monthly contributions, rounded up. Assumes fixed price, constant contributions and no interest. Buying costs are excluded. The optional Forces Help to Buy advance is an interest-free loan for eligible personnel of up to half their salary, capped at £25,000. Check eligibility before including it.');
   }
+  byId('debt-help').hidden = mode !== 'debt';
+  byId('home-help').hidden = mode !== 'home';
   byId('full-plan').textContent = mode === 'debt' ? 'Open My Debt Calculator →' : 'Explore Forces Help to Buy →';
   byId('full-plan').href = toolUrl(mode);
   byId('debt-transfer').hidden = mode !== 'debt';
@@ -144,6 +148,30 @@ byId('download-plan').addEventListener('click',() => {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 });
+// Calendar and draft notes deliberately omit the goal, balance, salary and plan URL.
+function updateReminder(months) {
+  const now = new Date();
+  const due = new Date(now.getFullYear(), now.getMonth() + (months || 1), 1);
+  const date = due.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const note = 'Review my plan on '+date+' at https://dimauventures.com/#sandbox';
+  byId('reminder-when').textContent = (months ? 'Estimated milestone month' : 'Next check-in')+' · '+date;
+  byId('mail-note').href = 'mailto:?subject=Plan%20check-in&body='+encodeURIComponent(note);
+  byId('wa-note').href = 'https://wa.me/?text='+encodeURIComponent(note);
+  byId('calendar').onclick = () => {
+    const day = String(due.getFullYear())+String(due.getMonth()+1).padStart(2,'0')+'01';
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const event = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dimau Ventures//Planner//EN',
+      'BEGIN:VEVENT','UID:review-'+day+'@dimauventures.com','DTSTAMP:'+stamp,
+      'DTSTART:'+day+'T090000','DURATION:PT15M','SUMMARY:Review my plan',
+      'URL:https://dimauventures.com/#sandbox','BEGIN:VALARM','TRIGGER:PT0M',
+      'ACTION:DISPLAY','DESCRIPTION:Review my plan','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([event],{type:'text/calendar;charset=utf-8'}));
+    link.download = 'plan-review.ics';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
+}
 byId('snapshot').addEventListener('click',() => window.print());
 showFields();
 byId('planner').hidden = false;

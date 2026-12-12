@@ -1,6 +1,6 @@
-## 2026-12-12 - Codex - In progress
+## 2026-12-12 — Codex — UK calculator entry (2526)
 
-agent/codex/lead-with-uk-calculators-and-private-reminders/1
+Debt and home planner first, optional FHTB advance passed to the full comparison, zero APR, calendar export and private email/WhatsApp drafts. Guidance links carry no referral IDs. Pulse and the existing directory remain below. Group linked in footer.
 
 ## 2026-12-08 — Claude — One shared Dimau Group footer (Ops task 2421)
 
