@@ -229,8 +229,8 @@ a{color:inherit}
 <h2 id="calculations">How our calculations are checked</h2>
 <ul>
 <li><b>The working is shown.</b> Every answer from the monthly planner on our home page has a “How this is calculated” box underneath with the exact formula and what it leaves out.</li>
-<li><b>Debt: monthly rate.</b> Monthly rate = (1 + APR ÷ 100)<sup>1/12</sup> − 1. Each month we add the balance × monthly rate, then take off the payment. If the payment does not cover the interest, we say so instead of showing a date.</li>
-<li><b>Home deposit.</b> Target = property price × 10%. Months = the deposit still needed ÷ monthly savings, rounded up. It assumes the price stays the same and leaves out buying costs and Forces Help to Buy.</li>
+<li><b>Debt: monthly rate.</b> Like My Debt Calculator, we estimate the monthly rate as APR ÷ 100 ÷ 12. We count the first payment next month and project up to 50 years. Each month we add the balance × monthly rate, then take off the payment. If the payment does not cover the interest, we say so instead of showing a date.</li>
+<li><b>Home deposit.</b> Target = property price × 10%. Subtract savings and any optional Forces Help to Buy advance from the target, divide the gap by monthly savings and round up. The advance is repayable. The estimate assumes a fixed price and excludes buying costs. <a href="https://www.gov.uk/guidance/forces-help-to-buy">Check the scheme rules</a>.</li>
 <li><b>Tested against worked answers.</b> Before any change goes live, an automatic check runs the planner’s debt maths on cases worked out by hand: £1,200 at 0% paying £100 a month is paid off in 12 months with no interest; at a 1% monthly rate, £100 paid with £101 clears in one month with £1 interest; and £1,000 at 19% APR paying £10 a month is flagged as never paid off.</li>
 <li><b>Runs on your device.</b> The planner works in your browser. What you type is not sent to us.</li>
 <li><b>Estimates, not advice.</b> Our tools give illustrative estimates. They are not financial, legal, tax or mortgage advice and do not take your full circumstances into account. See our <a href="/terms">terms</a>.</li>

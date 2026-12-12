@@ -86,8 +86,11 @@ if (src) {
   const near = (a, b) => Math.abs(a - b) < 1e-6;
   const a = payoff(1200, 0, 100);
   check(a && a.months === 12 && near(a.interest, 0), '£1,200 at 0% paying £100 should take 12 months with no interest');
-  const monthly1pc = (Math.pow(1.01, 12) - 1) * 100; // APR that gives exactly 1% a month
+  const monthly1pc = 12; // The full calculator uses annual rate divided by twelve.
   const b = payoff(100, monthly1pc, 101);
+  const handoff = payoff(8500, 19, 300);
+  check(handoff?.months === 38 && Math.round(handoff.interest) === 2869, 'Ventures must match the full calculator on the default plan');
+  check(payoff(50000, 35, null) === null, 'A baseline longer than 50 years should be excluded');
   check(b && b.months === 1 && near(b.interest, 1), '£100 at 1% a month paying £101 should clear in 1 month with £1 interest');
   check(payoff(1000, 19, 10) === null, '£1,000 at 19% APR paying £10 a month should be flagged as never paid off');
 }
@@ -96,4 +99,4 @@ if (problems.length) {
   console.error(`Trust check failed (${problems.length}):\n - ` + problems.join('\n - '));
   process.exit(1);
 }
-console.log(`Trust check passed: /trust linked from 7 pages, ${rows.length} rates on /trust dated, ${tuples.length} home-page facts dated, debt maths matches 3 worked answers.`);
+console.log(`Trust check passed: /trust linked from 7 pages, ${rows.length} rates on /trust dated, ${tuples.length} home-page facts dated, debt maths and calculator handoff checked.`);

@@ -1,3 +1,7 @@
+## 12 December 2026 — Codex — Calculator handoff consistency (2526)
+
+Follow-up to PR 81. Shared monthly interest convention, next-month start, 600-month forecast horizon and trust-page explanation. The full calculator requires the visitor to supply their actual statement minimum.
+
 ## 2026-12-12 — Codex — UK calculator entry (2526)
 
 Debt and home planner first, optional FHTB advance passed to the full comparison, zero APR, calendar export and private email/WhatsApp drafts. Guidance links carry no referral IDs. Pulse and the existing directory remain below. Group linked in footer.
