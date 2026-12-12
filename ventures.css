@@ -268,3 +268,41 @@
   #chart #plan-line {stroke:#004f4b}
   #chart #base-line {stroke:#526277}
 }
+@media screen {
+ .journey {align-items:start}
+ .gl-below .journey .intro {align-self:start;min-width:0;padding-top:0}
+ .forecast-plate[hidden] {display:none}
+ .journey .intro h1 {font:400 clamp(34px,4.2vw,62px)/1.02 Georgia,serif;letter-spacing:-.025em;max-width:none;margin:24px 0 14px}
+ .journey .intro .ey {display:none}
+ .journey .intro .hs {font-size:17px;line-height:1.48}
+ .forecast-plate {display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;margin:0;background:#0e2a38;border-top:4px solid #82f1c8;color:#fcfaf1;padding:clamp(14px,2.2vw,28px);font:500 16px/1.45 "Segoe UI",Arial,sans-serif}
+ .forecast-plate figcaption,.forecast-plate p,.forecast-plate a {grid-column:1/-1}
+ .forecast-plate figcaption strong {display:block;font:600 clamp(27px,3.3vw,44px)/1.16 "Segoe UI",Arial,sans-serif;color:#fff;letter-spacing:-.025em;margin:4px 0 12px}
+ .forecast-plate #chart {width:100%;height:clamp(142px,17vw,218px);margin:0;overflow:visible}
+ .forecast-plate #chart #graph-grid {stroke:#416375;stroke-width:1}
+ .forecast-plate #chart #base-line {stroke:#d9e1ed;stroke-width:2;stroke-dasharray:7 5}
+ .forecast-plate #chart #plan-line {stroke:#83fed2;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+ .forecast-plate #plan-point {stroke:#ffbc73;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:3 4}
+ .plot-edge,.time-axis {display:flex;justify-content:space-between;color:#cbdeea;font:500 14px/1.2 Consolas,monospace}
+ .plot-edge {flex-direction:column;text-align:right}
+ .time-axis {grid-column:2}
+ .forecast-plate #legend {margin:8px 0 0;color:#e1e9ed;font-size:15px;line-height:1.5}
+ .forecast-plate a {display:inline-flex;align-items:center;min-height:44px;color:#85f9cf;text-decoration:underline;text-underline-offset:4px}
+ @media(max-width:900px) {
+  .journey.w {grid-template-columns:minmax(0,1fr);gap:18px;padding:6px 14px 20px}
+  .journey .intro {display:contents}
+  .journey .intro .forecast-plate {order:-2}
+  .journey #sandbox {order:-1}
+  .journey .intro h1 {margin:0}
+ }
+}
+@media print {
+  .gl-below .journey .intro {display:block!important;padding:0;margin:0}
+  .gl-below .journey .intro > :not(#forecast), #forecast > :is(a,figcaption,.plot-edge,.time-axis) {display:none!important}
+  #forecast {margin:0 0 14px;break-inside:avoid}
+  #forecast #chart {height:100px}
+  #forecast #plan-line {stroke:#075a50}
+  #forecast #base-line {stroke:#465968}
+  #forecast #graph-grid {stroke:#c9d0d6;stroke-width:1}
+  #forecast #legend {color:#142838!important}
+}

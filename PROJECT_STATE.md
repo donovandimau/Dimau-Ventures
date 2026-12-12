@@ -1,3 +1,7 @@
+## 12 December 2026 · Codex · Public design review
+
+The UK planner now opens with a scaled comparison of the actual debt or deposit trajectories. Both the chosen date and endpoint marker follow the existing calculator. Presets, slider logic, handoff and guidance are unchanged.
+
 ## 4 November 2026 — Public preview metadata
 
 Completed canonical and matching X preview details while retaining the original app-specific 1200 by 630 artwork and all page body bytes.

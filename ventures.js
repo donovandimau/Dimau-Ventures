@@ -43,6 +43,19 @@ function monthAfter(months) {
   return new Date(today.getFullYear(),today.getMonth()+months,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'});
 }
 function chartLine(id, points, duration, amount) {
+if (id === 'plan-line') {
+    byId('forecast').hidden = false;
+    const end = points.at(-1);
+    const marker = byId('plan-point');
+    marker.setAttribute('visibility', end ? 'visible' : 'hidden');
+    if (end) {
+      const x = 1 + 398 * end[0] / Math.max(1, duration);
+      marker.setAttribute('x1', x);
+      marker.setAttribute('x2', x);
+    }
+    byId('graph-high').textContent = money(amount);
+    byId('graph-end').textContent = duration ? duration + (duration === 1 ? ' month' : ' months') : '';
+  }
   byId(id).setAttribute('d', points.map(([m,b],i) =>
     (i ? 'L' : 'M')+(1+398*m/Math.max(1,duration)).toFixed(2)+' '+(58-56*b/amount).toFixed(2)
   ).join(' '));
@@ -60,6 +73,8 @@ function toolUrl(type) {
   return 'https://fhtbcalculator.co.uk/#plan='+fragment;
 }
 function result(metric,estimate,compare,summary,legend,assumptions) {
+  byId('graph-date').textContent = estimate;
+  byId('graph-label').textContent = metric;
   for (const [id,text] of Object.entries({metric,estimate,compare,summary,legend,assumptions})) byId(id).textContent = text;
 }
 function updatePlan() {
