@@ -1,7 +1,9 @@
 name: Trust page
 # Fails if /trust loses the company facts or a page stops linking to it, if a rate or figure
 # on the site has no date, or if the planner's debt maths stops matching the worked answers on /trust.
+# keep-prs-mergeable: run-after-bot-merge
 on:
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
