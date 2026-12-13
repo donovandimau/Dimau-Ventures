@@ -3,7 +3,7 @@
   if (!panel) return;
   const body = panel.querySelector('div');
   const main = panel.closest('main') || document.getElementById('main');
-  if (main.id === 'main') { body.textContent = document.title.split(' — ')[0]; return; }
+  if (!main || !body) { panel.hidden=true; return; }
   let targets = [...main.querySelectorAll('h2')];
   if (targets.length < 2) targets = [...main.querySelectorAll('h1,h2,h3,section[id],article')];
   if (targets.length < 2) targets = [...main.querySelectorAll('p')].filter(p => p.innerText.length > 28).slice(0,5);
@@ -14,6 +14,8 @@
     body.textContent = document.title.split(' — ')[0];
     return;
   }
+  panel.setAttribute('role','navigation');
+  panel.setAttribute('aria-label','On this page');
   const title = document.createElement('strong');
   title.textContent = document.title.split(' — ')[0];
   const strip = document.createElement('div');
@@ -37,7 +39,10 @@
     buttons.forEach((btn,i) => btn.setAttribute('aria-pressed',String(index === i)));
     summary.textContent = text;
     jump.onclick = () => {
-      if (!el.hasAttribute('tabindex')) el.tabIndex = -1;
+      if (!el.hasAttribute('tabindex')) {
+        el.tabIndex = -1;
+        el.addEventListener('blur',()=>el.removeAttribute('tabindex'),{once:true});
+      }
       el.focus({preventScroll:true});
       el.scrollIntoView({block:'center'});
     };
