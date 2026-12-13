@@ -1,3 +1,7 @@
+## 13 December 2026 — Claude — Discover deck at the top of the home page
+
+Donovan approved the "Discover" deck on 13 Dec 2026 and asked for it in every app (pilot FijiLearn #504). The "Built for real life" grid of three photos is now that deck and sits first on the page, straight under the header: one big photo in front, smaller ones overlapping behind it, swipe, arrows, dots or arrow keys to move. Four of the site's own Midjourney photos (home, kitchen, commute, paperwork; all 1200x800, so the card shape is the photo shape and nothing is cropped), each linking to a real place: FHTB Calculator, My Debt Calculator, the planner, /trust. `dimau-deck.js` is the shared byte-identical file (do not edit it here). The deck opts out of the glow kit (`data-no-glow`) so its photos don't drift-zoom inside the card. `main{overflow-x:clip}` stops the staircase photo's glow drift from making the page scroll sideways at 1280 px (it did before this change). The planner chart stays as the interactive infographic. `ventures.css`/`ventures.js` v=deck1, sw.js VERSION 2026-12-13-deck1, deck file precached.
+
 ## 12 December 2026 — Codex — Calculator handoff consistency (2526)
 
 Follow-up to PR 81. Shared monthly interest convention, next-month start, 600-month forecast horizon and trust-page explanation. The full calculator requires the visitor to supply their actual statement minimum.
