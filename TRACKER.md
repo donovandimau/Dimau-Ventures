@@ -213,3 +213,8 @@ _Seeded 2026-11-02 from the Ops Room. From here on, this file is the record for 
 The UK planner now opens with a scaled comparison of the actual debt or deposit trajectories. Both the chosen date and endpoint marker follow the existing calculator. Presets, slider logic, handoff and guidance are unchanged.
 
 12 December 2026 · Visual follow-up · Compare the two target dates on a live timeline. Checked with trust and syntax checks plus three Chrome widths with mode switches, sliders, deposit link and print view.
+
+
+## 13 December 2026 · Codex · Ops 2695 · Dimau Ventures design review
+
+Use photographic chapter controls to find terms, refund steps and data rights.
