@@ -306,3 +306,11 @@
   #forecast #graph-grid {stroke:#c9d0d6;stroke-width:1}
   #forecast #legend {color:#142838!important}
 }
+/* 13 Dec 2026 Discover deck at the top of the page (dimau-deck.js). Card shape = photo shape (1200x800), so no crop. */
+.dv-deck{padding:28px 0 20px;background:#030912;color:#f2fbff}
+.dv-deck .ey{color:#87CEEB}.dv-deck h2{color:#fff;margin:8px 0 16px}
+.dv-deck .dd{max-width:1100px}
+.dv-deck .dd-dots{margin-top:6px}
+@media(max-width:767px){.dv-deck{padding:18px 0 14px}.dv-deck .w>.dd{margin:0 -16px}}
+/* The glow kit's slow photo drift scales the staircase photo (.gb-bg) a few px past the window edge: clip it so the page never scrolls sideways. */
+main{overflow-x:clip}

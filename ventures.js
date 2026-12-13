@@ -194,3 +194,14 @@ function updateReminder(months) {
 byId('snapshot').addEventListener('click',() => window.print());
 showFields();
 byId('planner').hidden = false;
+/* 13 Dec 2026: Donovan's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
+(function(){
+  const el = byId('dv-deck');
+  if (!el || !window.DimauDeck) return;
+  window.DimauDeck.mount(el, [
+    {title:'Closer to home', sub:'Know what your deposit needs to be, and when.', src:'/media/mj/home.webp', alt:'A smiling family holding the keys outside their new brick home', href:'https://fhtbcalculator.co.uk/', track:'home-deck-fhtb'},
+    {title:'See the way out, then take it', sub:'Find your debt-free date.', src:'/media/mj/kitchen.webp', alt:'A couple at their kitchen table looking at a phone together, relieved', href:'https://mydebtcalculator.app/', track:'home-deck-debt'},
+    {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/mj/commute.webp', alt:'A young man checking his phone on a train', href:'#sandbox', track:'home-deck-planner'},
+    {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/mj/paperwork.webp', alt:'An older woman and a young man going through paperwork together at a table', href:'/trust', track:'home-deck-trust'}
+  ], {ratio: 800/1200, label: 'Dimau Ventures tools'});
+})();
