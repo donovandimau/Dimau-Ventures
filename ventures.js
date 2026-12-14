@@ -10,7 +10,17 @@ const fields = {
 const inputs = Object.fromEntries(Object.values(fields).flat().map(([key,,,,,value]) => [key,value]));
 
 const storageKey = 'ventures.plan.v1';
+// A calculator page (/debt-free-date, /forces-help-to-buy-deposit) fixes the mode with data-lock on #planner.
+const locked = byId('planner')?.dataset.lock;
 let mode = 'debt';
+// Usage events (Ops visit script, window.dimauTrack). Names and choices only: never an amount, rate or anything typed.
+const page = locked || 'home';
+function track(name, props) {
+  try { window.dimauTrack?.(name, Object.assign({page, mode}, props)); } catch { /* tracking is optional */ }
+}
+const adjusted = new Set();
+// Set text/href only where the element exists: the calculator pages do not carry every home-page card.
+const setText = (id, text) => { const el = byId(id); if (el) el.textContent = text; };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
   for (const [key,,min,max,step] of Object.values(fields).flat()) {
@@ -18,6 +28,7 @@ try {
     if (Number.isInteger(n) && n >= min && n <= max && (n-min)%step === 0) inputs[key] = n;
   }
   if (saved?.mode === 'home') mode = 'home';
+  if (locked === 'debt' || locked === 'home') mode = locked;
 } catch { /* Browser storage is optional. */ }
 function savePlan() {
   try { localStorage.setItem(storageKey, JSON.stringify({mode, inputs})); } catch { /* Session only. */ }
@@ -115,11 +126,11 @@ function updatePlan() {
   byId('full-plan').href = toolUrl(mode);
   byId('debt-transfer').hidden = mode !== 'debt';
   byId('home-transfer').hidden = mode !== 'home';
-  byId('home-card').href = toolUrl('home');
-  byId('debt-card').href = toolUrl('debt');
-  byId('home-preview').textContent = money(price*.1)+' deposit target →';
-  byId('debt-preview').textContent = money(debt)+' to repay →';
-  byId('monthly-preview').textContent = money(mode === 'debt' ? payment : monthly)+' per month →';
+  if (byId('home-card')) byId('home-card').href = toolUrl('home');
+  if (byId('debt-card')) byId('debt-card').href = toolUrl('debt');
+  setText('home-preview', money(price*.1)+' deposit target →');
+  setText('debt-preview', money(debt)+' to repay →');
+  setText('monthly-preview', money(mode === 'debt' ? payment : monthly)+' per month →');
   for (const button of byId('presets').children) button.setAttribute('aria-pressed',String(+button.value === inputs[fields[mode][0][0]]));
 }
 function showFields() {
@@ -127,7 +138,7 @@ function showFields() {
   host.replaceChildren();
   presets.replaceChildren();
   presets.setAttribute('aria-label',mode === 'debt' ? 'Debt presets' : 'Property price presets');
-  for (const amount of (mode === 'debt' ? [5000,10000,25000] : [150000,250000,400000])) {
+  for (const [pick,amount] of (mode === 'debt' ? [5000,10000,25000] : [150000,250000,400000]).entries()) {
     const button = document.createElement('button');
     button.textContent = '£'+amount/1000+'k';
     button.value = amount;
@@ -135,6 +146,7 @@ function showFields() {
       const slider = byId('plan-'+fields[mode][0][0]);
       slider.value = amount;
       slider.dispatchEvent(new Event('input'));
+      track('planner_preset',{pick:pick+1});
     };
     presets.append(button);
   }
@@ -148,12 +160,24 @@ function showFields() {
       input.setAttribute('aria-valuetext',output.textContent);
     }
     input.addEventListener('input',() => {inputs[key]=input.valueAsNumber;display();updatePlan();savePlan();});
+    // Once per field per page view, when a person lets go of the slider (not on every step).
+    input.addEventListener('change',() => {if (!adjusted.has(mode+key)) {adjusted.add(mode+key);track('planner_adjust',{field:key});}});
     display();label.append(output);host.append(label,input);
   }
   document.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
   updatePlan();
 }
-document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click',() => {mode=button.dataset.mode;showFields();savePlan();}));
+document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click',() => {
+  if (mode === button.dataset.mode) return;
+  mode=button.dataset.mode;showFields();savePlan();track('planner_mode');
+}));
+if (locked) document.querySelector('#planner .modes')?.setAttribute('hidden','');
+// Hand-offs to the full calculators (figures travel in the link's # part, which is never sent to us or logged).
+for (const [id,to,from] of [['full-plan',null,'planner'],['home-card','fhtb','card'],['debt-card','debt','card']]) {
+  byId(id)?.addEventListener('click',() => track('planner_handoff',{to:to || (mode === 'debt' ? 'debt' : 'fhtb'),from}));
+}
+byId('mail-note')?.addEventListener('click',() => track('planner_note',{via:'email'}));
+byId('wa-note')?.addEventListener('click',() => track('planner_note',{via:'whatsapp'}));
 byId('download-plan').addEventListener('click',() => {
   const now = new Date();
   const first = new Date(now.getFullYear(),now.getMonth()+1,1);
@@ -165,6 +189,8 @@ byId('download-plan').addEventListener('click',() => {
   link.href = URL.createObjectURL(blob);
   link.download = 'ventures-debt-plan.json';
   link.click();
+  track('planner_download');
+  try { window.dimauGoal?.('download_complete'); } catch { /* optional */ }
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 });
 // Calendar and draft notes deliberately omit the goal, balance, salary and plan URL.
@@ -172,7 +198,8 @@ function updateReminder(months) {
   const now = new Date();
   const due = new Date(now.getFullYear(), now.getMonth() + (months || 1), 1);
   const date = due.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-  const note = 'Review my plan on '+date+' at https://dimauventures.com/#sandbox';
+  const back = 'https://dimauventures.com'+(locked ? location.pathname : '/')+'#sandbox';
+  const note = 'Review my plan on '+date+' at '+back;
   byId('reminder-when').textContent = (months ? 'Estimated milestone month' : 'Next check-in')+' · '+date;
   byId('mail-note').href = 'mailto:?subject=Plan%20check-in&body='+encodeURIComponent(note);
   byId('wa-note').href = 'https://wa.me/?text='+encodeURIComponent(note);
@@ -182,16 +209,18 @@ function updateReminder(months) {
     const event = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dimau Ventures//Planner//EN',
       'BEGIN:VEVENT','UID:review-'+day+'@dimauventures.com','DTSTAMP:'+stamp,
       'DTSTART:'+day+'T090000','DURATION:PT15M','SUMMARY:Review my plan',
-      'URL:https://dimauventures.com/#sandbox','BEGIN:VALARM','TRIGGER:PT0M',
+      'URL:'+back,'BEGIN:VALARM','TRIGGER:PT0M',
       'ACTION:DISPLAY','DESCRIPTION:Review my plan','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([event],{type:'text/calendar;charset=utf-8'}));
     link.download = 'plan-review.ics';
     link.click();
+    track('planner_calendar');
+    try { window.dimauGoal?.('export_complete'); } catch { /* optional */ }
     setTimeout(()=>URL.revokeObjectURL(link.href),30000);
   };
 }
-byId('snapshot').addEventListener('click',() => window.print());
+byId('snapshot').addEventListener('click',() => {track('planner_print');window.print();});
 showFields();
 byId('planner').hidden = false;
 /* 13 Dec 2026: Donovan's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
