@@ -25,7 +25,6 @@
 <meta name="theme-color" content="#030a15">
 <link rel="preload" href="/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/lexend-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="/vendor/three-0.170.0/three.module.min.js">
 <style>@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/manrope-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/manrope-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/manrope-latin-800-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/lexend-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/lexend-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Lexend;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/lexend-latin-600-normal.woff2) format('woff2')}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dimau Ventures Ltd","url":"https://dimauventures.com/","logo":"https://dimauventures.com/dimau-logo.png","email":"hello@dimauventures.com","identifier":"17555886","address":{"@type":"PostalAddress","streetAddress":"71–75 Shelton Street, Covent Garden","addressLocality":"London","postalCode":"WC2H 9JQ","addressCountry":"GB"}}</script>
 <style>
@@ -312,6 +311,12 @@ document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v
 <script type="importmap">{"imports":{"three":"/vendor/three-0.170.0/three.module.min.js","three/addons/":"/vendor/three-0.170.0/addons/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
 const globe=document.getElementById('gx');
+/* 14 Dec 2026: phones were downloading the 690 KB 3D engine on every visit, even if they never scrolled to the globe.
+   Start the download only when the globe is about a screen away, and build the globe when it is close. */
+if ('IntersectionObserver' in window) new IntersectionObserver((entries,obs)=>{
+  if(!entries[0].isIntersecting)return;obs.disconnect();
+  const l=document.createElement('link');l.rel='modulepreload';l.href='/vendor/three-0.170.0/three.module.min.js';document.head.appendChild(l);
+},{rootMargin:'900px 0px'}).observe(globe);
 if ('IntersectionObserver' in window) await new Promise(resolve=>{
   const obs=new IntersectionObserver(([entry])=>{
     if(entry.isIntersecting){obs.disconnect();resolve()}
@@ -391,7 +396,8 @@ x.shadowBlur=0;for(i=0;i<44;i++)n.push(v());x.strokeStyle='#bfe6ff';x.lineWidth=
 for(i=0;i<44;i++)for(j=i+1;j<44;j++){a=n[i];b=n[j];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.62){x.globalAlpha=.12+.22*((a[2]+b[2])/4+.5);x.beginPath();x.moveTo(X+a[0]*R,Y-a[1]*R);x.lineTo(X+b[0]*R,Y-b[1]*R);x.stroke()}}
 x.strokeStyle='#fff';x.fillStyle='#02060d';x.lineWidth=1.6;for(i=0;i<44;i++){a=n[i];b=(a[2]+1)/2;x.globalAlpha=.3+.7*b;x.beginPath();x.arc(X+a[0]*R,Y-a[1]*R,3+2.5*b,0,7);x.fill();x.stroke()}}
 window.kxStill=function(){if(c||!k||!f||k.classList.contains('on'))return;c=document.createElement('canvas');c.className='fs';c.setAttribute('aria-hidden','true');k.insertBefore(c,f);draw();addEventListener('resize',draw)};
-setTimeout(window.kxStill,6000)})();</script>
+/* Only start the 6-second wait once the globe is near the screen, so phones that never scroll there draw nothing. */
+if('IntersectionObserver' in window&&k)new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(window.kxStill,6000)}},{rootMargin:'350px'}).observe(k);else setTimeout(window.kxStill,6000)})();</script>
 <script>/* Globe pop-ups: hover (or tap) any label on the globe for a frosted box with live UK figures from Dimau Ventures Pulse. Nothing sits over the globe until asked. */
 (function(){var lb=document.getElementById('lb'),gp=document.getElementById('gp'),gx=document.getElementById('gx');if(!lb||!gp)return;var D=null;
 fetch('https://pulse.dimauventures.com/api/pulse').then(function(r){return r.json()}).then(function(d){D={};(d.items||[]).forEach(function(i){D[i.id]=i});D._news=(d.items||[]).filter(function(i){return i.feed==='uknews'}).sort(function(a,b){return(b.time||'').localeCompare(a.time||'')})[0]}).catch(function(){});
