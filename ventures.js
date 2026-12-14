@@ -96,7 +96,7 @@ function updatePlan() {
     }
     result('Estimated debt-free date',plan ? monthAfter(plan.months) : 'Increase the payment',comparison,
       plan ? money(plan.interest)+' total interest over '+plan.months+' months.' : '',
-      (baseline ? 'Baseline (dashed) · '+baseline.months+' months' : 'Baseline beyond 50 years')+'   /   Your plan · '+(plan ? plan.months+' months' : 'no payoff within 50 years'),
+      (baseline ? 'Baseline (dashed) · '+baseline.months+' months' : 'Baseline beyond 50 years')+'\nYour plan · '+(plan ? plan.months+' months' : 'no payoff within 50 years'),
       'Like My Debt Calculator, we estimate the monthly rate as APR ÷ 100 ÷ 12. The first payment is next month. We show up to 50 years. Each month we add opening balance × monthly rate, then subtract the payment, limited to the amount owed. Baseline pays the greater of £100 or 3% of that month’s opening balance. Your plan pays the chosen amount. Assumes fixed APR, no fees and no new borrowing.');
   } else {
     const target = price*.1, gap = Math.max(0,target-savings-advance), months = Math.ceil(gap/monthly);
@@ -106,7 +106,7 @@ function updatePlan() {
     chartLine('plan-line',points,months,target);
     result('Estimated 10% deposit date',months ? monthAfter(months) : 'Deposit ready',
       money(gap)+' left to save',money(savings)+' saved'+(advance ? ' + '+money(advance)+' repayable advance' : '')+' towards '+money(target)+'.',
-      'Deposit target (dashed)   /   Your savings · '+months+' months',
+      'Deposit target (dashed)\nYour savings · '+months+' months',
       'Target = property price × 10%. Months = remaining deposit after savings and any advance divided by monthly contributions, rounded up. Assumes fixed price, constant contributions and no interest. Buying costs are excluded. The optional Forces Help to Buy advance is an interest-free loan for eligible personnel of up to half their salary, capped at £25,000. Check eligibility before including it.');
   }
   byId('debt-help').hidden = mode !== 'debt';
