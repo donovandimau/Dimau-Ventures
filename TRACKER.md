@@ -1,3 +1,7 @@
+## 14 December 2026 — Claude — Globe engine only downloads when the globe is near
+
+Donovan: "do the phone speed fix for the globe next". The globe itself already waited until it was 350px from the screen, but a `<link rel="modulepreload">` in the head made every visit download the 690 KB three.js engine (about 170 KB compressed), and the still-picture fallback was drawn after 6 seconds even on phones that never scrolled to the globe. Now the engine download starts when the globe is within 900px of the screen (the preload link is added then), the globe is built at 350px as before, and the still-picture 6-second wait only starts once the globe is near. Checked in Chrome: no three.js request before scrolling (globe 1,132px below the fold); after scrolling, all 12 files load and the globe starts with its 150 labels. Rebuilt the calculator pages (they never loaded the globe).
+
 ## 14 December 2026 — Claude — Calculator use events and two calculator pages for Google
 
 Donovan: "Yes, build both" (after a usage check). Ops visit data for 30 days showed about 37 visitors, 9 from Google, and almost nothing about the calculator itself: slider moves are never recorded by the visit script, and only two mode-button taps were. Built:
