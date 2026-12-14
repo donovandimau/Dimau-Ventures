@@ -222,3 +222,5 @@ The UK planner now opens with a scaled comparison of the actual debt or deposit 
 ## 13 December 2026 · Codex · Ops 2695 · Dimau Ventures design review
 
 Use photographic chapter controls to find terms, refund steps and data rights.
+
+- 2026-12-14 — Claude — **Discover deck v2 (shared dimau-deck.js)** (Ops task 2916; Donovan: rollout + "merge when green"). `dimau-deck.js` replaced byte-for-byte with v2 from myfiji PR 307 (82ff46c): photos follow the finger while dragging, words on the front photo only, 78vw cards on phones (was 64vw), optional `badge`/`cta` pills and `opt.pageKeys`; same `DimauDeck.mount` API. Other files: index.html, sw.js. Checks: no repo tests mention the deck.
