@@ -223,7 +223,7 @@ function updateReminder(months) {
 byId('snapshot').addEventListener('click',() => {track('planner_print');window.print();});
 showFields();
 byId('planner').hidden = false;
-/* 13 Dec 2026: Donovan's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
+/* 13 Dec 2026: the owner's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
 (function(){
   const el = byId('dv-deck');
   if (!el || !window.DimauDeck) return;
