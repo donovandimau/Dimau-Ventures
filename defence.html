@@ -223,6 +223,22 @@ a{color:inherit}
 @media(max-width:900px){.cs{grid-template-columns:1fr}}
 @media(max-width:1000px){.dl li{grid-template-columns:50px 1fr;gap:8px 20px}.dl .fit{grid-column:2}}
 @media(max-width:700px){.pf{grid-template-columns:1fr}}
+
+/* All apps menu (15 Dec 2026): every Dimau app in one dropdown, works on phones too. */
+.am{position:relative}
+.am>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-size:.92rem;color:var(--ink2);white-space:nowrap}
+.am>summary::-webkit-details-marker{display:none}
+.am>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+.am[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.hd.dk:not(.s) .am>summary{color:#fff}
+.am-p{position:absolute;right:0;top:calc(100% + 10px);width:min(560px,calc(100vw - 32px));max-height:min(72vh,580px);overflow:auto;background:#fff;color:#0a2440;border-radius:16px;box-shadow:0 18px 50px rgba(3,9,18,.3),0 0 0 1px rgba(10,36,64,.08);padding:16px;z-index:40}
+.am-p p{margin:0 0 8px;padding:0 10px;font:700 .72rem/1.4 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4a6378}
+.am-p ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+.am-p a{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;color:#0a2440;font-size:.95rem}
+.am-p a:hover,.am-p a:focus-visible{background:#eaf3fb;outline:none}
+@media(max-width:820px){.am{position:static}.am-p{position:fixed;left:12px;right:12px;top:72px;width:auto}}
+.am-s{display:none}@media(max-width:560px){.am>summary .am-w{display:none}.am>summary .am-s{display:inline}.hd .w{gap:12px}}
+@media(max-width:380px){.am-p ul{grid-template-columns:1fr}}
 </style>
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "12b6f3cef82c43f8a47a496393089c54"}'></script>
@@ -231,6 +247,7 @@ a{color:inherit}
 <header class="hd dk" id="hd"><div class="w">
  <a class="lg" href="/"><img src="/dimau-logo.png" alt="Dimau logo" width="38" height="38"><div><b>Dimau Ventures Ltd</b><span>Keeping the future simple</span></div></a>
  <nav class="nv" aria-label="Main"><a href="/about">About</a><a href="/trust">Trust</a><a href="/payments">Payments</a></nav>
+ <details class="am"><summary><span class="am-w">All apps</span><span class="am-s">Apps</span></summary><div class="am-p"><p>All Dimau apps</p><ul><li><a href="https://bulascore.dimau-fintech.com/">Bula Score</a></li><li><a href="https://tap.dimau-fintech.com/">Fiji Tap</a></li><li><a href="https://solifiji.com/">Soli Fiji</a></li><li><a href="https://fijihistory.com/">Fiji: A Living History</a></li><li><a href="https://3d.fijimap.com/">Fiji 3D Maps</a></li><li><a href="https://myfiji.dimau-fintech.com/">MyFiji</a></li><li><a href="https://vanua.dimau-fintech.com/">Vanua OS</a></li><li><a href="https://nav.fijimap.com/">Fiji Navigate</a></li><li><a href="https://vitiauto.com">VitiAuto</a></li><li><a href="https://homes.fijiinvestment.com/">Fiji Homes</a></li><li><a href="https://fijiculturecorner.com/">Fiji Culture Corner</a></li><li><a href="https://fijilearn.com/">FijiLearn</a></li><li><a href="https://fijianbible.com/">Ai Vola Tabu</a></li><li><a href="https://sotakece.com/">Sota Kece</a></li><li><a href="https://sema.dimau-fintech.com/">SEMA</a></li><li><a href="https://vanuagrow.dimau-fintech.com/">Vanua Grow</a></li><li><a href="https://teitei.dimau-fintech.com/">Teitei</a></li><li><a href="https://market.dimau-fintech.com/">Viti Market</a></li><li><a href="https://studio.dimau-fintech.com/">Dimau Studios</a></li><li><a href="https://volavola.dimau-fintech.com/">Na Volavola</a></li><li><a href="https://lavo.dimau-fintech.com/">Lavo</a></li><li><a href="https://planner.dimau-fintech.com/">Fiji Planner</a></li><li><a href="https://mataka.dimau-fintech.com/">Mataka</a></li><li><a href="https://ratings.dimau-fintech.com/">Rating Hub</a></li><li><a href="https://sala.dimau-fintech.com/">Sala</a></li><li><a href="https://pulse.dimau-fintech.com/">Pacific Pulse</a></li></ul></div></details><script>/* All apps menu: close on outside tap or Escape */document.addEventListener("click",function(e){document.querySelectorAll("details.am[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.am[open]").forEach(function(d){d.removeAttribute("open")})});</script>
  <a class="bt" href="/#brands">Explore</a>
 </div></header>
 <main>
@@ -292,7 +309,7 @@ a{color:inherit}
   <div><dt>Size</dt><dd>UK micro-SME</dd></div>
   <div><dt>Registered office</dt><dd>71–75 Shelton Street, Covent Garden, London WC2H 9JQ</dd></div>
   <div><dt>Based in</dt><dd>South West England</dd></div>
-  <div><dt>Contact</dt><dd>Donovan Dimau, Director<br><a href="mailto:hello@dimauventures.com">hello@dimauventures.com</a></dd></div>
+  <div><dt>Contact</dt><dd>Dimau Ventures Ltd<br><a href="mailto:hello@dimauventures.com">hello@dimauventures.com</a></dd></div>
  </dl>
  <p class="nb">We take on unclassified and commercial work only, until our cyber certification and any clearances a work package needs are in place. A one-page capability statement is available on request.</p>
 </div></section>
@@ -302,7 +319,7 @@ a{color:inherit}
  <div class="tp">
   <nav aria-label="Footer"><a href="/#brands">Brands</a><a href="/about">About</a><a href="/trust">Trust</a><a href="/payments">Payments &amp; refunds</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
  </div>
- <p class="co2">© <span id="y">2026</span> Dimau Ventures Ltd, under common ownership with Dimau Group. Private limited company registered in England &amp; Wales, company number <a href="https://find-and-update.company-information.service.gov.uk/company/17555886" target="_blank" rel="noopener">17555886</a>. Registered office: 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom. Director: Donovan Dimau. Contact: <a href="mailto:hello@dimauventures.com">hello@dimauventures.com</a>.</p>
+ <p class="co2">© <span id="y">2026</span> Dimau Ventures Ltd, under common ownership with Dimau Group. Private limited company registered in England &amp; Wales, company number <a href="https://find-and-update.company-information.service.gov.uk/company/17555886" target="_blank" rel="noopener">17555886</a>. Registered office: 71–75 Shelton Street, Covent Garden, London WC2H 9JQ, United Kingdom. Contact: <a href="mailto:hello@dimauventures.com">hello@dimauventures.com</a>.</p>
 </div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();var h=document.getElementById('hd');addEventListener('scroll',function(){h.classList.toggle('s',scrollY>10)},{passive:true})</script>
 <script src="/dimau-pwa.js" data-update="tap" data-vendor="cdn" data-sw="/sw.js"></script>

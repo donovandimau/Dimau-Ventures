@@ -43,6 +43,13 @@ for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html',
   check(!/UK home of Dimau Group/i.test(html), `${page}: says "UK home of Dimau Group"; use "under common ownership with Dimau Group"`);
   check(!/"parentOrganization"/.test(html), `${page}: schema names a parentOrganization; there is no group owner`);
 }
+// 2c. Owner order 15 Dec 2026: no personal name, title or bio on any public page; company and
+// business email only. And every page's header carries the "All apps" menu.
+for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html', 'debt-free-date.html', 'forces-help-to-buy-deposit.html']) {
+  const html = read(page).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/github\.com\/donovandimau/gi, '');
+  check(!/Donovan/i.test(html), `${page}: names a person; show the company and hello@dimauventures.com only`);
+  check(/<details class="am">[\s\S]*?href="https:\/\/pulse\.dimau-fintech\.com\/"/.test(html), `${page}: header has no "All apps" menu`);
+}
 check(trust.includes('<td>Dimau Ventures Ltd, under common ownership with Dimau Group</td>'),
   'trust.html: company row should say "under common ownership with Dimau Group"');
 
