@@ -1,3 +1,7 @@
+## 2026-12-15 — Discover deck v3.0: Google Arts & Culture smooth physics (Antigravity)
+
+- Updated shared `dimau-deck.js` to byte-identical v3.0 (blob `0ecbda0`): 60/120fps critically-damped spring swipe engine, GPU-only rendering (zero `filter: brightness()` repaints), Google Arts & Culture scale curve and `#202124` depth veil, 5-card symmetric fan, desktop hover-to-front and 1s active zoom.
+
 ## 15 December 2026 — Claude — No personal details on the site; "All apps" menu
 
 Owner order (14 Dec 2026): no personal information on any site, company and business email only, and every app in the menu. Removed the director's name from every footer ("Director: …"), the defence page's supplier contact (now "Dimau Ventures Ltd" + hello@dimauventures.com) and the /trust "Who runs it" row (now the company and its number). Legal pages already name Dimau Ventures Ltd as data controller. New "All apps" dropdown in the header of every page (26 Dimau apps, two columns, "Apps" on phones, closes on outside tap or Escape); calculator pages rebuilt. `scripts/check-trust.mjs` now fails if a page names a person or loses the menu. Checked at 375x812 and 1280x800: no sideways scroll.
