@@ -27,7 +27,7 @@ planner = cut('<section id="sandbox"', '  </section>')
 forecast = cut('<figure id="forecast"', '</figure>')
 tail_scripts = '\n'.join([
     cut('<script>document.getElementById(\'y\')', '</script>'),
-    '<script src="/dimau-pwa.js" data-sw="/sw.js"></script>',
+    '<script src="/dimau-pwa.js" data-install="off" data-sw="/sw.js"></script>',
     cut('<link rel="stylesheet" href="/dimau-glow.css', '>'),
     cut('<script src="/dimau-glow.js', '</script>'),
     cut('<script src="https://volau.dimau-fintech.com/dimau-consistency.js"', '</script>'),

@@ -107,3 +107,6 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(`Trust check passed: /trust linked from 7 pages, ${rows.length} rates on /trust dated, ${tuples.length} home-page facts dated, debt maths and calculator handoff checked.`);
+
+// Check the shared public branding and PWA icon references on every branded page.
+import "./check-icons.mjs";

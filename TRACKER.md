@@ -1,3 +1,9 @@
+## 2026-12-16 — Dimau Ventures icon family (Codex)
+
+- Exported 16, 32, 48, 180, 192 and 512 px PNG icons, a 512 px maskable icon and multi-size favicon from the matching 1024 × 982 Group artwork (D mark only). Original 160 px header asset and 1200 × 630 social artwork remain unchanged.
+- Linked a single web manifest and the appropriate favicon and Apple touch assets on all 12 branded pages. Organization logo references now use 512 px. Rebuilt the generated calculator and services pages. Kept the shared PWA install offer disabled on the company site and bumped the service-worker version for returning devices.
+- Added the icon regression check to the existing trust check. Local file/dimension, maskable safe-area, generator, trust, service-worker and static-asset checks; browser execution and Cloudflare publication verified separately. Source and export details in `docs/icon-family-20261216.md`.
+
 ## 2026-12-16 — Link previews, page details, site links, logo addresses and speed refreshed (Claude)
 
 Owner request, 16 Dec 2026: "Force update link previews, metadata and site links, and logos, and app download speeds." No page wording, legal text or company details changed.
@@ -161,7 +167,6 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
-| 2026-12-16 | Codex | Complete Dimau Ventures icon family from existing group brand mark | `codex/ventures-icon-family-20261216` |
 
 ## Do not change
 - nothing recorded yet
