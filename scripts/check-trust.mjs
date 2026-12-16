@@ -26,7 +26,7 @@ for (const must of [
 ]) check(trust.includes(must), `trust.html: missing "${must}"`);
 
 // 2. Every page links to it in the menu and the footer; the sitemap lists it.
-for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html']) {
+for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html', 'services.html']) {
   const html = read(page);
   const nav = (label) => (html.match(new RegExp(`<nav[^>]*aria-label="${label}"[^>]*>([\\s\\S]*?)</nav>`)) || [])[1] || '';
   check(/href="\/trust"/.test(nav('Main')), `${page}: top menu has no link to /trust`);
@@ -37,7 +37,7 @@ check(read('sitemap.xml').includes('<loc>https://dimauventures.com/trust</loc>')
 // 2b. Companies House shows no group owner (Donovan is the person with significant control), so no page may
 // call the company "part of Dimau Group" or mark Dimau Group as its parent in the schema. Say
 // "under common ownership with Dimau Group" instead.
-for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html']) {
+for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html', 'terms.html', 'defence.html', 'trust.html', 'services.html']) {
   const html = read(page);
   check(!/part of Dimau Group/i.test(html), `${page}: says "part of Dimau Group"; use "under common ownership with Dimau Group"`);
   check(!/UK home of Dimau Group/i.test(html), `${page}: says "UK home of Dimau Group"; use "under common ownership with Dimau Group"`);

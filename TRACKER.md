@@ -1,3 +1,7 @@
+## 2026-12-16 — Services catalogue: 44 business services on 43 open-source tools (Claude)
+
+Owner request: "build all these products for both dimau group and dimau ventures" (Corey Ganim video of 43 GitHub repos sold as set-up-and-run services). New `/services` page: business AI check, seven groups, 44 service cards with the result, who it is for, set-up and monthly price, and the tool it runs on. Text on photos, filter buttons, swipe rails on phones. Shared list in `services.json` (same file in Dimau-Ventures and dimau-fintech). Prices are starting prices for Donovan to confirm before merge. Checked at 390x844 and 1440x900: no sideways scroll, no page errors, filter works. Held as a pull request: publishing needs his yes. (UK prices in GBP; page rebuilt with python scripts/build-services-page.py . scripts/services.json)
+
 ## 2026-12-15 — Discover deck v3.0: Google Arts & Culture smooth physics (Antigravity)
 
 - Updated shared `dimau-deck.js` to byte-identical v3.0 (blob `0ecbda0`): 60/120fps critically-damped spring swipe engine, GPU-only rendering (zero `filter: brightness()` repaints), Google Arts & Culture scale curve and `#202124` depth veil, 5-card symmetric fan, desktop hover-to-front and 1s active zoom.
