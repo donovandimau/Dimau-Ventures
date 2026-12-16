@@ -161,6 +161,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-16 | Codex | Complete Dimau Ventures icon family from existing group brand mark | `codex/ventures-icon-family-20261216` |
 
 ## Do not change
 - nothing recorded yet
