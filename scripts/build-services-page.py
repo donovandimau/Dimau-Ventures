@@ -24,10 +24,10 @@ for s in data["sections"]:
         global_pic = PICS[k % len(PICS)]; k += 1
         setup, month = data["tiers"][o["tier"]]["uk"]
         tag = '<span class="sv-tag">On site</span>' if o.get("onsite") else ""
-        cards.append(f'<article class="sv-card"><div class="sv-img"><img src="/media/{global_pic}.jpg" alt="" loading="lazy" width="800" height="450"><h3>{e(o["t"])}</h3>{tag}</div>'
+        cards.append(f'<article class="sv-card"><div class="sv-img"><img src="/media/{global_pic}.jpg" alt="" loading="lazy" decoding="async" width="800" height="450"><h3>{e(o["t"])}</h3>{tag}</div>'
                      f'<div class="sv-body"><p class="sv-o">{e(o["o"])}</p><p class="sv-who">For {e(o["who"][0].lower()+o["who"][1:])}</p>'
                      f'<p class="sv-price"><b>from {gbp(setup)}</b> set-up · {gbp(month)}/month</p><p class="sv-tool">Built on {e(o["tool"])}</p></div></article>')
-    out.append(f'<section class="sv-sec" data-s="{s["id"]}"><div class="sv-band"><img src="/media/{s["img"]}.jpg" alt="" loading="lazy" width="1200" height="400"><h2>{e(s["t"])}</h2></div><div class="sv-rail">{"".join(cards)}</div></section>')
+    out.append(f'<section class="sv-sec" data-s="{s["id"]}"><div class="sv-band"><img src="/media/{s["img"]}.jpg" alt="" loading="lazy" decoding="async" width="1200" height="400"><h2>{e(s["t"])}</h2></div><div class="sv-rail">{"".join(cards)}</div></section>')
 style = """<style>
 .sv{--sv-ink:oklch(22% .05 245);--sv-sky:oklch(78% .09 225);--sv-navy:oklch(24% .06 250);--sv-coral:oklch(70% .16 35);--sv-glass:oklch(100% 0 0 / .72)}
 .sv-hero{position:relative;min-height:min(62svh,560px);display:grid;align-items:end;overflow:hidden;color:#fff}
