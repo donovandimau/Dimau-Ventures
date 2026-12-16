@@ -151,6 +151,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-16 | Claude | Refresh link previews, page details, site links, logo addresses and loading speed | claude/bold-darwin-3d1ozw |
 
 ## Do not change
 - nothing recorded yet
