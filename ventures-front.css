@@ -1,0 +1,85 @@
+/* Home page only, 17 Dec 2026. One night sky from top to bottom, full width, the debt-free date as the hero.
+   Sizes are for a 1440px window: the "Very wide screens" script in index.html scales each section up from there. */
+@media screen{
+html body{background:#030912!important;--ink:#f3fbff;--ink2:#c3d9e6;--ink3:#9bb9ca;--rule:rgba(160,215,240,.2);--mint:#83fed2;--peach:#ffb782;--g:clamp(18px,4.2vw,60px);color:#f3fbff}
+html body :is(main>section,.hd,.ft) .w,html body main .journey.w{max-width:none!important;width:auto!important;margin-inline:0!important;padding-inline:var(--g)!important}
+html body main h1,html body main h2{font-family:Manrope,sans-serif!important;font-weight:800!important;letter-spacing:-.045em!important;text-wrap:balance}
+html body main .ey{font-size:.8rem;color:#87CEEB!important}
+
+/* Menu bar stays dark when the page scrolls; white buttons keep dark words */
+html body .hd,html body .hd.s,html body .hd.dk{background:#071725!important;border-color:rgba(160,215,240,.16)!important;box-shadow:none!important}
+html body .hd :is(.lg b,.nv a,.am>summary){color:#f3fbff!important}
+html body .hd .lg span{color:#87CEEB!important}
+html body :is(.hd .bt,.mj-go,.pl-head .bt){background:#fff!important;color:#04192b!important;-webkit-text-fill-color:#04192b}
+html body :is(.hd .bt,.mj-go,.pl-head .bt):hover{background:#87CEEB!important}
+
+/* Photos first */
+html body .dv-deck{padding:20px 0 34px;background:radial-gradient(60% 90% at 50% 70%,#123c5c,transparent 75%),#030912}
+html body .dv-deck h2{font-size:clamp(2.3rem,5.2vw,4.7rem)!important;line-height:.98!important;margin:6px 0 20px!important}
+html body .dv-deck .dd{max-width:none!important;--w:min(600px,58svh)}
+html body .dv-deck .dd-card{border-radius:22px!important}
+
+/* The date you are working towards, and the sliders that move it */
+html body .gl-below{padding-block:76px 84px!important;background:radial-gradient(46% 60% at 22% 30%,#0f4a50,transparent 80%),radial-gradient(50% 70% at 92% 80%,#12385c,transparent 80%),#030912!important}
+html body main .gl-below .journey.w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px!important;align-items:center!important}
+html body .forecast-plate{background:none!important;border:0!important;padding:0!important;font-family:Lexend,sans-serif!important;gap:8px 14px!important}
+html body .forecast-plate figcaption span{font-size:1.1rem;color:#c3d9e6}
+html body .forecast-plate figcaption strong{font:800 clamp(2.7rem,6.6vw,6rem)/.95 Manrope,sans-serif!important;letter-spacing:-.06em!important;color:var(--mint)!important;margin:8px 0 26px!important}
+html body .forecast-plate #chart{height:clamp(170px,21vw,300px)!important}
+html body .forecast-plate #chart #plan-line{stroke-width:7!important;filter:drop-shadow(0 0 12px #35e6ab)}
+html body .forecast-plate #chart #base-line{stroke:var(--peach)!important;stroke-width:3!important}
+html body .forecast-plate #chart #graph-grid{stroke:#24465a!important}
+html body :is(.plot-edge,.time-axis){font:500 1rem/1.2 Lexend,sans-serif!important;color:#c3d9e6!important}
+html body .forecast-plate #legend{font-size:1.05rem!important}
+html body main .gl-below .journey .intro h1{font-size:clamp(2rem,3.4vw,3rem)!important;line-height:1!important;margin:34px 0 12px!important}
+html body main .gl-below .journey .intro h1 span{background:none!important;color:#87CEEB!important;-webkit-text-fill-color:#87CEEB}
+html body .gl-below #planner{border:0!important;border-radius:28px!important;padding:30px!important;background:linear-gradient(165deg,#123a52,#0a2034)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #sliders label{font-size:1.05rem;margin-top:12px}
+html body #sliders output{font:800 1.5rem/1 Manrope,sans-serif!important;font-variant-numeric:normal!important}
+html body #estimate{font:800 2.2rem/1.05 Manrope,sans-serif!important}
+html body .actions .bt{background:var(--mint)!important;color:#03241b!important;font-weight:700}
+html body .modes button[aria-pressed=true]{background:#87CEEB!important;color:#04192b!important;border-color:transparent!important}
+
+/* Globe, then the way out, edge to edge */
+html body .gb-bg{margin:0!important}
+html body .mj-money{padding:0 0 84px!important;background:#030912}
+html body .mj-money .w{padding-inline:0!important}
+html body .mj-money-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:64px!important}
+html body .mj-money-in>:is(img,[data-dg-frame]){margin:0!important;border-radius:0 28px 28px 0!important;box-shadow:none!important;width:100%!important;max-width:none!important}
+html body .mj-money-in img{aspect-ratio:3/2!important;height:auto!important;border-radius:0 28px 28px 0!important;box-shadow:none!important}
+html body .mj-copy{padding-right:var(--g)}
+html body .mj-copy h2{font-size:clamp(2.4rem,5vw,4.6rem)!important;line-height:.98!important}
+html body .mj-money .mj-lead{font-size:1.15rem;line-height:1.5}
+html body .mj-money .directory{margin:26px 0 0!important;padding-inline:var(--g);gap:16px!important}
+html body .mj-money .directory a{background:linear-gradient(160deg,#123a52,#0a2034)!important;color:#fff!important;box-shadow:none!important;border-radius:24px!important;padding:28px!important;gap:8px!important;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+html body .mj-money .directory a:hover{transform:translateY(-4px)!important}
+html body .mj-money .directory a:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+html body .mj-money .directory strong{font-size:1.35rem!important}
+html body .mj-money .directory b{font:800 1.9rem/1.1 Manrope,sans-serif!important;letter-spacing:-.04em;color:var(--mint)!important;border:0!important;margin-top:16px!important;padding:0!important}
+html body .mj-banner{padding:0!important}
+html body .mj-banner-in{margin:0!important;border-radius:0!important;width:100%!important;padding:0!important}
+html body .mj-banner-tx{left:var(--g)!important;bottom:54px!important;max-width:720px!important}
+html body .mj-banner-h{font-size:clamp(2rem,4.8vw,4.4rem)!important;line-height:.98!important;letter-spacing:-.045em!important}
+html body .pulse-live{padding:84px 0 90px!important}
+html body .pl-head h2{font-size:clamp(2.1rem,4.6vw,4.2rem)!important;line-height:1!important}
+html body .pl-head .bt{background:#fff!important;color:#04192b!important}
+html body .pl-frame{border:0!important;box-shadow:none!important;background:radial-gradient(38% 60% at 50% 50%,#10486b,#030912)!important}
+html body .ft{background:#071725!important;color:#c3d9e6!important;border:0!important}
+html body .ft :is(a,p,nav a){color:#c3d9e6!important}
+html body .ft a:hover{color:#fff!important}
+}
+@media screen and (max-width:900px){
+html body main .gl-below .journey.w{grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding-block:0!important}
+html body .gl-below{padding-block:40px 48px!important}
+html body main .gl-below .journey .intro h1{margin:6px 0 0!important}
+html body .dv-deck .dd{--w:min(86vw,440px)}
+html body .mj-money-in{grid-template-columns:minmax(0,1fr)!important;gap:28px!important}
+html body .mj-money-in>:is(img,[data-dg-frame]),html body .mj-money-in img{border-radius:0!important}
+html body .mj-copy{padding-inline:var(--g)}
+html body .mj-money .directory{grid-template-columns:minmax(0,1fr)!important}
+html body .gl-below #planner{padding:20px!important}
+html body .pulse-live{padding:56px 0!important}
+}
+@media screen and (max-width:767px){html body .mj-banner-tx{padding:22px var(--g) 30px!important}}
+@media(prefers-reduced-motion:reduce){html body .mj-money .directory a{transition:none}}
+@media screen and (max-width:374px){html body .hd .w{gap:8px!important;padding-inline:10px!important}html body .hd .lg{gap:7px;min-width:0}html body .hd .lg b{font-size:.84rem!important}html body .hd .lg img{width:30px;height:30px}html body .hd .bt{padding:0 12px!important}}
