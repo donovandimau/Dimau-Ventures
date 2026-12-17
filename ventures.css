@@ -314,3 +314,25 @@
 @media(max-width:767px){.dv-deck{padding:18px 0 14px}.dv-deck .w>.dd{margin:0 -16px}}
 /* The glow kit's slow photo drift scales the staircase photo (.gb-bg) a few px past the window edge: clip it so the page never scrolls sideways. */
 main{overflow-x:clip}
+
+/* 14 Dec 2026 desktop + phone polish (Gemini review, checked against the page).
+   One tools section instead of three: the kitchen photo heads the three tool cards. */
+.mj-money .mj-lead{color:var(--ink2);max-width:42ch;margin:0}
+.mj-money .directory{margin:28px 0 0;gap:16px}
+.mj-money .directory a{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(10,36,64,.12);padding:20px 22px;align-content:start;transition:box-shadow .15s,transform .15s}
+.mj-money .directory a:hover,.mj-money .directory a:focus-visible{box-shadow:inset 0 0 0 2px var(--blue);transform:translateY(-1px);outline:none}
+.mj-money .directory strong{font:700 1.05rem/1.2 Manrope,sans-serif}
+.mj-money .directory span{color:var(--ink2)}
+.mj-money .directory b{color:#0b6e57;margin-top:6px;padding-top:12px;border-top:1px solid rgba(10,36,64,.1)}
+.mj-money .directory b:empty{display:none}
+/* Chart caption: one line per timeline, never a word left on its own */
+#legend{white-space:pre-line}
+@media(max-width:760px){
+ /* Thumb-sized taps (44px) for the small text links */
+ .quick-links a,.next-links a,#calendar{display:inline-flex;align-items:center;min-height:44px;padding:0}
+ #download-plan{min-height:44px;padding:0 18px}
+ #presets button,#sandbox .actions>*{min-height:44px}
+ #sandbox summary{min-height:44px;line-height:44px}
+ .ft nav{display:flex;flex-wrap:wrap;gap:0 18px}
+ .ft nav a{display:inline-flex;align-items:center;min-height:44px}
+}

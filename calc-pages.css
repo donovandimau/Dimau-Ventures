@@ -1,0 +1,36 @@
+/* The two calculator pages (/debt-free-date, /forces-help-to-buy-deposit). Built by scripts/build-calc-pages.py, 14 Dec 2026. */
+.calc-top{padding:118px 0 64px}
+.calc-top .crumb{font-size:.86rem;color:#b7d2e0;margin:0 0 14px}
+.calc-top .crumb a{color:#9ce9ec;display:inline-flex;align-items:center;min-height:44px}
+.calc-top .intro h1{font-size:clamp(2.2rem,4.4vw,3.8rem)!important}
+.calc-top .intro .hs{max-width:40ch}
+.calc-info{padding:88px 0 96px;background:#FBFDFF}
+.calc-info h2{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:10px 0 22px}
+.ci-how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ci-how img{width:100%;height:auto;border-radius:22px;display:block;box-shadow:0 30px 60px -36px rgba(10,36,64,.5)}
+.ci-steps{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.ci-steps li{display:grid;grid-template-columns:40px 1fr;column-gap:16px}
+.ci-steps b{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--sky2);color:var(--ink);display:grid;place-items:center;font:800 1rem Manrope,sans-serif}
+.ci-steps h3{font-size:1.08rem;margin:6px 0 2px}
+.ci-steps p{color:var(--ink2)}
+.ci-go{margin-top:28px}
+.ci-faq{max-width:820px;margin:84px 0 0}
+.ci-faq details{border-top:1px solid var(--rule)}
+.ci-faq details:last-of-type{border-bottom:1px solid var(--rule)}
+.ci-faq summary{cursor:pointer;font:700 1.06rem/1.35 Manrope,sans-serif;padding:16px 0;min-height:44px}
+.ci-faq details p{color:var(--ink2);padding:0 0 18px;max-width:68ch}
+.ci-help{margin:56px 0 0;padding:22px 24px;border-radius:18px;background:var(--mist);max-width:820px}
+.ci-help div{display:flex;flex-wrap:wrap;gap:4px 22px;margin:8px 0}
+.ci-help a{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.ci-help small{color:var(--ink3)}
+.ci-other{margin:40px 0 0;font-weight:700}
+.ci-other a{color:var(--blue);display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:820px){
+ .calc-top{padding:92px 0 40px}
+ .ci-how{grid-template-columns:1fr}
+ .calc-info{padding:56px 0 64px}
+ .ci-faq{margin-top:56px}
+}
+.calc-top .forecast-plate{margin:26px 0 18px}
+/* Phones: the home page shows the chart, then the planner, then its intro (ventures.css). Here the heading comes first so the page says what it is. */
+@media(max-width:900px){.calc-top .journey .intro>.crumb,.calc-top .journey .intro>.ey,.calc-top .journey .intro>h1{order:-3}.calc-top .journey .intro>h1{margin:0 0 6px!important}}
