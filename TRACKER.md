@@ -1,3 +1,12 @@
+## 2026-12-17 — Home page redesign, looks only (Claude, Ops task 3343)
+
+Owner, 17 Dec 2026: the sites "still look amateur"; he asked for Dimau Group and Dimau Ventures to be redesigned as well.
+- New `ventures-front.css`, loaded last and only by `index.html`. One dark sky from top to bottom, full width, one heading font, larger photo deck, the debt-free date as the biggest thing in the planner, edge-to-edge kitchen and city photos. Every word, link, tool and calculator is unchanged.
+- Sizes are written for a 1440px window; the existing "Very wide screens" script scales them up.
+- Also fixed: the page scrolled 55px sideways on 320px phones because of the menu bar.
+- The two calculator pages and the other pages don't load the new file and look the same.
+- Checked in Chrome at 320, 375, 820 (reduced motion), 1366, 1920 and 2555px: no sideways scroll, no page errors, both planner modes and the apps menu work. `node scripts/check-trust.mjs` passes.
+
 ## 2026-12-16 — Link previews, page details, site links, logo addresses and speed refreshed (Claude)
 
 Owner request, 16 Dec 2026: "Force update link previews, metadata and site links, and logos, and app download speeds." No page wording, legal text or company details changed.
