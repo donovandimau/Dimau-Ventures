@@ -1,3 +1,8 @@
+## 2026-12-18 — Icon checks after the homepage redesign (Codex, Ops 3393)
+
+- Combined the icon family from #111 with the new homepage. The planner and menu retain the new layout.
+- The calculator generator now includes the organization logo. The icon check runs after the trust checks and validates both a URL and an ImageObject, including missing or stale references.
+
 ## 2026-12-17 — Home page redesign, looks only (Claude, Ops task 3343)
 
 Owner, 17 Dec 2026: the sites "still look amateur"; he asked for Dimau Group and Dimau Ventures to be redesigned as well.
@@ -6,6 +11,11 @@ Owner, 17 Dec 2026: the sites "still look amateur"; he asked for Dimau Group and
 - Also fixed: the page scrolled 55px sideways on 320px phones because of the menu bar.
 - The two calculator pages and the other pages don't load the new file and look the same.
 - Checked in Chrome at 320, 375, 820 (reduced motion), 1366, 1920 and 2555px: no sideways scroll, no page errors, both planner modes and the apps menu work. `node scripts/check-trust.mjs` passes.
+## 2026-12-16 — Dimau Ventures icon family (Codex)
+
+- Exported 16, 32, 48, 180, 192 and 512 px PNG icons, a 512 px maskable icon and multi-size favicon from the matching 1024 × 982 Group artwork (D mark only). Original 160 px header asset and 1200 × 630 social artwork remain unchanged.
+- Linked a single web manifest and the appropriate favicon and Apple touch assets on all 12 branded pages. Organization logo references now use 512 px. Rebuilt the generated calculator and services pages. Kept the shared PWA install offer disabled on the company site and bumped the service-worker version for returning devices.
+- Added the icon regression check to the existing trust check. Local file/dimension, maskable safe-area, generator, trust, service-worker and static-asset checks; browser execution and Cloudflare publication verified separately. Source and export details in `docs/icon-family-20261216.md`.
 
 ## 2026-12-16 — Link previews, page details, site links, logo addresses and speed refreshed (Claude)
 
