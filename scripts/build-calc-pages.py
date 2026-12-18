@@ -27,7 +27,7 @@ planner = cut('<section id="sandbox"', '  </section>')
 forecast = cut('<figure id="forecast"', '</figure>')
 tail_scripts = '\n'.join([
     cut('<script>document.getElementById(\'y\')', '</script>'),
-    '<script src="/dimau-pwa.js" data-sw="/sw.js"></script>',
+    '<script src="/dimau-pwa.js" data-install="off" data-sw="/sw.js"></script>',
     cut('<link rel="stylesheet" href="/dimau-glow.css', '>'),
     cut('<script src="/dimau-glow.js', '</script>'),
     cut('<script src="https://volau.dimau-fintech.com/dimau-consistency.js"', '</script>'),
@@ -115,7 +115,8 @@ def build(p):
         {'@context': 'https://schema.org', '@type': 'WebApplication', 'name': p['title'].split(' | ')[0], 'url': url,
          'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any (web browser)', 'isAccessibleForFree': True,
          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP'},
-         'provider': {'@type': 'Organization', 'name': 'Dimau Ventures Ltd', 'url': BASE + '/'}},
+         'provider': {'@type': 'Organization', 'name': 'Dimau Ventures Ltd', 'url': BASE + '/',
+                      'logo': BASE + '/app-icons/icon-512.png'}},
         {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]},
         {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
