@@ -59,16 +59,25 @@ assert.ok(pages.length >= 12, 'Expected all branded pages');
 for (const page of pages) {
   const html = read(page).toString();
   const head = html.split('</head>')[0];
-  assert.equal((head.match(/rel="manifest"/g) || []).length, 1, page);
-  assert.ok(head.includes('<link rel="manifest" href="/manifest.webmanifest">'), page);
-  assert.equal((head.match(/rel="apple-touch-icon"/g) || []).length, 1, page);
-  assert.ok(head.includes('<link rel="apple-touch-icon" href="/app-icons/apple-touch-icon.png" sizes="180x180">'), page);
-  const iconLinks = head.match(/<link rel="icon"[^>]*>/g) || [];
+  // Link attributes may be reordered by the page generators.
+  const links = (head.match(/<link\b[^>]*>/gi) || []).map((tag) => Object.fromEntries(
+    [...tag.matchAll(/\s([\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)]
+      .map(([, name, double, single, bare]) => [name.toLowerCase(), double ?? single ?? bare])
+  ));
+  const byRel = (rel) => links.filter((link) => link.rel?.toLowerCase().split(/\s+/).includes(rel));
+  const manifests = byRel('manifest');
+  assert.equal(manifests.length, 1, page);
+  assert.equal(manifests[0].href, '/manifest.webmanifest', page);
+  const apple = byRel('apple-touch-icon');
+  assert.equal(apple.length, 1, page);
+  assert.equal(apple[0].href, '/app-icons/apple-touch-icon.png', page);
+  assert.equal(apple[0].sizes, '180x180', page);
+  const iconLinks = byRel('icon');
   assert.equal(iconLinks.length, 4, page);
   for (const size of [16, 32, 48]) {
-    assert.ok(iconLinks.some((tag) => tag.includes('href="/app-icons/favicon-' + size + '.png"') && tag.includes('sizes="' + size + 'x' + size + '"')), page);
+    assert.ok(iconLinks.some((tag) => tag.href === '/app-icons/favicon-' + size + '.png' && tag.sizes === size + 'x' + size), page);
   }
-  assert.ok(iconLinks.some((tag) => tag.includes('href="/favicon.ico"')), page);
+  assert.ok(iconLinks.some((tag) => tag.href === '/favicon.ico'), page);
   for (const tag of html.match(/<script[^>]*src="\/dimau-pwa\.js[^"]*"[^>]*>/g) || []) {
     assert.ok(tag.includes('data-install="off"'), page + ': shared auto install prompt must stay disabled');
   }
