@@ -1,3 +1,11 @@
+## 2026-12-19 — Four app cards in the home deck (Claude)
+
+Owner request: add the four cards now on the dimau-fintech.com and dimaugroup.com decks (FHTB Calculator, My Debt Calculator, Dimau Ventures, Dimau Group) to this site too.
+- `ventures.js`: the four join the end of the home deck (cards 5 to 8 of 8), with the same names and lines as the other sites. The four existing cards are unchanged. Dimau Ventures links to /about; the others to their own sites.
+- `media/apps/`: four 1200 x 800 photos, the deck's photo shape. The Ventures card uses the city-walk picture from lower on this page, because the paperwork photo is already "Yours to keep".
+- `ventures.js?v=calc3` on the home page and both calculator pages (regenerated with `scripts/build-calc-pages.py`, no other change).
+- Checked: `node --check`, check-trust, check-icons and check-sw-version pass; local Chrome at 1280 and 390 px shows 8 cards, all photos load, no page errors.
+
 ## 2026-12-18 — Icon checks after the homepage redesign (Codex, Ops 3393)
 
 - Combined the icon family from #111 with the new homepage. The planner and menu retain the new layout.
