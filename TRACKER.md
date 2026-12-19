@@ -1,3 +1,9 @@
+## 2026-12-19 — Four apps in the All apps menu (Claude)
+
+- Added FHTB Calculator, My Debt Calculator, Dimau Ventures and Dimau Group to the end of the "All apps" header menu on all 10 pages.
+- One line changed per page. `build-calc-pages.py` and `build-services-page.py` regenerate the same menu.
+- Checks: check-trust, check-icons and check-sw-version pass. Browser check at 1280 and 390 px: the four links show with the right addresses and there are no page errors.
+
 ## 2026-12-19 — Four app cards in the home deck (Claude)
 
 Owner request: add the four cards now on the dimau-fintech.com and dimaugroup.com decks (FHTB Calculator, My Debt Calculator, Dimau Ventures, Dimau Group) to this site too.
