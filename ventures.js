@@ -228,13 +228,12 @@ byId('planner').hidden = false;
   const el = byId('dv-deck');
   if (!el || !window.DimauDeck) return;
   window.DimauDeck.mount(el, [
-    {title:'Closer to home', sub:'Know what your deposit needs to be, and when.', src:'/media/mj/home.webp', alt:'A smiling family holding the keys outside their new brick home', href:'https://fhtbcalculator.co.uk/', track:'home-deck-fhtb'},
-    {title:'See the way out, then take it', sub:'Find your debt-free date.', src:'/media/mj/kitchen.webp', alt:'A couple at their kitchen table looking at a phone together, relieved', href:'https://mydebtcalculator.app/', track:'home-deck-debt'},
     {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/mj/commute.webp', alt:'A young man checking his phone on a train', href:'#sandbox', track:'home-deck-planner'},
     {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/mj/paperwork.webp', alt:'An older woman and a young man going through paperwork together at a table', href:'/trust', track:'home-deck-trust'},
-    /* 19 Dec 2026: the four app cards shared with the dimau-fintech.com and dimaugroup.com decks, same names and lines. */
+    /* 19 Dec 2026: the four app cards shared with the dimau-fintech.com and dimaugroup.com decks, same names and lines.
+       20 Dec 2026: the older FHTB and debt cards went to the same two sites, so they were dropped. */
     {title:'FHTB Calculator', sub:'UK Forces: plan a home with Forces Help to Buy, in plain English.', src:'/media/apps/fhtb.webp', alt:'A soldier in uniform and his partner holding the keys outside a brick house', href:'https://fhtbcalculator.co.uk/', track:'home-deck-app-fhtb'},
-    {title:'My Debt Calculator', sub:'See your debt-free date and the fastest way to clear what you owe.', src:'/media/apps/mydebt.webp', alt:'A couple at their kitchen table with bills, a laptop and a calculator', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
+    {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/apps/mydebt.webp', alt:'A couple at their kitchen table with bills, a laptop and a calculator', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
     {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/apps/ventures.webp', alt:'Two people walking up a bright path towards a city skyline', href:'/about', track:'home-deck-app-ventures'},
     {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/apps/group.webp', alt:'Vanua Levu, Fiji, seen from space', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
   ], {ratio: 800/1200, label: 'Dimau Ventures tools'});

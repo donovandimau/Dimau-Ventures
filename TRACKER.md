@@ -1,3 +1,11 @@
+## 2026-12-20 — Red-team fixes for the four new apps (Claude)
+
+- Owner request: "fix them all" after the red-team round (Ops Room `docs/RED_TEAM_LOG.md`).
+- `ventures.js`: dropped the older "Closer to home" and "See the way out" deck cards, which went to the same two sites as the new FHTB Calculator and My Debt Calculator cards. The deck has 6 cards. The two photos are still used on the pages.
+- My Debt Calculator line: "compare ways to clear what you owe" in place of "the fastest way".
+- `ventures.js?v=calc4` in index.html and both calc pages (regenerated with `build-calc-pages.py`).
+- Checks: check-trust, check-icons, check-sw-version pass; deck checked at 1280 and 390 px with no page errors.
+
 ## 2026-12-19 — Four apps in the All apps menu (Claude)
 
 - Added FHTB Calculator, My Debt Calculator, Dimau Ventures and Dimau Group to the end of the "All apps" header menu on all 10 pages.
