@@ -49,6 +49,8 @@ for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html',
   const html = read(page).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/github\.com\/donovandimau/gi, '');
   check(!/Donovan/i.test(html), `${page}: names a person; show the company and hello@dimauventures.com only`);
   check(/<details class="am">[\s\S]*?href="https:\/\/pulse\.dimau-fintech\.com\/"/.test(html), `${page}: header has no "All apps" menu`);
+  // Owner 20 Dec 2026: the header dropdown is a Menu, and Dimau apps is its last item.
+  check(/<details class="am"><summary><span class="am-w">Menu<\/span>[\s\S]*?<details class="am-apps"[^>]*><summary>Dimau apps<\/summary>[\s\S]*?<\/ul><\/details><\/div><\/details>/.test(html), `${page}: Dimau apps is not the last item of the header Menu`);
 }
 check(trust.includes('<td>Dimau Ventures Ltd, under common ownership with Dimau Group</td>'),
   'trust.html: company row should say "under common ownership with Dimau Group"');
