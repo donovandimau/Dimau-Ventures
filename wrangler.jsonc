@@ -6,6 +6,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dimau-ventures",
+  // Only the business domain answers; workers.dev and preview URLs are off (owner, 20 Dec 2026).
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-11-01",
   // Ops Room live check: writes dist/ops-build.json after the site build.\n  "build": { "command": "node scripts/ops-build-marker.mjs dist donovandimau/Dimau-Ventures" },
   "assets": {
