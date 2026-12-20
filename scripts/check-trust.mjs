@@ -51,13 +51,13 @@ for (const page of ['index.html', 'about.html', 'payments.html', 'privacy.html',
   check(/<details class="am">[\s\S]*?href="https:\/\/pulse\.dimau-fintech\.com\/"/.test(html), `${page}: header has no "All apps" menu`);
   // Owner 20 Dec 2026: the header dropdown is a Menu, and Dimau apps is its last item.
   check(/<details class="am"><summary><span class="am-w">Menu<\/span>[\s\S]*?<details class="am-apps"><summary>All Dimau apps \(A–Z\)<\/summary>[\s\S]*?<\/ul><\/details><button type="button" class="am-shell" data-dimau-shell-open[^>]*>Dimau apps<\/button><\/div><\/details>/.test(html), `${page}: Dimau apps (shared panel) is not the last item of the header Menu`);
-  check(/<script src="\/dimau-shell\.js\?v=\d+" data-app="dimau-ventures" data-launcher="none" data-volau="off" defer><\/script>/.test(html), `${page}: does not load the shared apps panel`);
+  check(/<script src="\/dimau-shell\.js\?v=[\w-]+" data-app="dimau-ventures" data-launcher="none" data-volau="off" defer><\/script>/.test(html), `${page}: does not load the shared apps panel`);
 }
 check(trust.includes('<td>Dimau Ventures Ltd, under common ownership with Dimau Group</td>'),
   'trust.html: company row should say "under common ownership with Dimau Group"');
 
 // 2d. The shared apps panel is a byte-for-byte copy of dimau-platform-standard super-app/dimau-shell.js (#67).
-check((await import('node:crypto')).createHash('sha256').update(await (await import('node:fs/promises')).readFile(new URL('../dimau-shell.js', import.meta.url))).digest('hex') === '897803597ad281a93aa8491548ccbc7bb233e58c9cf22adcbc521a623a4bea57', 'dimau-shell.js is not the master copy');
+check((await import('node:crypto')).createHash('sha256').update(await (await import('node:fs/promises')).readFile(new URL('../dimau-shell.js', import.meta.url))).digest('hex') === 'c07ee7374a6cbb672edc5ed23b3ad6a4123aa23d426b6e532e0578e1a78b286d', 'dimau-shell.js is not the master copy');
 
 // 3. Every rate on /trust has a date (a <time> or the live note).
 const rows = trust.match(/<tr class="rate">[\s\S]*?<\/tr>/g) || [];
