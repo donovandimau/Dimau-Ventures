@@ -8,7 +8,7 @@ html body main .ey{font-size:.8rem;color:#87CEEB!important}
 
 /* Menu bar stays dark when the page scrolls; white buttons keep dark words */
 html body .hd,html body .hd.s,html body .hd.dk{background:#071725!important;border-color:rgba(160,215,240,.16)!important;box-shadow:none!important}
-html body .hd :is(.lg b,.nv a,.am>summary){color:#f3fbff!important}
+html body .hd :is(.lg b,.nv a,.am>summary,dimau-app-switcher){color:#f3fbff!important}
 html body .hd .lg span{color:#87CEEB!important}
 html body :is(.hd .bt,.mj-go,.pl-head .bt){background:#fff!important;color:#04192b!important;-webkit-text-fill-color:#04192b}
 html body :is(.hd .bt,.mj-go,.pl-head .bt):hover{background:#87CEEB!important}
