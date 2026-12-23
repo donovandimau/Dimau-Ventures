@@ -5,7 +5,7 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-ventures';
-const VERSION = '2026-12-22-deckkeys';            // bump on every release — this is what tells returning phones a new version exists
+const VERSION = '2026-12-23-offline-styles';            // bump on every release — this is what tells returning phones a new version exists
 const PRECACHE = ['/dimau-pwa.js', '/dimau-deck.js?v=20261223-deck33'];   // the page itself is NOT precached: precache would serve a stale copy before the network-first route ever runs
 
 workbox.setConfig({ debug: false });
@@ -19,6 +19,16 @@ workbox.precaching.cleanupOutdatedCaches();
 workbox.routing.registerRoute(
   ({ request }) => request.mode === 'navigate',
   new workbox.strategies.NetworkFirst({ cacheName: APP + '-pages', networkTimeoutSeconds: 4 })
+);
+
+// The site's own scripts and styles: network first, saved copy when offline.
+workbox.routing.registerRoute(
+  ({ url, request }) => url.origin === self.location.origin && (request.destination === 'script' || request.destination === 'style'),
+  new workbox.strategies.NetworkFirst({
+    cacheName: APP + '-code',
+    networkTimeoutSeconds: 4,
+    plugins: [new workbox.expiration.ExpirationPlugin({ maxEntries: 80 }), new workbox.cacheableResponse.CacheableResponsePlugin({ statuses: [200] })]
+  })
 );
 
 // Shared Dimau widgets + CDN libraries: serve cached copy, refresh in the background.
