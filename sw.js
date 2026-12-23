@@ -5,8 +5,8 @@
 importScripts('https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js');
 
 const APP = 'dimau-ventures';
-const VERSION = '2026-12-22-bigdeck';            // bump on every release — this is what tells returning phones a new version exists
-const PRECACHE = ['/dimau-pwa.js', '/dimau-deck.js?v=20261222-deck32'];   // the page itself is NOT precached: precache would serve a stale copy before the network-first route ever runs
+const VERSION = '2026-12-22-deckkeys';            // bump on every release — this is what tells returning phones a new version exists
+const PRECACHE = ['/dimau-pwa.js', '/dimau-deck.js?v=20261223-deck33'];   // the page itself is NOT precached: precache would serve a stale copy before the network-first route ever runs
 
 workbox.setConfig({ debug: false });
 workbox.core.setCacheNameDetails({ prefix: APP, suffix: VERSION });
