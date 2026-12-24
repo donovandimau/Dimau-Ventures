@@ -1,6 +1,13 @@
 ## 2026-12-23 - Claude - Top deck: arrow keys keep working
 - Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
 - Red team, same day: the site's own scripts and styles were never saved, so the page was broken offline. They are now saved (network first), and the site works offline after two visits.
+## 2026-12-24 - Claude - Home page holds still while it loads (owner: "fix the jumps on the other apps too")
+- The page jumped on computers while loading (layout shift 0.88 at 1440 px, 0.82 at 768 px, 0.98 at 2560 px; phones were steady). Three causes, all fixed in `index.html` and `ventures-front.css`:
+  1. `ventures-front.css` and `dimau-glow.css` loaded at the end of the page, after it was drawn. They now load in the head (same order, nothing else changed).
+  2. On very wide screens the scale was applied after the page was drawn. A one-line head script now sets `--dv-zoom` first; the "Very wide screens" script keeps it right on resize.
+  3. The photo deck, its dots and Volau's guide are built by scripts and pushed the page down. A small script after `#dv-deck` gives the empty deck the height `dimau-deck.js` will give it, and the stylesheet holds room for the dots and the guide (`html.dv-hold`). If the deck or the guide cannot come, the room is let go (`dv-no-deck`, `dv-no-guide`). With scripts off nothing is held.
+- New `scripts/check-still.mjs` (runs at the end of `check-trust.mjs`): fails if the styles leave the head, if the held deck height stops matching `sizeDeck` in `dimau-deck.js`, or if the held guide heights change without being measured again. **If the guide's wording or the deck's size rule changes, measure again** and update `ventures-front.css` and that check.
+- `dimau-deck.js`, `sw.js` and every word, link and picture are unchanged. Cache tag `ventures-front.css?v=20261224-still`.
 
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.

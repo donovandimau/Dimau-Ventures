@@ -115,3 +115,4 @@ if (problems.length) {
 // Check the shared public branding and PWA icon references on every branded page.
 await import("./check-icons.mjs");
 console.log(`Trust check passed: /trust linked from 7 pages, ${rows.length} rates on /trust dated, ${tuples.length} home-page facts dated, debt maths and calculator handoff checked.`);
+await import("./check-still.mjs");

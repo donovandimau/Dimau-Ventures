@@ -83,3 +83,23 @@ html body .pulse-live{padding:56px 0!important}
 @media screen and (max-width:767px){html body .mj-banner-tx{padding:22px var(--g) 30px!important}}
 @media(prefers-reduced-motion:reduce){html body .mj-money .directory a{transition:none}}
 @media screen and (max-width:374px){html body .hd .w{gap:8px!important;padding-inline:10px!important}html body .hd .lg{gap:7px;min-width:0}html body .hd .lg b{font-size:.84rem!important}html body .hd .lg img{width:30px;height:30px}html body .hd .bt{padding:0 12px!important}}
+
+/* 24 Dec 2026: nothing moves while the home page loads.
+   1. This file and dimau-glow.css now load in the head, so the first paint already has these sizes.
+   2. Very wide screens: the scale is set in the head (--dv-zoom) instead of after the page is drawn. */
+html body :is(.hd,.kx .ov>.w,.ft,#gp),html body main>section:not(.kx){zoom:var(--dv-zoom,1)}
+/* 3. The photo deck, its dots and Volau's guide are built by scripts. The small script after the deck in index.html
+   gives the empty deck its height and sets html.dv-hold; the room under the deck is held here until the real thing
+   is there: 14px for the dots (6 + 8), and the guide with its margins (6 above, 14 below) at each width where its
+   words wrap differently. Measured on the live page: measure again if the guide's wording changes
+   (scripts/check-still.mjs lists these numbers). dv-no-deck and dv-no-guide let the room go if they cannot come. */
+.dv-deck{--dv-guide:490.1px}
+@media (max-width:592px){.dv-deck{--dv-guide:542.1px}}
+@media (max-width:440px){.dv-deck{--dv-guide:540.8px}}
+@media (max-width:399px){.dv-deck{--dv-guide:571.4px}}
+@media (max-width:327px){.dv-deck{--dv-guide:623.4px}}
+@media (max-width:320px){.dv-deck{--dv-guide:633px}}
+@media (max-width:302px){.dv-deck{--dv-guide:654.6px}}
+html.dv-hold:not(.dv-no-deck) .dv-deck>.w:not(:has(.dd-dots))::after{content:"";display:block;height:14px}
+html.dv-hold:not(.dv-no-guide) .dv-deck>.w:not(:has([data-dimau-topic-panel]))::after{content:"";display:block;height:var(--dv-guide)}
+html.dv-hold:not(.dv-no-deck):not(.dv-no-guide) .dv-deck>.w:not(:has(.dd-dots)):not(:has([data-dimau-topic-panel]))::after{height:calc(var(--dv-guide) + 14px)}
