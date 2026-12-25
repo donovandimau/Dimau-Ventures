@@ -73,7 +73,9 @@ for (const m of css.matchAll(/@media \(max-width:(\d+)px\)\{\.dv-deck\{--dv-guid
 check(JSON.stringify(found) === JSON.stringify(GUIDE), `ventures-front.css holds ${JSON.stringify(found)} for the guide; this check expects ${JSON.stringify(GUIDE)}`);
 check(css.includes(`:not(:has(.dd-dots))::after{content:"";display:block;height:${DOTS}px}`) && css.includes(`height:calc(var(--dv-guide) + ${DOTS}px)`), `ventures-front.css must hold ${DOTS}px for the dots`);
 check(/\.dv-deck \.dd-dots\{margin-top:6px\}/.test(read('ventures.css')) && /\.dd-dots button\{width:8px;height:8px;/.test(deck), 'the dots are no longer 6px + 8px: measure again and change DOTS here and in ventures-front.css');
-for (const cls of ['dv-hold', 'dv-no-deck', 'dv-no-guide']) check(css.includes('html.dv-hold') && css.includes(cls) && html.includes(`'${cls}'`), `class ${cls} must be set in index.html and read in ventures-front.css`);
+const rules = css.replace(/\/\*[\s\S]*?\*\//g, ''); // selectors only: a class named in a comment does not count
+for (const [cls, sel] of [['dv-hold', 'html.dv-hold:not('], ['dv-no-deck', ':not(.dv-no-deck)'], ['dv-no-guide', ':not(.dv-no-guide)']]) check(rules.includes(sel) && html.includes(`'${cls}'`), `class ${cls} must be set in index.html and read by a selector (${sel}) in ventures-front.css`);
+check(/setTimeout\(noGuide,20000\)/.test(html), 'the guide\'s room is held 20 seconds after load before it is let go, so a slow guide still lands in it');
 check(!/--dv-guide[^;}]*!important|::after\{[^}]*height:[^;}]*!important/.test(css.slice(css.indexOf('24 Dec 2026'))), 'the held room must not be !important');
 
 if (problems.length) { console.error('Home page would jump while loading:\n- ' + problems.join('\n- ')); process.exit(1); }

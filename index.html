@@ -252,7 +252,7 @@ r.style.height=Math.round(w*.75+16)+'px';c.add('dv-hold');
 function noDeck(){if(!r.firstElementChild){r.style.height='';c.add('dv-no-deck','dv-no-guide')}}
 function noGuide(){if(!document.querySelector('.dv-deck [data-dimau-topic-panel]'))c.add('dv-no-guide')}
 document.addEventListener('error',function(e){var u=e.target&&e.target.tagName==='SCRIPT'&&e.target.src||'';if(/\/dimau-deck\.js/.test(u))noDeck();else if(/\/dimau-consistency\.js/.test(u))noGuide()},true);
-addEventListener('load',function(){noDeck();setTimeout(noGuide,1500)})})()</script>
+addEventListener('load',function(){noDeck();setTimeout(noGuide,20000)})})()</script>
  <noscript><p><a href="https://fhtbcalculator.co.uk/">Plan a forces home deposit</a> · <a href="https://mydebtcalculator.app/">Find your debt-free date</a> · <a href="#sandbox">Try your monthly payment</a></p></noscript>
 </div></section>
 <section class="gl-below" aria-label="Plan your numbers">
