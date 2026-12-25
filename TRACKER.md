@@ -1,3 +1,10 @@
+## 2026-12-25 - Claude - The site works on phones and computers from before 2022
+- Seen in a real Chrome 88 beside a current one. The globe's script stopped on a wait outside a function and on the import map, so there was a still picture with no labels or live figures. The planner used `.at()`, which those browsers lack: it only worked because a script on another Dimau site fills it in, and without that script the planner and the photo deck were missing. The home page also slid sideways by up to 48px.
+- `index.html`: the globe starts inside a function, with full file addresses and no import map; any failure shows the still picture at once. The 3D parts moved to `vendor/three-0.170.0/addons-2/` because browsers keep `/vendor/` files for a year; only their `from 'three'` lines changed.
+- `ventures.js?v=calc5`, `ventures.css?v=old1`, on the home page and both calculators. `trust.html`: the company table fits at 320px.
+- New `scripts/check-old-browsers.mjs`, run by `check-trust.mjs`: fails on a wait outside a function, an import map, a part imported by name or missing, and newer functions such as `.at()`.
+- Checked at 320, 390, 820 and 1440px, all 12 pages, with other sites' scripts on and off. Not tried on a real old phone or in Safari.
+
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.
 

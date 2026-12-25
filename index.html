@@ -223,7 +223,7 @@ a{color:inherit}
 .am-p .am-shell{display:flex;align-items:center;width:100%;min-height:44px;margin-top:8px;padding:0 10px;border:0;border-top:1px solid #e3e9f0;border-radius:0 0 10px 10px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
 .am-p .am-shell:hover,.am-p .am-shell:focus-visible{background:#eef4fa;outline:none}
 </style>
-<link rel="stylesheet" href="/ventures.css?v=polish1">
+<link rel="stylesheet" href="/ventures.css?v=old1">
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" defer></script>
 </head>
@@ -335,7 +335,7 @@ a{color:inherit}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px'});
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
 <script src="/dimau-deck.js?v=20261222-deck32" defer></script>
-<script src="/ventures.js?v=calc4" defer></script>
+<script src="/ventures.js?v=calc5" defer></script>
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
 // The sticky header occupies its own row. Keep the planner below it at every scale.
 (function(){
@@ -350,8 +350,10 @@ document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v
   addEventListener('resize',fit);
 })();
 </script>
-<script type="importmap">{"imports":{"three":"/vendor/three-0.170.0/three.module.min.js","three/addons/":"/vendor/three-0.170.0/addons/"}}</script>
 <script type="module" onerror="window.kxStill&&kxStill()">
+/* 25 Dec 2026: the wait is inside a function and the files are named by their full address, with no import map.
+   Phones and computers from before 2022 (Chrome 88, Safari 15) stop the whole script on either, and lost the globe and its labels. */
+(async()=>{
 const globe=document.getElementById('gx');
 /* 14 Dec 2026: phones were downloading the 690 KB 3D engine on every visit, even if they never scrolled to the globe.
    Start the download only when the globe is about a screen away, and build the globe when it is close. */
@@ -366,10 +368,10 @@ if ('IntersectionObserver' in window) await new Promise(resolve=>{
   obs.observe(globe);
 });
 const [THREE,{OrbitControls},{EffectComposer},{RenderPass},{UnrealBloomPass},{OutputPass}]=await Promise.all([
-  import('three'),import('three/addons/controls/OrbitControls.js'),
-  import('three/addons/postprocessing/EffectComposer.js'),import('three/addons/postprocessing/RenderPass.js'),
-  import('three/addons/postprocessing/UnrealBloomPass.js'),import('three/addons/postprocessing/OutputPass.js')
-]).catch(()=>{window.kxStill?.();return new Promise(()=>{})});
+  import('/vendor/three-0.170.0/three.module.min.js'),import('/vendor/three-0.170.0/addons-2/controls/OrbitControls.js'),
+  import('/vendor/three-0.170.0/addons-2/postprocessing/EffectComposer.js'),import('/vendor/three-0.170.0/addons-2/postprocessing/RenderPass.js'),
+  import('/vendor/three-0.170.0/addons-2/postprocessing/UnrealBloomPass.js'),import('/vendor/three-0.170.0/addons-2/postprocessing/OutputPass.js')
+]).catch(e=>{console.error(e);window.kxStill?.();return new Promise(()=>{})});
 const cv=document.getElementById('fx'),box=document.getElementById('gx'),lab=document.getElementById('lb'),small=innerWidth<700,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){window.kxStill&&window.kxStill();await new Promise(()=>{})}R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));R.setClearColor(0x02060d,1);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,7.6);
@@ -426,6 +428,7 @@ function draw(){U.t.value=(performance.now()-t0)/1000;stars.rotation.y=U.t.value
   l.el.style.opacity=o});FX.render()}
 function loop(){cancelAnimationFrame(raf);if(!vis)return;draw();if(!still)raf=requestAnimationFrame(loop)}
 loop();box.classList.add('on');
+})().catch(e=>{window.kxStill?.();console.error(e)});
 </script>
 <script>/* Still fallback: if the live sphere cannot start (no WebGL, or the 3D library does not load), draw a still picture of it instead. It is drawn on its own canvas behind the live one, so a late-starting live sphere simply covers it. */
 (function(){var k=document.getElementById('gx'),f=document.getElementById('fx'),c,P=['#2f7bff','#22d3ee','#87ceeb','#34d399','#a855f7','#f472b6','#fb923c','#60a5fa','#14b8a6','#3b82f6'];
