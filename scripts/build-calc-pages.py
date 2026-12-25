@@ -21,6 +21,10 @@ def cut(start, end, text=SRC):
 
 
 head = SRC[:SRC.index('</head>')]
+# Home page only (24 Dec 2026): it loads its own look and its early wide-screen scale in the head, so nothing moves
+# while it loads. These pages keep their own order: dimau-glow.css at the end, no ventures-front.css.
+head = re.sub(r'<link rel="stylesheet" href="/(?:dimau-glow|ventures-front)\.css[^>]*>\r?\n', '', head)
+head = re.sub(r'<script>/\* Wide screens, before the first paint.*?</script>\r?\n', '', head, flags=re.S)
 header = cut('<header class="hd dk" id="hd">', '</div></header>').replace('href="#brands"', 'href="/#brands"').replace('href="#gx"', 'href="/#pulse"')
 footer = cut('<footer class="ft">', '</div></footer>')
 planner = cut('<section id="sandbox"', '  </section>')

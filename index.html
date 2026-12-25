@@ -223,7 +223,15 @@ a{color:inherit}
 .am-p .am-shell{display:flex;align-items:center;width:100%;min-height:44px;margin-top:8px;padding:0 10px;border:0;border-top:1px solid #e3e9f0;border-radius:0 0 10px 10px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
 .am-p .am-shell:hover,.am-p .am-shell:focus-visible{background:#eef4fa;outline:none}
 </style>
+ agent/claude/top-deck-arrow-keys-keep-working/1
+<link rel="stylesheet" href="/ventures.css?v=polish1">
+<link rel="stylesheet" href="/dimau-glow.css?v=20261202">
+<link rel="stylesheet" href="/ventures-front.css?v=20261224-still">
+<script>/* Wide screens, before the first paint: the scale is known here, so the header and sections start at their final size (ventures-front.css reads --dv-zoom). Same rule as the "Very wide screens" script at the end of the page; scripts/check-still.mjs keeps the two in step. */
+(function(){function z(){var s=innerWidth/1440,d=document.documentElement.style;if(s>1.1)d.setProperty('--dv-zoom',Math.min(s,6));else d.removeProperty('--dv-zoom')}z();addEventListener('resize',z)})()</script>
+
 <link rel="stylesheet" href="/ventures.css?v=old1">
+ main
 <script async src="https://ops.dimau-fintech.com/api/visit?s=dimau-ventures"></script>
 <script src="https://cdn.dimau-fintech.com/dimau-switcher.js" defer></script>
 </head>
@@ -239,6 +247,16 @@ a{color:inherit}
 <section class="mj-built dv-deck" aria-labelledby="mj-built-title"><div class="w">
  <p class="ey">Built for real life</p><h2 id="mj-built-title">Simple tools for busy UK lives.</h2>
  <div class="dd" data-dd-key="home" id="dv-deck" data-no-glow></div>
+ <script>/* 24 Dec 2026: nothing moves while the page loads. Before dimau-deck.js draws the deck, the empty deck takes the height that script will give it: dvDeckWidth is the same rule as sizeDeck there, and scripts/check-still.mjs keeps the two in step. ventures-front.css holds the room for the dots and the guide under it (html.dv-hold). If the deck or the guide cannot come, the room is let go: dv-no-deck, dv-no-guide. */
+function dvDeckWidth(vw,vh,top,col,zoom,ph){var above=top>vh*.5?110:Math.min(Math.max(top,64),280),tall=(vh-(above||110)-80)*4/3;return Math.min(ph?Math.max(240,tall):Math.max(320,tall),vw*(ph?.84:vw<900?.8:.62),col*(vw<900?.9:.76))/zoom}
+(function(){var r=document.getElementById('dv-deck'),d=document.documentElement,c=d.classList;if(!r||!r.getClientRects().length)return;
+var vw=innerWidth||d.clientWidth||1024,vh=(document.compatMode==='CSS1Compat'&&d.clientHeight)||innerHeight||768,zoom=r.currentCSSZoom||1;
+var w=dvDeckWidth(vw,vh,r.getBoundingClientRect().top+(window.scrollY||0),(r.clientWidth||r.parentElement.clientWidth||vw)*zoom,zoom,!!(window.matchMedia&&matchMedia('(max-width:640px)').matches));
+r.style.height=Math.round(w*.75+16)+'px';c.add('dv-hold');
+function noDeck(){if(!r.firstElementChild){r.style.height='';c.add('dv-no-deck','dv-no-guide')}}
+function noGuide(){if(!document.querySelector('.dv-deck [data-dimau-topic-panel]'))c.add('dv-no-guide')}
+document.addEventListener('error',function(e){var u=e.target&&e.target.tagName==='SCRIPT'&&e.target.src||'';if(/\/dimau-deck\.js/.test(u))noDeck();else if(/\/dimau-consistency\.js/.test(u))noGuide()},true);
+addEventListener('load',function(){noDeck();setTimeout(noGuide,20000)})})()</script>
  <noscript><p><a href="https://fhtbcalculator.co.uk/">Plan a forces home deposit</a> · <a href="https://mydebtcalculator.app/">Find your debt-free date</a> · <a href="#sandbox">Try your monthly payment</a></p></noscript>
 </div></section>
 <section class="gl-below" aria-label="Plan your numbers">
@@ -327,15 +345,18 @@ a{color:inherit}
 </div></footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear();var h=document.getElementById('hd');addEventListener('scroll',function(){h.classList.toggle('s',scrollY>10)},{passive:true})</script>
 <script src="/dimau-pwa.js" data-install="off" data-update="tap" data-vendor="cdn" data-sw="/sw.js"></script>
-<link rel="stylesheet" href="/dimau-glow.css?v=20261202">
-<link rel="stylesheet" href="/ventures-front.css?v=20261221">
 <script src="/dimau-glow.js?v=20261202" defer></script>
 <script src="https://volau.dimau-fintech.com/dimau-consistency.js" defer></script>
 <script>(function(){var m=innerWidth<700;document.querySelectorAll('video[data-d]').forEach(function(v){v.src=m&&v.dataset.m?v.dataset.m:v.dataset.d;if(m&&v.dataset.mp)v.poster=v.dataset.mp});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.s;v.play().catch(function(){})}else v.pause()})},{rootMargin:'200px'});
 document.querySelectorAll('video.tv,video.bgv').forEach(function(v){io.observe(v)})})()</script>
+ agent/claude/top-deck-arrow-keys-keep-working/1
+<script src="/dimau-deck.js?v=20261223-deck33" defer></script>
+<script src="/ventures.js?v=calc4" defer></script>
+
 <script src="/dimau-deck.js?v=20261222-deck32" defer></script>
 <script src="/ventures.js?v=calc5" defer></script>
+ main
 <script>/* Very wide screens (or a zoomed-out browser): scale the header, text and cards up with the window so the page keeps its 1440px proportions instead of shrinking to a strip in the middle. The sphere and video already fill the screen. */
 // The sticky header occupies its own row. Keep the planner below it at every scale.
 (function(){
