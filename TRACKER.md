@@ -1,3 +1,4 @@
+ agent/claude/top-deck-arrow-keys-keep-working/1
 ## 2026-12-23 - Claude - Top deck: arrow keys keep working
 - Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
 - Red team, same day: the site's own scripts and styles were never saved, so the page was broken offline. They are now saved (network first), and the site works offline after two visits.
@@ -8,6 +9,14 @@
   3. The photo deck, its dots and Volau's guide are built by scripts and pushed the page down. A small script after `#dv-deck` gives the empty deck the height `dimau-deck.js` will give it, and the stylesheet holds room for the dots and the guide (`html.dv-hold`). If the deck or the guide cannot come, the room is let go (`dv-no-deck`, `dv-no-guide`). With scripts off nothing is held.
 - New `scripts/check-still.mjs` (runs at the end of `check-trust.mjs`): fails if the styles leave the head, if the held deck height stops matching `sizeDeck` in `dimau-deck.js`, or if the held guide heights change without being measured again. **If the guide's wording or the deck's size rule changes, measure again** and update `ventures-front.css` and that check.
 - `dimau-deck.js`, `sw.js` and every word, link and picture are unchanged. Cache tag `ventures-front.css?v=20261224-still`.
+
+## 2026-12-25 - Claude - The site works on phones and computers from before 2022
+- Seen in a real Chrome 88 beside a current one. The globe's script stopped on a wait outside a function and on the import map, so there was a still picture with no labels or live figures. The planner used `.at()`, which those browsers lack: it only worked because a script on another Dimau site fills it in, and without that script the planner and the photo deck were missing. The home page also slid sideways by up to 48px.
+- `index.html`: the globe starts inside a function, with full file addresses and no import map; any failure shows the still picture at once. The 3D parts moved to `vendor/three-0.170.0/addons-2/` because browsers keep `/vendor/` files for a year; only their `from 'three'` lines changed.
+- `ventures.js?v=calc5`, `ventures.css?v=old1`, on the home page and both calculators. `trust.html`: the company table fits at 320px.
+- New `scripts/check-old-browsers.mjs`, run by `check-trust.mjs`: fails on a wait outside a function, an import map, a part imported by name or missing, and newer functions such as `.at()`.
+- Checked at 320, 390, 820 and 1440px, all 12 pages, with other sites' scripts on and off. Not tried on a real old phone or in Safari.
+ main
 
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.

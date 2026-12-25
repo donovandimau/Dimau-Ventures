@@ -314,6 +314,8 @@
 @media(max-width:767px){.dv-deck{padding:18px 0 14px}.dv-deck .w>.dd{margin:0 -16px}}
 /* The glow kit's slow photo drift scales the staircase photo (.gb-bg) a few px past the window edge: clip it so the page never scrolls sideways. */
 main{overflow-x:clip}
+/* 25 Dec 2026: Chrome before 90 and Safari before 16 do not know clip, and there the page slid sideways. */
+@supports not (overflow-x:clip){main{overflow:hidden}}
 
 /* 14 Dec 2026 desktop + phone polish (Gemini review, checked against the page).
    One tools section instead of three: the kitchen photo heads the three tool cards. */

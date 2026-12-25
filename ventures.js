@@ -56,7 +56,7 @@ function monthAfter(months) {
 function chartLine(id, points, duration, amount) {
 if (id === 'plan-line') {
     byId('forecast').hidden = false;
-    const end = points.at(-1);
+    const end = points[points.length - 1];
     const marker = byId('plan-point');
     marker.setAttribute('visibility', end ? 'visible' : 'hidden');
     if (end) {
