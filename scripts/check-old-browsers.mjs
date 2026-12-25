@@ -13,11 +13,13 @@ const problems = [];
 const NEW = /\.at\s*\(|\bObject\s*\.\s*hasOwn\b|\bstructuredClone\b|\.findLast(?:Index)?\s*\(|\.to(?:Sorted|Reversed|Spliced)\s*\(|\bstatic\s*\{/;
 // A .at() in the 3D library is its own (a point along a ray), so vendor files are only checked for their imports.
 function look(name, code) {
-  const words = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/.*$/gm, '$1');
-  const found = words.match(NEW);
+  // Comments are read too: taking them out by rule could hide real code after a "/*" inside words.
+  const found = code.match(NEW);
   if (found) problems.push(`${name}: uses ${found[0]}, which browsers from before 2022 do not have`);
   // Compiled as an ordinary script, a wait outside a function is a fault, as it is in those browsers.
-  try { new vm.Script(code); } catch (e) { problems.push(`${name}: ${e.message}`); }
+  // Import and export lines are fine in a module, so they are taken out first.
+  const plain = code.replace(/^\s*(?:import\b(?!\s*[(.])[^'"]*|export\b[^'"=(]*\bfrom\s*)(['"])[^'"]+\1;?/gm, '').replace(/(^|;)\s*export\s*\{[^}]*\};?/gm, '$1').replace(/^(\s*)export\s+(?:default\s+)?/gm, '$1');
+  try { new vm.Script(plain); } catch (e) { problems.push(`${name}: ${e.message}`); }
 }
 function imports(name, code, folder) {
   for (const [, to] of code.matchAll(/(?:^\s*(?:import\b|export\b|\})[^'"]*?\bfrom\s*|\bimport\s*\(\s*|^\s*import\s+)['"]([^'"]+)['"]/gm)) {
@@ -28,17 +30,22 @@ function imports(name, code, folder) {
   }
 }
 let scripts = 0;
-for (const file of readdirSync(root).filter((f) => /\.html$/.test(f))) {
+// Every page and script that goes public, in subfolders as well; the tools and the 3D library are left out.
+const files = readdirSync(root, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => !/^(?:\.|scripts\/|vendor\/|docs\/|dist\/)|(?:^|\/)node_modules\//.test(f));
+for (const file of files.filter((f) => /\.html$/.test(f))) {
   const html = readFileSync(join(root, file), 'utf8');
   if (/type=["']?importmap/i.test(html)) problems.push(`${file}: has an import map`);
   for (const [, attrs, code] of html.matchAll(/<script\b((?:"[^"]*"|'[^']*'|[^>"'])*)>([\s\S]*?)<\/script>/gi)) {
     if (!code.trim() || /type=["']?(application|importmap|speculationrules|text\/(?!javascript))/i.test(attrs)) continue;
     scripts++;
     look(`${file} script ${scripts}`, code);
-    imports(file, code, root);
+    imports(file, code, dirname(join(root, file)));
   }
 }
-for (const file of readdirSync(root).filter((f) => /\.js$/.test(f))) { scripts++; look(file, readFileSync(join(root, file), 'utf8')); }
+for (const file of files.filter((f) => /\.m?js$/.test(f))) {
+  const code = readFileSync(join(root, file), 'utf8');
+  scripts++; look(file, code); imports(file, code, dirname(join(root, file)));
+}
 const parts = join(root, 'vendor');
 for (const file of readdirSync(parts, { recursive: true }).filter((f) => /\.js$/.test(f) && !/\.min\.js$/.test(f))) {
   imports(`vendor/${file}`, readFileSync(join(parts, file), 'utf8'), dirname(join(parts, file)));

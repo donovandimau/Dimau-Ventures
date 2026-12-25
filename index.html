@@ -371,7 +371,7 @@ const [THREE,{OrbitControls},{EffectComposer},{RenderPass},{UnrealBloomPass},{Ou
   import('/vendor/three-0.170.0/three.module.min.js'),import('/vendor/three-0.170.0/addons-2/controls/OrbitControls.js'),
   import('/vendor/three-0.170.0/addons-2/postprocessing/EffectComposer.js'),import('/vendor/three-0.170.0/addons-2/postprocessing/RenderPass.js'),
   import('/vendor/three-0.170.0/addons-2/postprocessing/UnrealBloomPass.js'),import('/vendor/three-0.170.0/addons-2/postprocessing/OutputPass.js')
-]).catch(()=>{window.kxStill?.();return new Promise(()=>{})});
+]).catch(e=>{console.error(e);window.kxStill?.();return new Promise(()=>{})});
 const cv=document.getElementById('fx'),box=document.getElementById('gx'),lab=document.getElementById('lb'),small=innerWidth<700,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){window.kxStill&&window.kxStill();await new Promise(()=>{})}R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:1.75));R.setClearColor(0x02060d,1);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.set(0,0,7.6);
