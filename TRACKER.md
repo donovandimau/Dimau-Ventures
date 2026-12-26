@@ -1,4 +1,3 @@
- agent/claude/top-deck-arrow-keys-keep-working/1
 ## 2026-12-23 - Claude - Top deck: arrow keys keep working
 - Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
 - Red team, same day: the site's own scripts and styles were never saved, so the page was broken offline. They are now saved (network first), and the site works offline after two visits.
@@ -16,7 +15,6 @@
 - `ventures.js?v=calc5`, `ventures.css?v=old1`, on the home page and both calculators. `trust.html`: the company table fits at 320px.
 - New `scripts/check-old-browsers.mjs`, run by `check-trust.mjs`: fails on a wait outside a function, an import map, a part imported by name or missing, and newer functions such as `.at()`.
 - Checked at 320, 390, 820 and 1440px, all 12 pages, with other sites' scripts on and off. Not tried on a real old phone or in Safari.
- main
 
 ## 2026-12-22 - Claude - Top deck: the big size
 - Shared `dimau-deck.js` v3.2 from the master (dimau-platform-standard). The front photo fills most of the first screen on phones and computers, and its title grows with it. Swiping, tapping a photo and everything below are unchanged. Cache tag `?v=20261222-deck32`.
