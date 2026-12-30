@@ -235,6 +235,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - Testing: not tested
 
 ## Done — newest first
+- 2026-12-30 Codex | Verified GitHub locked all three hosted jobs before startup. Added scripts/check-release.mjs for offline checks, fixed versioned precache path matching, and tested stale cache and missing film failures. Hosted automation remains enabled and requires account recovery.
 - 2026-12-30 Codex | Chrome returned ERR_INVALID_RESPONSE for stream.mp4 in the homepage stories. Re-encoded the opening clip as planner.mp4 (771201 bytes), retained the voice track, refreshed the script and service worker.
 - 2026-12-30 Codex | Six 5.5-second Ventures films cut from existing motion assets with new English voiceover, pause and reduced motion. Local Chromium rotation and audio decoding verified at 390, 820 and 1440px.
 - 2026-11-21 — Claude — **Defence pages hidden for now** (Donovan's request, 21 Nov). Footer link "Defence & public sector" removed from every page; `<meta name="robots" content="noindex, nofollow">` on defence.html, defence-demo.html and training-demo.html; the three entries removed from sitemap.xml; sw.js 2026-11-21-3. The pages still load at their addresses (the capability statement PDF links to /defence). To show them again when Donovan says so: revert this commit.
