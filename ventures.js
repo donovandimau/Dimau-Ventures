@@ -223,21 +223,21 @@ function updateReminder(months) {
 byId('snapshot').addEventListener('click',() => {track('planner_print');window.print();});
 showFields();
 byId('planner').hidden = false;
-/* 13 Dec 2026: the owner's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
+/* Each circular story uses a matching poster and narrated video. */
 (function(){
   const el = byId('dv-deck');
   if (!el || !window.DimauDeck) return;
   const deck = window.DimauDeck.mount(el, [
-    {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/mj/commute.webp', alt:'A young man checking his phone on a train', href:'#sandbox', track:'home-deck-planner'},
-    {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/mj/paperwork.webp', alt:'An older woman and a young man going through paperwork together at a table', href:'/trust', track:'home-deck-trust'},
+    {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/stories/phone-plan.webp', alt:'A woman adjusting the monthly planner on her phone', href:'#sandbox', track:'home-deck-planner'},
+    {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/stories/private-plan.webp', alt:'Two men reviewing their figures together on a phone', href:'/trust', track:'home-deck-trust'},
     /* 19 Dec 2026: the four app cards shared with the dimau-fintech.com and dimaugroup.com decks, same names and lines.
        20 Dec 2026: the older FHTB and debt cards went to the same two sites, so they were dropped. */
-    {title:'FHTB Calculator', sub:'UK Forces: plan a home with Forces Help to Buy, in plain English.', src:'/media/apps/fhtb.webp', alt:'A soldier in uniform and his partner holding the keys outside a brick house', href:'https://fhtbcalculator.co.uk/', track:'home-deck-app-fhtb'},
-    {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/apps/mydebt.webp', alt:'A couple at their kitchen table with bills, a laptop and a calculator', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
-    {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/apps/ventures.webp', alt:'Two people walking up a bright path towards a city skyline', href:'/about', track:'home-deck-app-ventures'},
-    {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/apps/group.webp', alt:'Vanua Levu, Fiji, seen from space', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
+    {title:'FHTB Calculator', sub:'UK Forces: plan a home with Forces Help to Buy, in plain English.', src:'/media/stories/forces-home.webp', alt:'A couple checking their home deposit estimate', href:'https://fhtbcalculator.co.uk/', track:'home-deck-app-fhtb'},
+    {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/stories/repayments.webp', alt:'Two people comparing debt repayment dates', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
+    {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/stories/household.webp', alt:'A woman showing a colleague how to compare two plans', href:'/about', track:'home-deck-app-ventures'},
+    {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/stories/island-learning.webp', alt:'Travellers using FijiLearn at an airport', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
   ], {storyRing:true, hoverPeek:false, label: "Dimau Ventures tools"});
-  const films = ['planner','clear','maze','debt','transition','bridge'];
+  const films = ['phone-plan', 'private-plan', 'forces-home', 'repayments', 'household', 'island-learning'];
   const lines = ["Got two minutes? Try the planner on your phone.","Your figures stay on your device. No sign-up needed.","See how Forces Help to Buy could support your deposit.","Compare repayments and see when you could be debt free.","Dimau Ventures builds free calculators for UK households.","Explore Dimau Group’s apps for travel and learning in Fiji."];
   const cards = el.querySelectorAll('.dd-card');
   const controls = document.createElement('div');
