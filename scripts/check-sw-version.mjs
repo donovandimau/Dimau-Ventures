@@ -2,7 +2,7 @@
 // Fails a pull request that changes a file the service worker keeps on phones (its PRECACHE list)
 // without changing VERSION in that sw.js. Without a new VERSION, installed apps keep serving the old file.
 // Usage: node scripts/check-sw-version.mjs [base-ref]   (default origin/main)
-// Shared Dimau check, same bytes in every app that uses the Workbox sw.js template.
+// Dimau Ventures checks local files even when Workbox URLs include a revision query.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -27,7 +27,8 @@ for (const sw of sws) {
   if (!pre || !/const VERSION = '/.test(src)) continue; // not the Workbox template
   const dir = dirname(sw) === '.' ? '' : dirname(sw);
   const files = pre[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean).map((url) => {
-    const rel = url === '/' ? 'index.html' : url.replace(/^\//, '').replace(/\/$/, '/index.html');
+    const pathname = url.split(/[?#]/, 1)[0];
+    const rel = pathname === '/' ? 'index.html' : pathname.replace(/^\//, '').replace(/\/$/, '/index.html');
     return dir ? join(dir, rel).replace(/\\/g, '/') : rel;
   }).filter((p) => existsSync(p) || changed.includes(p));
   const touched = files.filter((p) => changed.includes(p));
