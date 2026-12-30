@@ -346,3 +346,8 @@ Use photographic chapter controls to find terms, refund steps and data rights.
 - 2026-12-21 - Claude - **Shared Dimau app switcher in the header** (owner: "put the switcher in every app"). `<dimau-app-switcher>` from cdn.dimau-fintech.com; that address added to `script-src` and `connect-src`. Checks: Repo has no unit tests; its trust check and icon check both pass. New files shown inside the live site: 10 pages (home, services, about, trust, payments, privacy, terms, defence and both calculators) at 375 and 1280 px, home also at 320; button visible and clickable, 19 apps listed. Calculator pages rebuilt with scripts/build-calc-pages.py.
 
 - 2026-12-21 - Claude - **Fix the unreadable header on the inner pages**. The company name and menu were white on a white header on Services, About, Payments, Defence and both calculators, because sections added above the dark hero left the see-through header on a white page. Those pages now use the same dark header as the home page. The app switcher is white on it. Checks: Six pages checked in Chrome at 375 and 1280 px, at the top and scrolled: readable, no sideways scroll. Icon, service worker and trust checks pass. Calculator pages rebuilt from index.html.
+
+## 30 December 2026 · Codex · Ops 3934 · Keep keyboard focus on the story ring
+
+Claimed for the saved revision. Reproduced the second arrow failing on both phone and desktop. Preserve the newer circular card layout.
+
