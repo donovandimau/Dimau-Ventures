@@ -235,6 +235,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - Testing: not tested
 
 ## Done — newest first
+- 2026-12-30 Codex | Recut six existing Dimau human scenes with tracked app screens from Ventures and FijiLearn. Illustrative composites including generated people, not customer testimonials. Matching posters, byte-identical original AAC narration and unchanged circular rotation. Local checks included a complete narrated loop at 390, 820 and 1440 pixels.
 - 2026-12-30 Codex | Fixed the 22px important radius in ventures-front.css that overrode the circular homepage cards. Checked local layouts with both stylesheets.
 - 2026-12-30 Codex | Corrected the rectangular Ventures film deck with opt-in circular masks, a moving arc, progress rim and captions below. Bumped precache and asset URLs. Local release checks passed.
 - 2026-12-30 Codex | Verified GitHub locked all three hosted jobs before startup. Added scripts/check-release.mjs for offline checks, fixed versioned precache path matching, and tested stale cache and missing film failures. Hosted automation remains enabled and requires account recovery.
