@@ -237,7 +237,7 @@ byId('planner').hidden = false;
     {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/apps/ventures.webp', alt:'Two people walking up a bright path towards a city skyline', href:'/about', track:'home-deck-app-ventures'},
     {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/apps/group.webp', alt:'Vanua Levu, Fiji, seen from space', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
   ], {ratio: 800/1200, hoverPeek:false, label: "Dimau Ventures tools"});
-  const films = ['stream','clear','maze','debt','transition','bridge'];
+  const films = ['planner','clear','maze','debt','transition','bridge'];
   const lines = ["Got two minutes? Try the planner on your phone.","Your figures stay on your device. No sign-up needed.","See how Forces Help to Buy could support your deposit.","Compare repayments and see when you could be debt free.","Dimau Ventures builds free calculators for UK households.","Explore Dimau Group’s apps for travel and learning in Fiji."];
   const cards = el.querySelectorAll('.dd-card');
   const controls = document.createElement('div');
