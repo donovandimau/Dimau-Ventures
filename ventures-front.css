@@ -17,7 +17,7 @@ html body :is(.hd .bt,.mj-go,.pl-head .bt):hover{background:#87CEEB!important}
 html body .dv-deck{padding:20px 0 34px;background:radial-gradient(60% 90% at 50% 70%,#123c5c,transparent 75%),#030912}
 html body .dv-deck h2{font-size:clamp(2.3rem,5.2vw,4.7rem)!important;line-height:.98!important;margin:6px 0 20px!important}
 html body .dv-deck .dd{max-width:none!important;--w:min(600px,58svh)}
-html body .dv-deck .dd-card{border-radius:22px!important}
+html body .dv-deck #dv-deck .dd-card{border-radius:50%!important}
 
 /* The date you are working towards, and the sliders that move it */
 html body .gl-below{padding-block:76px 84px!important;background:radial-gradient(46% 60% at 22% 30%,#0f4a50,transparent 80%),radial-gradient(50% 70% at 92% 80%,#12385c,transparent 80%),#030912!important}
