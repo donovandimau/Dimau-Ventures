@@ -236,7 +236,7 @@ byId('planner').hidden = false;
     {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/apps/mydebt.webp', alt:'A couple at their kitchen table with bills, a laptop and a calculator', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
     {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/apps/ventures.webp', alt:'Two people walking up a bright path towards a city skyline', href:'/about', track:'home-deck-app-ventures'},
     {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/apps/group.webp', alt:'Vanua Levu, Fiji, seen from space', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
-  ], {ratio: 800/1200, hoverPeek:false, label: "Dimau Ventures tools"});
+  ], {storyRing:true, hoverPeek:false, label: "Dimau Ventures tools"});
   const films = ['planner','clear','maze','debt','transition','bridge'];
   const lines = ["Got two minutes? Try the planner on your phone.","Your figures stay on your device. No sign-up needed.","See how Forces Help to Buy could support your deposit.","Compare repayments and see when you could be debt free.","Dimau Ventures builds free calculators for UK households.","Explore Dimau Group’s apps for travel and learning in Fiji."];
   const cards = el.querySelectorAll('.dd-card');
@@ -252,17 +252,21 @@ byId('planner').hidden = false;
   video.playsInline = true;
   video.setAttribute('aria-hidden','true');
   video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
-  // Give the side cards a gentle arc without altering shared swipe geometry.
-  function curve() {
-    cards.forEach((card, i) => {
-      const distance = Math.abs(i - deck.index);
-      const step = Math.min(distance, cards.length - distance, 2);
-      card.style.translate = "0 " + (step * step * 2.6) + "%";
-      card.style.transition = motion.matches ? "none" : "translate 440ms ease";
-    });
+  const caption = document.createElement('p');
+  caption.className = 'ring-caption';
+  el.after(caption);
+  function showLine() {
+    caption.textContent = lines[deck.index];
+    cards.forEach(card => card.style.removeProperty('--played'));
   }
-  curve();
-  el.addEventListener("dd:change", curve);
+  showLine();
+  el.addEventListener('dd:change', showLine);
+  function drawProgress() {
+    if (current >= 0 && video.duration && !video.hidden) {
+      cards[current].style.setProperty('--played', (360 * video.currentTime / video.duration) + 'deg');
+    }
+  }
+  video.addEventListener('timeupdate', drawProgress);
   const running = () => visible && !document.hidden && !paused;
   function advance() {
     if (running()) deck.go(current + 1);

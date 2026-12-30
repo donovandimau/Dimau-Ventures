@@ -338,3 +338,29 @@ main{overflow-x:clip}
  .ft nav{display:flex;flex-wrap:wrap;gap:0 18px}
  .ft nav a{display:inline-flex;align-items:center;min-height:44px}
 }
+
+/* Homepage stories. Clip the moving video and poster to the same circle. */
+html body #dv-deck.dd .dd-card {
+  aspect-ratio:1!important;
+  height:var(--w)!important;
+  border-radius:50%;
+  background:#051321;
+  box-shadow:0 0 0 2px #79cfff73,0 5px 14px #0008;
+  isolation:isolate;
+}
+#dv-deck .dd-card img,#dv-deck .dd-card video {border-radius:50%}
+#dv-deck .dd-active {outline:3px solid #84d8ff;outline-offset:4px}
+#dv-deck .dd-active::after {
+  content:""; position:absolute; inset:0; z-index:5;
+  border-radius:50%; padding:4px; pointer-events:none;
+  background:conic-gradient(#faffff var(--played,0deg),#63c6fe45 0);
+  -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+#dv-deck .dd-card:focus-visible {outline:4px solid white;outline-offset:5px}
+#dv-deck .dd-t {left:12%;right:12%;bottom:18%;text-align:center}
+#dv-deck .dd-t b {font-size:clamp(18px,calc(var(--w)*.068),36px);text-wrap:balance}
+#dv-deck .dd-scrim {background:linear-gradient(transparent 36%,#031021cc 78%,#031021)}
+#dv-deck .dd-t small {display:none}
+.dv-deck .ring-caption {text-align:center;color:#e0f4ff;margin:12px auto 0;max-width:44ch;min-height:2.8em;font-size:clamp(15px,1.2vw,18px);line-height:1.4;text-wrap:balance}
