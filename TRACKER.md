@@ -218,6 +218,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-30 | Codex | Six narrated homepage deck films | ventures/narrated-ring-1230 |
 
 ## Do not change
 - nothing recorded yet
