@@ -235,6 +235,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - Testing: not tested
 
 ## Done — newest first
+- 2026-12-30 Codex | Fixed the 22px important radius in ventures-front.css that overrode the circular homepage cards. Checked local layouts with both stylesheets.
 - 2026-12-30 Codex | Corrected the rectangular Ventures film deck with opt-in circular masks, a moving arc, progress rim and captions below. Bumped precache and asset URLs. Local release checks passed.
 - 2026-12-30 Codex | Verified GitHub locked all three hosted jobs before startup. Added scripts/check-release.mjs for offline checks, fixed versioned precache path matching, and tested stale cache and missing film failures. Hosted automation remains enabled and requires account recovery.
 - 2026-12-30 Codex | Chrome returned ERR_INVALID_RESPONSE for stream.mp4 in the homepage stories. Re-encoded the opening clip as planner.mp4 (771201 bytes), retained the voice track, refreshed the script and service worker.
