@@ -219,6 +219,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-30 | Codex | Local release verification during Actions lock | ventures/local-release-checks |
 
 ## Do not change
 - nothing recorded yet
