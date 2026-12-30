@@ -219,6 +219,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 ## In progress — claim a task here BEFORE you start it
 | Started | AI | Task | Branch / PR |
 |---|---|---|---|
+| 2026-12-30 | Codex | Six human app-use stories | ventures/people-in-motion |
 
 ## Do not change
 - nothing recorded yet
