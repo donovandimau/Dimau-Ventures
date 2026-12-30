@@ -223,18 +223,97 @@ function updateReminder(months) {
 byId('snapshot').addEventListener('click',() => {track('planner_print');window.print();});
 showFields();
 byId('planner').hidden = false;
-/* 13 Dec 2026: the owner's approved "Discover" deck (dimau-deck.js), first on the page. Real Midjourney photos, all 1200x800, so the card shape is the photo shape and nothing is cropped. */
+/* Each circular story uses a matching poster and narrated video. */
 (function(){
   const el = byId('dv-deck');
   if (!el || !window.DimauDeck) return;
-  window.DimauDeck.mount(el, [
-    {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/mj/commute.webp', alt:'A young man checking his phone on a train', href:'#sandbox', track:'home-deck-planner'},
-    {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/mj/paperwork.webp', alt:'An older woman and a young man going through paperwork together at a table', href:'/trust', track:'home-deck-trust'},
+  const deck = window.DimauDeck.mount(el, [
+    {title:'Two minutes, any phone', sub:'Plain answers on the way to work.', src:'/media/stories/phone-plan.webp', alt:'A woman adjusting the monthly planner on her phone', href:'#sandbox', track:'home-deck-planner'},
+    {title:'Yours to keep', sub:'No sign-up. Your figures stay on your device.', src:'/media/stories/private-plan.webp', alt:'Two men reviewing their figures together on a phone', href:'/trust', track:'home-deck-trust'},
     /* 19 Dec 2026: the four app cards shared with the dimau-fintech.com and dimaugroup.com decks, same names and lines.
        20 Dec 2026: the older FHTB and debt cards went to the same two sites, so they were dropped. */
-    {title:'FHTB Calculator', sub:'UK Forces: plan a home with Forces Help to Buy, in plain English.', src:'/media/apps/fhtb.webp', alt:'A soldier in uniform and his partner holding the keys outside a brick house', href:'https://fhtbcalculator.co.uk/', track:'home-deck-app-fhtb'},
-    {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/apps/mydebt.webp', alt:'A couple at their kitchen table with bills, a laptop and a calculator', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
-    {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/apps/ventures.webp', alt:'Two people walking up a bright path towards a city skyline', href:'/about', track:'home-deck-app-ventures'},
-    {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/apps/group.webp', alt:'Vanua Levu, Fiji, seen from space', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
-  ], {ratio: 800/1200, label: 'Dimau Ventures tools'});
+    {title:'FHTB Calculator', sub:'UK Forces: plan a home with Forces Help to Buy, in plain English.', src:'/media/stories/forces-home.webp', alt:'A couple checking their home deposit estimate', href:'https://fhtbcalculator.co.uk/', track:'home-deck-app-fhtb'},
+    {title:'My Debt Calculator', sub:'See your debt-free date and compare ways to clear what you owe.', src:'/media/stories/repayments.webp', alt:'Two people comparing debt repayment dates', href:'https://mydebtcalculator.app/', track:'home-deck-app-debt'},
+    {title:'Dimau Ventures', sub:'Our UK company: free calculators for debt and buying a home.', src:'/media/stories/household.webp', alt:'A woman showing a colleague how to compare two plans', href:'/about', track:'home-deck-app-ventures'},
+    {title:'Dimau Group', sub:'The Fiji company behind these apps for money, homes, transport and learning.', src:'/media/stories/island-learning.webp', alt:'Travellers using FijiLearn at an airport', href:'https://dimaugroup.com/', track:'home-deck-app-group'}
+  ], {storyRing:true, hoverPeek:false, label: "Dimau Ventures tools"});
+  const films = ['phone-plan', 'private-plan', 'forces-home', 'repayments', 'household', 'island-learning'];
+  const lines = ["Got two minutes? Try the planner on your phone.","Your figures stay on your device. No sign-up needed.","See how Forces Help to Buy could support your deposit.","Compare repayments and see when you could be debt free.","Dimau Ventures builds free calculators for UK households.","Explore Dimau Group’s apps for travel and learning in Fiji."];
+  const cards = el.querySelectorAll('.dd-card');
+  const controls = document.createElement('div');
+  controls.className = 'film-tools';
+  controls.innerHTML = '<button type="button">Hear narration</button><button type="button">Pause stories</button>';
+  el.before(controls);
+  const [sound, play] = controls.children;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches, visible = false, current = -1, timer, generation = 0;
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.setAttribute('aria-hidden','true');
+  video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+  // Keep every story's line with its title on the active photograph.
+  cards.forEach((card, i) => { card.querySelector('small').textContent = lines[i]; });
+  function showLine() {
+    cards.forEach(card => card.style.removeProperty('--played'));
+  }
+  showLine();
+  el.addEventListener('dd:change', showLine);
+  function drawProgress() {
+    if (current >= 0 && video.duration && !video.hidden) {
+      cards[current].style.setProperty('--played', (360 * video.currentTime / video.duration) + 'deg');
+    }
+  }
+  video.addEventListener('timeupdate', drawProgress);
+  const running = () => visible && !document.hidden && !paused;
+  function advance() {
+    if (running()) deck.go(current + 1);
+  }
+  function update() {
+    const id = ++generation;
+    clearTimeout(timer);
+    play.textContent = paused ? 'Play stories' : 'Pause stories';
+    sound.textContent = video.muted ? 'Hear narration' : 'Mute narration';
+    if (!running()) { video.pause(); if (current !== deck.index) video.hidden = true; return; }
+    if (current !== deck.index) {
+      current = deck.index;
+      video.pause();
+      video.hidden = true;
+      cards[current].querySelector('img').after(video);
+      video.src = '/media/stories/' + films[current] + '.mp4';
+      cards[current].querySelector('small').textContent = lines[current];
+    }
+    timer = setTimeout(advance, 14000);
+    video.play().catch(error => {
+      if (generation !== id || !running()) return;
+      if (error.name === 'NotAllowedError') {
+        if (!video.muted) video.muted = true;
+        else paused = true;
+        update();
+      } else {
+        video.hidden = true;
+        clearTimeout(timer);
+        timer = setTimeout(advance, 5500);
+      }
+    });
+  }
+  video.onplaying = () => { video.hidden = false; };
+  video.onended = advance;
+  play.onclick = () => { paused = !paused; update(); };
+  sound.onclick = () => {
+    video.muted = !video.muted;
+    if (!video.muted) {
+      paused = false;
+      if (video.readyState) video.currentTime = 0;
+    }
+    update();
+  };
+  el.addEventListener('dd:change', update);
+  document.addEventListener('visibilitychange', update);
+  motion.addListener(e => { paused = e.matches; update(); });
+  new IntersectionObserver(entries => {
+    visible = entries[entries.length-1].isIntersecting;
+    update();
+  }, {threshold:0.15}).observe(el);
+  update();
 })();

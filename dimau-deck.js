@@ -196,7 +196,7 @@ html body .dd.dd .dd-card{width:var(--w)!important;aspect-ratio:4/3!important;he
     try { i = clamp(Math.floor(+sessionStorage.getItem(key) || 0), 0, n - 1); } catch (_) {}
 
     // v3.1: one size for every app - opt.ratio is ignored on purpose (owner rule 21 Dec 2026).
-    root.style.setProperty('--ar', '0.75', 'important');
+    root.style.setProperty('--ar', opt.storyRing ? '1' : '0.75', 'important');
     // v3.1: the size is also set inline (inline !important beats any app stylesheet), so every app's deck is identical.
     const phoneMq = typeof matchMedia === 'function' ? matchMedia('(max-width:640px)') : null;
     // v3.2: room above the deck (header, headings). Read once per window width, so scrolling can never resize the photos.
@@ -217,6 +217,12 @@ html body .dd.dd .dd-card{width:var(--w)!important;aspect-ratio:4/3!important;he
       const tall = (vh - (above || 110) - 80) * 4 / 3; // 80: the dots, and a glimpse of what follows
       const w = Math.min(ph ? Math.max(240, tall) : Math.max(320, tall),
         vw * (ph ? 0.84 : vw < 900 ? 0.8 : 0.62), col * (vw < 900 ? 0.9 : 0.76)) / zoom;
+      if (opt.storyRing) {
+        const diameter = Math.round(Math.min(col * (ph ? .64 : .49), Math.max(250, vh - above - 130), 560) / zoom);
+        root.style.setProperty('--w', diameter + 'px', 'important');
+        root.style.setProperty('height', (diameter + 24) + 'px', 'important');
+        return;
+      }
       root.style.setProperty('--w', Math.round(w) + 'px', 'important');
       root.style.setProperty('height', Math.round(w * 0.75 + 16) + 'px', 'important');
     }
@@ -241,7 +247,7 @@ html body .dd.dd .dd-card{width:var(--w)!important;aspect-ratio:4/3!important;he
       // v3.1: one card size in every app (inline !important beats app stylesheets).
       a.style.setProperty('width', 'var(--w)', 'important');
       a.style.setProperty('height', 'auto', 'important');
-      a.style.setProperty('aspect-ratio', '4 / 3', 'important');
+      a.style.setProperty('aspect-ratio', opt.storyRing ? '1' : '4 / 3', 'important');
       a.href = it.href || '#';
       a.setAttribute('aria-label', it.title + (it.badge ? ', ' + it.badge : '') + ' (' + (k + 1) + ' of ' + n + ')');
       a.innerHTML =
@@ -442,16 +448,19 @@ html body .dd.dd .dd-card{width:var(--w)!important;aspect-ratio:4/3!important;he
         }
 
         m.hidden = false;
-        const scale = sampleCurve(SCALES, a);
-        const shift = shiftFor(a, cardW, stageW, n);
+        // Project the five visible circles along an arc throughout drag and spring motion.
+        const angle = Math.min(a, 2.48) * Math.PI / 5;
+        const scale = opt.storyRing ? 1 - .32 * (1 - Math.cos(angle)) - .40 * Math.sin(angle) : sampleCurve(SCALES, a);
+        const shift = opt.storyRing ? stageW * .415 * Math.sin(angle) : shiftFor(a, cardW, stageW, n);
+        const lift = opt.storyRing ? -cardW * .30 * (1 - Math.cos(angle)) : 0;
         const tx = (d < 0 ? -shift : shift) - halfCard;
         const z = Math.round(100 - a * 18);
         const dimOp = sampleCurve(DIMS, a);
         const front = clamp(1 - a * 1.45, 0, 1);
 
-        // Single GPU-composited transform (pixel-based translate3d + scale3d, zero calc()).
+        // Single GPU-composited transform (pixel-based translate3d + scale3d, no layout reads).
         m.el.style.transform =
-          'translate3d(' + tx.toFixed(2) + 'px, -50%, 0) scale3d(' + scale.toFixed(4) + ',' + scale.toFixed(4) + ',1)';
+          'translate3d(' + tx.toFixed(2) + 'px, calc(-50% + ' + lift.toFixed(2) + 'px), 0) scale3d(' + scale.toFixed(4) + ',' + scale.toFixed(4) + ',1)';
         m.el.style.opacity = op.toFixed(3);
         if (m.lastZ !== z) { m.el.style.zIndex = String(z); m.lastZ = z; }
         const pe = op < 0.45 ? 'none' : '';

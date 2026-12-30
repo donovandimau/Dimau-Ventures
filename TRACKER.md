@@ -220,6 +220,7 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - Live: https://dimauventures.com/
 
 ## Current state
+- Homepage ring plays six narrated films. Use Hear narration to start audio.
 - 2026-11-05 phone-footer branding: branded JPEG artwork is prepared and locally verified; normal checked publication evidence belongs to its scoped PR.
 - 2026-11-05 photo revision: phone-preview photographs are prepared and locally verified; exact publication evidence belongs to the scoped PR.
 - Status: Live — Live — company site serving as Stripe business website (80% complete)
@@ -245,6 +246,12 @@ Added TRACKER.md merge=union while preserving other Git attributes. Git attribut
 - Testing: not tested
 
 ## Done — newest first
+- 2026-12-30 Codex | Recut six existing Dimau human scenes with tracked app screens from Ventures and FijiLearn. Illustrative composites including generated people, not customer testimonials. Matching posters, byte-identical original AAC narration and unchanged circular rotation. Local checks included a complete narrated loop at 390, 820 and 1440 pixels.
+- 2026-12-30 Codex | Fixed the 22px important radius in ventures-front.css that overrode the circular homepage cards. Checked local layouts with both stylesheets.
+- 2026-12-30 Codex | Corrected the rectangular Ventures film deck with opt-in circular masks, a moving arc, progress rim and captions below. Bumped precache and asset URLs. Local release checks passed.
+- 2026-12-30 Codex | Verified GitHub locked all three hosted jobs before startup. Added scripts/check-release.mjs for offline checks, fixed versioned precache path matching, and tested stale cache and missing film failures. Hosted automation remains enabled and requires account recovery.
+- 2026-12-30 Codex | Chrome returned ERR_INVALID_RESPONSE for stream.mp4 in the homepage stories. Re-encoded the opening clip as planner.mp4 (771201 bytes), retained the voice track, refreshed the script and service worker.
+- 2026-12-30 Codex | Six 5.5-second Ventures films cut from existing motion assets with new English voiceover, pause and reduced motion. Local Chromium rotation and audio decoding verified at 390, 820 and 1440px.
 - 2026-11-21 — Claude — **Defence pages hidden for now** (Donovan's request, 21 Nov). Footer link "Defence & public sector" removed from every page; `<meta name="robots" content="noindex, nofollow">` on defence.html, defence-demo.html and training-demo.html; the three entries removed from sitemap.xml; sw.js 2026-11-21-3. The pages still load at their addresses (the capability statement PDF links to /defence). To show them again when Donovan says so: revert this commit.
 - 2026-11-21 — Claude — **Case studies + training demo** (same branch/PR as the defence page). `/defence` gains three short case studies (Forces Help to Buy calculator, FijiLearn, Fiji 3D Maps/Navigate: problem, what we built, what it means for a prime; no invented figures) and two more proof tiles (training demo, fijihistory.com). New `/training-demo` (training-demo.html, self-contained): familiarisation lesson for an invented "PG-5" generator, labelled as invented: learn six parts on a drawing, identify them unlabelled, order six start-up steps, score out of 12 (pass 10). Sitemap entry; sw.js 2026-11-21-2. Checks: full run scripted in the browser (6/6 identified, 6/6 ordered, 12/12 pass), no sideways scroll at 375px on both pages, tap areas enlarged for phones.
 - 2026-11-21 — Claude — **Defence & public-sector pages** (Donovan asked, 21 Nov; branch claude/defence-page, PR awaiting his merge). New `/defence` (defence.html, built from the about page's layout): five subcontract service lines, live proof links, company details for supplier files, and a line saying unclassified/commercial work only until cyber certification and clearances are in place. It matches the checked capability statement (no "OFFICIAL-tier", no service-member claims). New `/defence-demo` (defence-demo.html, self-contained, no libraries): readiness dashboard for the fictional "Westmoor Training Area" on invented data, with a banner saying so, a seeded shaded-relief map with clickable sectors, a sector table, a 12-week bookings chart and a faults list. Footer link "Defence & public sector" added on index, about, payments, privacy and terms; both pages in sitemap.xml; sw.js VERSION 2026-11-21-1. Checks: local preview at desktop and 375px phone (no sideways scroll on either page), sector click filters faults, no console errors apart from Cloudflare analytics refusing localhost; `cf-static-assets.mjs --copy` includes both pages.
@@ -350,4 +357,4 @@ Use photographic chapter controls to find terms, refund steps and data rights.
 ## 30 December 2026 · Codex · Ops 3934 · Keep keyboard focus on the story ring
 
 Claimed for the saved revision. Reproduced the second arrow failing on both phone and desktop. Preserve the newer circular card layout.
-
+Reconciled the previous keyboard and page-load fixes with the current circular layout. The active photo now carries its title and caption. Four successive arrow presses, focus tracking, swipe, caption placement and page width passed in Chrome at 320, 390, 768, 939, 940 and 1440 px. Local load shifts ranged from 0.004 to 0.073. Hosted checks and publication remain outstanding.

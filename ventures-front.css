@@ -17,7 +17,7 @@ html body :is(.hd .bt,.mj-go,.pl-head .bt):hover{background:#87CEEB!important}
 html body .dv-deck{padding:20px 0 34px;background:radial-gradient(60% 90% at 50% 70%,#123c5c,transparent 75%),#030912}
 html body .dv-deck h2{font-size:clamp(2.3rem,5.2vw,4.7rem)!important;line-height:.98!important;margin:6px 0 20px!important}
 html body .dv-deck .dd{max-width:none!important;--w:min(600px,58svh)}
-html body .dv-deck .dd-card{border-radius:22px!important}
+html body .dv-deck #dv-deck .dd-card{border-radius:50%!important}
 
 /* The date you are working towards, and the sliders that move it */
 html body .gl-below{padding-block:76px 84px!important;background:radial-gradient(46% 60% at 22% 30%,#0f4a50,transparent 80%),radial-gradient(50% 70% at 92% 80%,#12385c,transparent 80%),#030912!important}
@@ -103,3 +103,48 @@ html body :is(.hd,.kx .ov>.w,.ft,#gp),html body main>section:not(.kx){zoom:var(-
 html.dv-hold:not(.dv-no-deck) .dv-deck>.w:not(:has(.dd-dots))::after{content:"";display:block;height:14px}
 html.dv-hold:not(.dv-no-guide) .dv-deck>.w:not(:has([data-dimau-topic-panel]))::after{content:"";display:block;height:var(--dv-guide)}
 html.dv-hold:not(.dv-no-deck):not(.dv-no-guide) .dv-deck>.w:not(:has(.dd-dots)):not(:has([data-dimau-topic-panel]))::after{height:calc(var(--dv-guide) + 14px)}
+
+/* Align the photos before the remote guide arrives. Keep the controls in
+   the same column as the photo and the guide beside it on wide screens. */
+html body section.dv-deck>.w:not([hidden]){
+  display:flex;flex-direction:column;align-items:stretch;
+}
+.dv-deck .w>.dd{order:1}
+.dv-deck .w>.dd-dots{order:2}
+.dv-deck .w>.film-tools{order:3;margin:14px 0;justify-content:center}
+.dv-deck .w>[data-dimau-app-film]{order:4}
+.dv-deck .w>.dg-tools{order:5;width:100%}
+.dv-deck .w>[data-dimau-topic-panel]{order:6}
+.dv-deck .w>[data-dimau-collection]{order:7}
+.dv-deck .w::after{order:8}
+@media(min-width:940px){
+  html body section.dv-deck>.w:not([hidden]){
+    display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr);
+    grid-template-rows:auto auto auto 24px minmax(66px,auto) minmax(66px,auto) minmax(66px,auto) 1fr!important;
+    column-gap:clamp(18px,2.25vw,44px);align-items:start
+  }
+  html body .dv-deck>.w>.ey{grid-area:1/2!important}
+  html body .dv-deck>.w>h2{grid-area:2/2!important}
+  html body .dv-deck>.w>.dg-tools{grid-area:3/2!important}
+  html body .dv-deck>.w>#dv-deck{grid-area:1/1/4/2!important;min-width:0;width:100%;margin:0!important;align-self:start!important}
+  html body .dv-deck>.w>.dd-dots{grid-area:4/1!important;justify-self:center}
+  html body .dv-deck>.w>.film-tools{grid-area:5/1!important}
+  html body .dv-deck>.w>[data-dimau-app-film]{grid-area:6/1!important}
+  html body .dv-deck>.w>[data-dimau-collection]{grid-area:7/1!important}
+  html body .dv-deck>.w>[data-dimau-topic-panel],.dv-deck>.w::after{grid-area:4/2/9/3!important}
+}
+@media(min-width:768px) and (max-width:939px){
+  .dv-deck>.w>#dv-deck{width:100%;min-width:0;margin-inline:0}
+}
+@media(max-width:939px){
+  .dv-deck>.w:not(:has(>.film-tools))::before{content:"";order:3;min-height:68px}
+}
+#dv-deck .dd-card .dd-t{display:block;left:13%;right:13%;bottom:15%;text-align:center}
+#dv-deck .dd-card .dd-t b{font-size:clamp(15px,calc(var(--w)*.064),30px);line-height:1.1}
+#dv-deck .dd-card .dd-t small{display:block;margin:5px auto 0;max-width:29ch;color:#fff;font-size:clamp(12px,calc(var(--w)*.047),17px);line-height:1.23;text-wrap:balance}
+#dv-deck .dd-card .dd-scrim{background:linear-gradient(transparent 21%,#041427a8 48%,#041427ed 82%)}
+#dv-deck .dd-card .dd-t :is(b,small){white-space:normal;text-shadow:0 1px 3px #02121c}
+@media(max-width:360px){
+  #dv-deck .dd-card .dd-t{bottom:16%;left:12%;right:12%}
+  #dv-deck .dd-card .dd-t small{font-size:12px;margin-top:3px}
+}

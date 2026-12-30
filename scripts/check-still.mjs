@@ -39,16 +39,20 @@ check(/var s=innerWidth\/1440,d=document\.documentElement\.style;if\(s>1\.1\)d\.
 check(/<div class="dd"[^>]*id="dv-deck"[^>]*><\/div>\s*<script>[^<]*function dvDeckWidth\(/.test(html), 'the script that holds the deck must come straight after #dv-deck in index.html');
 const mine = (html.match(/function dvDeckWidth\(vw,vh,top,col,zoom,ph\)\{[^\n]*\}\n/) || [])[0];
 const above = (deck.match(/above = (top > vh \* 0\.5 \? 110 : clamp\(top, 64, 280\));/) || [])[1];
-const tall = (deck.match(/const tall = (\(vh - \(above \|\| 110\) - 80\) \* 4 \/ 3);/) || [])[1];
-const width = (deck.match(/const w = (Math\.min\(ph \? Math\.max\(240, tall\) : Math\.max\(320, tall\),\s*vw \* \(ph \? 0\.84 : vw < 900 \? 0\.8 : 0\.62\), col \* \(vw < 900 \? 0\.9 : 0\.76\)\) \/ zoom);/) || [])[1];
-const high = /root\.style\.setProperty\('height', Math\.round\(w \* 0\.75 \+ 16\) \+ 'px', 'important'\);/.test(deck);
+// The newer homepage uses square story cards rather than the shared 4:3 fallback.
+const width = (deck.match(/if \(opt\.storyRing\) \{\s*const diameter = (Math\.round\([^;]+\));/) || [])[1];
+const high = deck.includes("root.style.setProperty('height', (diameter + 24) + 'px', 'important')");
+check(/storyRing:\s*true/.test(read('ventures.js')), 'size check must follow the active deck mode');
+check(deck.includes('cards[idx].focus({ preventScroll: true })'), 'keyboard focus must follow the active photo');
+check(read('ventures.js').includes("card.querySelector('small').textContent = lines[i]") && /#dv-deck \.dd-card \.dd-t small\{display:block/.test(css), 'each caption must be displayed on its photograph');
+check(/@media\(min-width:768px\) and \(max-width:939px\)\{\s*\.dv-deck>\.w>#dv-deck\{width:100%/.test(css), 'hold the story ring open across tablet widths');
 if (!mine) problems.push('index.html: function dvDeckWidth(vw,vh,top,col,zoom,ph) not found');
-else if (!above || !tall || !width || !high) problems.push('dimau-deck.js: sizeDeck no longer reads as it did when the held height was written. Compare it with dvDeckWidth in index.html, measure the page again, then update this check.');
+else if (!above || !width || !high) problems.push('dimau-deck.js: sizeDeck no longer reads as it did when the held height was written. Compare it with dvDeckWidth in index.html, measure the page again, then update this check.');
 else {
-  check(/r\.style\.height=Math\.round\(w\*\.75\+16\)\+'px'/.test(html), 'index.html: the held height must be Math.round(w*.75+16), as in sizeDeck');
+  check(html.includes("r.style.height=(w+24)+'px'"), 'index.html must hold the circle diameter plus its 24px rim');
   const held = new Function(mine + 'return dvDeckWidth')();
   const real = new Function('vw', 'vh', 'top', 'col', 'zoom', 'ph',
-    `const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let above=${above};const tall=${tall};return ${width}`);
+    `const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));let above=${above};return ${width}`);
   let tried = 0, worst = 0, at = '';
   for (const vw of [280, 320, 360, 390, 430, 540, 640, 641, 768, 899, 900, 1024, 1280, 1440, 1584, 1920, 2560, 3840]) {
     for (const vh of [320, 480, 640, 768, 844, 900, 1080, 1440, 2160]) for (const top of [0, 40, 64, 150, 209, 280, 372, 500, 1200]) for (const zoom of [1, 1.25, 1.7778, 6]) {
