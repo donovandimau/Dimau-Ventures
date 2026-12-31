@@ -252,11 +252,9 @@ byId('planner').hidden = false;
   video.playsInline = true;
   video.setAttribute('aria-hidden','true');
   video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
-  const caption = document.createElement('p');
-  caption.className = 'ring-caption';
-  el.after(caption);
+  // Keep every story's line with its title on the active photograph.
+  cards.forEach((card, i) => { card.querySelector('small').textContent = lines[i]; });
   function showLine() {
-    caption.textContent = lines[deck.index];
     cards.forEach(card => card.style.removeProperty('--played'));
   }
   showLine();

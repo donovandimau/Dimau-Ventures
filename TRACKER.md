@@ -1,3 +1,14 @@
+## 2026-12-23 - Claude - Top deck: arrow keys keep working
+- Owner: "red team this, and fix it". After one arrow key the shared deck dropped keyboard focus, so only one more card could be reached. Focus now follows the front card. Shared `dimau-deck.js` v3.3 from the master (dimau-platform-standard), tag `?v=20261223-deck33`.
+- Red team, same day: the site's own scripts and styles were never saved, so the page was broken offline. They are now saved (network first), and the site works offline after two visits.
+## 2026-12-24 - Claude - Home page holds still while it loads (owner: "fix the jumps on the other apps too")
+- The page jumped on computers while loading (layout shift 0.88 at 1440 px, 0.82 at 768 px, 0.98 at 2560 px; phones were steady). Three causes, all fixed in `index.html` and `ventures-front.css`:
+  1. `ventures-front.css` and `dimau-glow.css` loaded at the end of the page, after it was drawn. They now load in the head (same order, nothing else changed).
+  2. On very wide screens the scale was applied after the page was drawn. A one-line head script now sets `--dv-zoom` first; the "Very wide screens" script keeps it right on resize.
+  3. The photo deck, its dots and Volau's guide are built by scripts and pushed the page down. A small script after `#dv-deck` gives the empty deck the height `dimau-deck.js` will give it, and the stylesheet holds room for the dots and the guide (`html.dv-hold`). If the deck or the guide cannot come, the room is let go (`dv-no-deck`, `dv-no-guide`). With scripts off nothing is held.
+- New `scripts/check-still.mjs` (runs at the end of `check-trust.mjs`): fails if the styles leave the head, if the held deck height stops matching `sizeDeck` in `dimau-deck.js`, or if the held guide heights change without being measured again. **If the guide's wording or the deck's size rule changes, measure again** and update `ventures-front.css` and that check.
+- `dimau-deck.js`, `sw.js` and every word, link and picture are unchanged. Cache tag `ventures-front.css?v=20261224-still`.
+
 ## 2026-12-25 - Claude - The site works on phones and computers from before 2022
 - Seen in a real Chrome 88 beside a current one. The globe's script stopped on a wait outside a function and on the import map, so there was a still picture with no labels or live figures. The planner used `.at()`, which those browsers lack: it only worked because a script on another Dimau site fills it in, and without that script the planner and the photo deck were missing. The home page also slid sideways by up to 48px.
 - `index.html`: the globe starts inside a function, with full file addresses and no import map; any failure shows the still picture at once. The 3D parts moved to `vendor/three-0.170.0/addons-2/` because browsers keep `/vendor/` files for a year; only their `from 'three'` lines changed.
@@ -342,3 +353,8 @@ Use photographic chapter controls to find terms, refund steps and data rights.
 - 2026-12-21 - Claude - **Shared Dimau app switcher in the header** (owner: "put the switcher in every app"). `<dimau-app-switcher>` from cdn.dimau-fintech.com; that address added to `script-src` and `connect-src`. Checks: Repo has no unit tests; its trust check and icon check both pass. New files shown inside the live site: 10 pages (home, services, about, trust, payments, privacy, terms, defence and both calculators) at 375 and 1280 px, home also at 320; button visible and clickable, 19 apps listed. Calculator pages rebuilt with scripts/build-calc-pages.py.
 
 - 2026-12-21 - Claude - **Fix the unreadable header on the inner pages**. The company name and menu were white on a white header on Services, About, Payments, Defence and both calculators, because sections added above the dark hero left the see-through header on a white page. Those pages now use the same dark header as the home page. The app switcher is white on it. Checks: Six pages checked in Chrome at 375 and 1280 px, at the top and scrolled: readable, no sideways scroll. Icon, service worker and trust checks pass. Calculator pages rebuilt from index.html.
+
+## 30 December 2026 · Codex · Ops 3934 · Keep keyboard focus on the story ring
+
+Claimed for the saved revision. Reproduced the second arrow failing on both phone and desktop. Preserve the newer circular card layout.
+Reconciled the previous keyboard and page-load fixes with the current circular layout. The active photo now carries its title and caption. Four successive arrow presses, focus tracking, swipe, caption placement and page width passed in Chrome at 320, 390, 768, 939, 940 and 1440 px. Local load shifts ranged from 0.004 to 0.073. Hosted checks and publication remain outstanding.
